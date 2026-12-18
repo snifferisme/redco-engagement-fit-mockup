@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REDCO Engagement Fit · Mockup</title>
+<style>
+:root{--navy:#1B2B44;--or:#E06A2B;--sky:#5B9BD0;--bg:#F6F8FB;--card:#fff;--ink:#18263C;--mut:#556479;--line:#DCE3EC;--g:#1E7A55;--y:#E0B12E;--r:#B3261E}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 Ubuntu,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Ubuntu,system-ui,sans-serif;margin:0;line-height:1.2}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(180deg,#EAF1F9,#F6F8FB);border-bottom:1px solid var(--line)}
+header .w{padding-top:28px}
+header h1 span{color:var(--or)}
+header p{color:var(--mut);margin:8px 0 0;max-width:720px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+nav a{padding:12px 16px;text-decoration:none;color:var(--mut);border-radius:10px 10px 0 0;font-weight:500}
+nav a[aria-current=page]{background:var(--card);color:var(--ink);box-shadow:0 -1px 0 var(--line)}
+main{padding:32px 0 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+button{font:inherit;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button.pri{background:var(--or);border-color:var(--or);color:#fff;font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+input[type=text],input[type=number],textarea,select{width:100%;font:inherit;padding:10px 12px;border:1px solid #B4C0D0;border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+label.f{display:block;font-weight:500;margin:0 0 6px}
+.row{margin-bottom:18px}
+.small{font-size:14px;color:var(--mut)}
+.steps{display:flex;gap:4px;margin:14px 0 6px}
+.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.steps i.on{background:var(--or)}
+.steps i.done{background:var(--sky)}
+.item{padding:14px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.scale label{position:relative;border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;font-size:12px;color:var(--mut);cursor:pointer;background:#fff}
+.scale label b{display:block;font-size:17px;color:var(--ink)}
+.scale input{position:absolute;opacity:0;width:1px;height:1px}
+.scale label:has(input:checked){background:var(--navy);color:#cfd9e6;border-color:var(--navy)}
+.scale label:has(input:checked) b{color:#fff}
+.acts{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.tile .big{font-size:34px;font-weight:800;display:block;margin:4px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+table.heat{width:100%;border-collapse:separate;border-spacing:5px;font-size:14px}
+table.heat th{font-weight:500;text-align:left;color:var(--mut);font-size:13px;padding:4px}
+table.heat th[scope=row]{color:var(--ink);font-size:14px;width:40%}
+table.heat td{border-radius:10px;padding:10px;text-align:center;font-weight:700}
+table.heat td small{display:block;font-weight:400;font-size:11px}
+.bar{position:relative;height:12px;background:#EEF2F7;border-radius:6px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.prow{display:grid;grid-template-columns:minmax(120px,200px) 1fr 48px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.prow:last-child{border-bottom:0}
+.sim{display:inline-block;background:#FBF3DE;color:#5E4E1F;border:1px solid #EAD9A6;border-radius:999px;padding:4px 12px;font-size:13px}
+.res{border-radius:16px;padding:22px;text-align:center;margin-top:12px}
+.gapbox{border:1px solid var(--line);border-left:6px solid var(--or);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:15px}
+.hidden{display:none!important}
+.chip{display:inline-block;border-radius:8px;padding:2px 10px;font-weight:700;color:#fff}
+footer{border-top:1px solid var(--line);padding:18px 0;color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<div class="w">
+<h1>REDCO <span>Engagement Fit</span></h1>
+<p>Mockup statis untuk mempelajari tampilan dan alurnya. Semua data di halaman ini contoh (simulasi), tidak disimpan, dan tidak terhubung ke database.</p>
+<nav id="tabs" aria-label="Bagian aplikasi"></nav>
+</div>
+</header>
+<main class="w">
+<section id="v-survei"></section>
+<section id="v-profil" class="hidden"></section>
+<section id="v-uji" class="hidden"></section>
+</main>
+<footer><div class="w">Mockup untuk belajar dan reproduksi. Bukan layanan resmi.</div></footer>
+
+<script>
+// ===================== DATA =====================
+const PILAR = [
+  {no:'I', nama:'Sumber daya kerja', imp:'Pekerjaan saya didukung arahan yang jelas, rekan yang membantu, dan kesempatan berkembang.',
+   items:[['Saya memiliki kejelasan peran dan tanggung jawab dalam pekerjaan.',1],['Organisasi memberi saya kesempatan mengembangkan kompetensi.',1]],
+   kata:['peran','tanggung jawab','kewenangan','kompetensi','pelatihan','arahan']},
+  {no:'II', nama:'Sumber daya personal', imp:'Organisasi membantu saya terus belajar dan beradaptasi, bukan membebankannya ke saya sendiri.',
+   items:[['Saya mampu bangkit kembali setelah mengalami kesulitan.',1],['Saya mampu mengelola emosi saat menghadapi tekanan.',1]],
+   kata:['belajar','pendampingan','adaptasi','dukungan','waktu belajar']},
+  {no:'III', nama:'Tata kelola tuntutan', imp:'Beban kerja masuk akal, prioritas jelas, dan prosedur tidak berbelit.',
+   items:[['Prosedur kerja yang berlaku menghambat penyelesaian pekerjaan saya.',-1],['Prioritas pekerjaan saya sering berubah dengan cepat.',-1]],
+   kata:['prosedur','prioritas','beban kerja','penyederhanaan','pemerataan']},
+  {no:'IV', nama:'Relasi lintas generasi', imp:'Saya dapat bersuara dengan aman, tanpa memandang usia atau senioritas.',
+   items:[['Saya merasa sungkan menyampaikan kritik dalam forum kerja.',-1],['Saya khawatir dinilai negatif saat memberi masukan.',-1]],
+   kata:['lintas generasi','mentoring','masukan','kanal','aman','penilaian']},
+  {no:'V', nama:'Perlindungan & pemulihan', imp:'Ada batas lembur yang jelas dan cukup waktu untuk pulih.',
+   items:[['Tenggat yang sempit membuat saya sering lembur.',-1],['Kesempatan saya beristirahat dan pulih terbatas.',-1]],
+   kata:['pemulihan','istirahat','lembur','batas','jam kerja']},
+  {no:'VI', nama:'Dukungan luar kerja', imp:'Waktu bersama keluarga dihormati, dengan jadwal kerja yang bisa diperkirakan.',
+   items:[['Ada orang terdekat yang mau mendengarkan pengalaman kerja saya.',1],['Interaksi dengan orang terdekat membantu saya pulih dari tekanan kerja.',1]],
+   kata:['keluarga','jadwal','hari libur','fleksibel','privasi']}
+];
+
+// Profil contoh (simulasi). cond = kondisi rata-rata, imp = harapan rata-rata, skala 1–5
+const GENS = {
+  X:{label:'Gen X', n:12, cond:[3.4,3.0,2.7,3.1,2.6,3.5], imp:[3.6,3.8,3.2,3.0,3.4,3.3]},
+  Y:{label:'Gen Y', n:18, cond:[3.0,2.6,2.3,2.7,2.0,3.2], imp:[3.8,3.9,3.6,3.5,3.9,3.6]},
+  Z:{label:'Gen Z', n:15, cond:[2.8,2.4,2.1,2.5,1.8,3.0], imp:[4.0,4.1,3.9,3.8,4.1,3.9]}
+};
+function agregat(){
+  const ks=Object.keys(GENS), N=ks.reduce((s,k)=>s+GENS[k].n,0);
+  const avg=f=>PILAR.map((_,i)=>ks.reduce((s,k)=>s+GENS[k][f][i]*GENS[k].n,0)/N);
+  return {label:'Semua generasi', n:N, cond:avg('cond'), imp:avg('imp')};
+}
+const SRC = {all:agregat(), X:GENS.X, Y:GENS.Y, Z:GENS.Z};
+
+// ===================== UTIL =====================
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (x, d=2) => x.toFixed(d).replace('.', ',');
+const gapOf = s => s.imp.map((v,i) => Math.max(0, v - s.cond[i]));
+const lvl = g => g < .5 ? 0 : g < 1 ? 1 : g < 1.5 ? 2 : 3;
+const LV = ['Rendah','Sedang','Tinggi','Mendesak'];
+const HEAT = [['#D3EEDD','#1B5E3B'],['#FBE7A1','#5C4500'],['#F7B267','#4A2500'],['#D2382E','#fff']];
+const SOLID = ['#3BA56C','#E0B12E','#EE8A2F','#D2382E'];
+const LIK = ['Sangat tidak setuju','Tidak setuju','Netral','Setuju','Sangat setuju'];
+const PENTING = ['Tidak penting','Kurang','Cukup','Penting','Sangat penting'];
+const genOf = y => y>=1965&&y<=1980 ? 'X' : y>=1981&&y<=1996 ? 'Y' : y>=1997&&y<=2012 ? 'Z' : '';
+
+// ===================== TABS =====================
+const TABS = [['survei','1','Isi survei'],['profil','2','Profil pegawai'],['uji','3','Uji kebijakan']];
+function route(){
+  const h = location.hash.slice(1) || 'survei';
+  const v = TABS.some(t => t[0] === h) ? h : 'survei';
+  document.getElementById('tabs').innerHTML = TABS.map(t => `<a href="#${t[0]}"${t[0]===v?' aria-current="page"':''}>${t[1]}. ${t[2]}</a>`).join('');
+  TABS.forEach(t => document.getElementById('v-'+t[0]).classList.toggle('hidden', t[0] !== v));
+}
+addEventListener('hashchange', route);
+
+// ===================== SURVEI =====================
+const TOTAL = PILAR.length + 2;            // 0 = data diri, 1–6 = pilar, 7 = kirim
+let step = 0;
+const S = {inst:'', unit:'', lahir:'', ok:false, a:{}, p:{}, t:{}};
+let hasil = null;
+
+function skala(name, val, labels){
+  return `<div class="scale">${labels.map((l,i)=>`<label><input type="radio" name="${name}" value="${i+1}"${+val===i+1?' checked':''}><b>${i+1}</b>${l}</label>`).join('')}</div>`;
+}
+function genInfo(){
+  const g = genOf(+S.lahir);
+  return S.lahir ? (g ? `Termasuk Gen ${g}. Tahun lahir tidak disimpan.` : 'Di luar Gen X, Y, dan Z.') : 'Hanya untuk menentukan generasi; tidak disimpan.';
+}
+function missing(){
+  const m = [];
+  if (!S.inst.trim()) m.push('Data diri');
+  if (!(+S.lahir >= 1950 && +S.lahir <= 2012)) m.push('Data diri');
+  if (!S.ok) m.push('Data diri');
+  PILAR.forEach(p => {
+    p.items.forEach((_,k) => { if (!S.a[`a_${p.no}_${k}`]) m.push('Pilar ' + p.no); });
+    if (!S.p[p.no]) m.push('Pilar ' + p.no);
+  });
+  return m;
+}
+function bodyHtml(){
+  if (step === 0) return `
+    <div class="row"><label class="f" for="sInst">Nama instansi</label><input id="sInst" type="text" value="${esc(S.inst)}" placeholder="mis. Dinas Contoh"></div>
+    <div class="row"><label class="f" for="sUnit">Unit kerja (opsional)</label><input id="sUnit" type="text" value="${esc(S.unit)}" placeholder="mis. Bidang Pelayanan"></div>
+    <div class="row"><label class="f" for="sLahir">Tahun lahir</label><input id="sLahir" type="number" min="1950" max="2012" value="${esc(S.lahir)}" style="max-width:200px"><div class="small" id="gen">${genInfo()}</div></div>
+    <label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="sOk" ${S.ok?'checked':''} style="width:20px;height:20px;margin-top:3px"><span>Saya setuju jawaban saya diolah sebagai rata-rata kelompok untuk riset, dan dapat menghapusnya kapan saja.</span></label>`;
+  if (step === TOTAL-1) {
+    const m = missing();
+    return `<h3>Periksa dan kirim</h3><p>${m.length ? 'Masih ada ' + m.length + ' isian wajib yang kosong.' : 'Semua isian wajib sudah lengkap.'}</p>`;
+  }
+  const p = PILAR[step-1];
+  return `
+    <div style="display:flex;gap:12px;align-items:center"><span class="chip" style="background:${step<=2?'var(--or)':'var(--navy)'};font-size:16px">${p.no}</span><h3>${p.nama}</h3></div>
+    <p class="small">${p.imp}</p>
+    ${p.items.map((it,k) => `<div class="item"><div>${it[0]}${it[1]<0?' <span class="small">(skor dibalik)</span>':''}</div>${skala('a_'+p.no+'_'+k, S.a[`a_${p.no}_${k}`], LIK)}</div>`).join('')}
+    <div class="item"><div><b>Seberapa penting bagi Anda:</b> ${p.imp}</div>${skala('p_'+p.no, S.p[p.no], PENTING)}</div>
+    <div class="item"><label class="f" for="t_${p.no}">Cerita singkat (opsional)</label><textarea id="t_${p.no}" maxlength="600">${esc(S.t[p.no]||'')}</textarea></div>`;
+}
+function renderSurvei(){
+  document.getElementById('v-survei').innerHTML = `
+  <div class="grid">
+    <div class="card">
+      <h2>Survei kebutuhan pegawai</h2>
+      <p class="small">Sekitar 5 menit. Setiap bagian berisi dua pernyataan, satu pertanyaan tentang seberapa penting, dan kolom cerita opsional.</p>
+      <div class="steps">${Array.from({length:TOTAL},(_,i)=>`<i class="${i<step?'done':i===step?'on':''}"></i>`).join('')}</div>
+      <div class="small">Bagian ${step+1} dari ${TOTAL}</div>
+      <div id="body" style="margin-top:14px">${bodyHtml()}</div>
+      <div class="acts"><button id="prev" ${step===0?'disabled':''}>Sebelumnya</button><button class="pri" id="next">${step===TOTAL-1?'Kirim jawaban':'Lanjut'}</button></div>
+      <p id="msg" class="small" aria-live="polite"></p>
+    </div>
+    <aside class="card">
+      <h3>Kerahasiaan</h3>
+      <ul class="small" style="padding-left:18px">
+        <li>Nama tidak diminta.</li>
+        <li>Rata-rata hanya tampil bila kelompok berisi minimal 5 responden.</li>
+        <li>Jawaban perorangan hanya dibaca peneliti.</li>
+      </ul>
+      <p class="small">Mockup ini tidak menyimpan apa pun. Jawaban hanya ada di memori halaman sampai halaman ditutup.</p>
+    </aside>
+  </div>`;
+}
+const survei = document.getElementById('v-survei');
+survei.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'sInst') S.inst = t.value;
+  else if (t.id === 'sUnit') S.unit = t.value;
+  else if (t.id === 'sLahir') { S.lahir = t.value; const g = document.getElementById('gen'); if (g) g.textContent = genInfo(); }
+  else if (t.name && t.name.startsWith('a_')) S.a[t.name] = +t.value;
+  else if (t.name && t.name.startsWith('p_')) S.p[t.name.slice(2)] = +t.value;
+  else if (t.id && t.id.startsWith('t_')) S.t[t.id.slice(2)] = t.value;
+});
+survei.addEventListener('change', e => { if (e.target.id === 'sOk') S.ok = e.target.checked; });
+survei.addEventListener('click', e => {
+  if (e.target.closest('#prev') && step > 0) { step--; renderSurvei(); return; }
+  if (e.target.closest('#next')) {
+    if (step < TOTAL-1) { step++; renderSurvei(); return; }
+    submit();
+  }
+});
+
+function scoreOne(d){
+  return PILAR.map(p => {
+    const v = p.items.map((it,k) => { const x = d.a[`a_${p.no}_${k}`]; return it[1] < 0 ? 6 - x : x; });
+    const cond = v.reduce((a,b) => a+b, 0) / v.length;
+    const imp = d.p[p.no];
+    return {no:p.no, nama:p.nama, cond, imp, gap:Math.max(0, imp-cond)};
+  });
+}
+function submit(){
+  const m = missing(), msg = document.getElementById('msg');
+  if (m.length) { msg.innerHTML = '<span style="color:var(--r)">Lengkapi dulu isian yang kosong.</span>'; return; }
+  hasil = scoreOne(S);
+  document.getElementById('body').innerHTML = hasilHtml(hasil);
+  msg.innerHTML = '<span style="color:var(--g)"><b>Terima kasih.</b> Mockup ini belum menyimpan jawaban.</span>';
+  document.getElementById('next').disabled = true;
+}
+function hasilHtml(r){
+  const g = r.map(x => x.gap), top = r[g.indexOf(Math.max(...g))];
+  return `<h3>Hasil Anda</h3>
+    <p>${top.gap > 0 ? `Kebutuhan terbesar Anda: <b>Pilar ${top.no} · ${top.nama}</b> (selisih ${fmt(top.gap)}).` : 'Harapan Anda sudah setara dengan kondisi yang Anda rasakan.'}</p>
+    ${r.map(x => `<div class="prow"><div><b>${x.no}</b> ${x.nama}</div><div class="bar"><i style="width:${(x.gap/4*100).toFixed(0)}%;background:${SOLID[lvl(x.gap)]}"></i></div><div style="text-align:right;font-weight:700">${fmt(x.gap)}</div></div>`).join('')}
+    <p class="small">Skor selisih dihitung dengan rumus yang sama seperti dasbor, skala 0–4.</p>`;
+}
+
+// ===================== PROFIL =====================
+let gen = 'all';
+function heatTable(){
+  const cols = [['all','Semua'],['X','Gen X'],['Y','Gen Y'],['Z','Gen Z']];
+  return `<table class="heat"><thead><tr><th scope="col">Pilar</th>${cols.map(c=>`<th scope="col">${c[1]}</th>`).join('')}</tr></thead><tbody>
+    ${PILAR.map((p,i) => `<tr><th scope="row">${p.no}. ${p.nama}</th>${cols.map(c => {
+      const g = gapOf(SRC[c[0]])[i], l = lvl(g);
+      return `<td style="background:${HEAT[l][0]};color:${HEAT[l][1]}">${fmt(g)}<small>${LV[l]}</small></td>`;
+    }).join('')}</tr>`).join('')}
+  </tbody></table>`;
+}
+function pBar(p, s, i){
+  const c = s.cond[i], m = s.imp[i], g = Math.max(0, m-c);
+  return `<div class="prow">
+    <div><b style="color:var(--or)">${p.no}</b> ${p.nama}</div>
+    <div>
+      <div class="bar" style="margin-bottom:4px"><i style="width:${(c/5*100).toFixed(0)}%;background:#8796AB"></i></div>
+      <div class="bar"><i style="width:${(m/5*100).toFixed(0)}%;background:var(--or)"></i></div>
+    </div>
+    <div style="text-align:right;font-weight:700;color:${lvl(g)>=2?'#B84C14':'var(--ink)'}">${fmt(g)}</div>
+  </div>`;
+}
+function renderProfil(){
+  const s = SRC[gen], gaps = gapOf(s);
+  const top = gaps.indexOf(Math.max(...gaps));
+  const avg = gaps.reduce((a,b)=>a+b,0) / gaps.length;
+  const hi = gaps.filter(g => lvl(g) >= 2).length;
+  document.getElementById('v-profil').innerHTML = `
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:end">
+    <div><span class="sim">Data simulasi</span><h2 style="margin-top:8px">Dinas Contoh · profil 2026</h2></div>
+    <div style="min-width:260px"><label class="f" for="pInst">Instansi</label><select id="pInst"><option>Dinas Contoh (SIMULASI)</option></select></div>
+  </div>
+  <div class="acts" style="justify-content:flex-start;margin-top:14px">
+    ${['all','X','Y','Z'].map(k => `<button data-gen="${k}" aria-pressed="${k===gen}">${k==='all'?'Semua':'Gen '+k}</button>`).join('')}
+  </div>
+  <div class="kpis">
+    <div class="tile"><span class="small">Responden · ${s.label}</span><span class="big">${s.n}</span></div>
+    <div class="tile"><span class="small">Kebutuhan paling mendesak</span><span class="big">Pilar ${PILAR[top].no}</span><span class="small">${PILAR[top].nama} · selisih ${fmt(gaps[top])}</span></div>
+    <div class="tile"><span class="small">Rata-rata selisih enam pilar</span><span class="big">${fmt(avg)}</span><span class="small">${hi} pilar tinggi atau mendesak</span></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Peta kebutuhan</h3><p class="small">Makin gelap warnanya, makin besar selisih harapan dan kondisi.</p>${heatTable()}</div>
+    <div class="card"><h3>Harapan vs kondisi</h3><p class="small">Abu-abu = kondisi, oranye = harapan, angka kanan = selisih (0–4).</p>${PILAR.map((p,i)=>pBar(p,s,i)).join('')}</div>
+  </div>`;
+}
+document.getElementById('v-profil').addEventListener('click', e => {
+  const b = e.target.closest('[data-gen]');
+  if (b) { gen = b.dataset.gen; renderProfil(); }
+});
+
+// ===================== UJI KEBIJAKAN =====================
+const CONTOH = `Pegawai dapat bekerja dari lokasi lain paling banyak dua hari per minggu atas persetujuan atasan langsung. Atasan menetapkan target keluaran dan memantaunya melalui aplikasi kinerja. Instansi menyediakan laptop dan akses jaringan aman. Pegawai mengikuti pelatihan kompetensi digital secara mandiri. Prioritas kerja ditinjau setiap bulan dan beban kerja diatur sesuai kapasitas. Jadwal kerja inti ditetapkan pukul 09.00–14.00 agar waktu keluarga tetap terjaga.`;
+
+function renderUji(){
+  document.getElementById('v-uji').innerHTML = `
+  <div class="grid">
+    <div class="card">
+      <h2>Uji rancangan kebijakan</h2>
+      <p class="small">Tempel teks naskah lalu klik uji. Mockup ini hanya mencocokkan kata kunci sederhana untuk memperlihatkan alurnya. Ini bukan penilaian yang sebenarnya.</p>
+      <div class="row" style="margin-top:14px"><label class="f" for="uJudul">Judul rancangan</label><input id="uJudul" type="text" value="Pengaturan kerja fleksibel bagi ASN"></div>
+      <div class="row"><label class="f" for="uTeks">Isi naskah</label><textarea id="uTeks" style="min-height:220px">${esc(CONTOH)}</textarea></div>
+      <div class="acts"><span class="small">Profil: semua generasi, Dinas Contoh (simulasi)</span><button class="pri" id="uGo">Uji kesesuaian</button></div>
+    </div>
+    <aside class="card" id="uOut"><p class="small">Hasil akan muncul di sini setelah Anda menekan "Uji kesesuaian".</p></aside>
+  </div>`;
+}
+document.getElementById('v-uji').addEventListener('click', e => { if (e.target.closest('#uGo')) uji(); });
+
+function uji(){
+  const teks = document.getElementById('uTeks').value.toLowerCase();
+  const judul = document.getElementById('uJudul').value.trim() || 'Tanpa judul';
+  const gaps = gapOf(SRC.all);
+  // Cakupan sederhana: 25 poin per kata kunci yang ditemukan, maks 100; +15 bila ada kata mekanisme
+  const cov = PILAR.map(p => {
+    const hits = p.kata.filter(k => teks.includes(k)).length;
+    let c = Math.min(100, hits * 25);
+    if (c > 0 && /mekanisme|penanggung jawab|indikator|evaluasi|pemantauan/.test(teks)) c = Math.min(100, c + 15);
+    return c;
+  });
+  const w = gaps.map(g => 1 + g), W = w.reduce((a,b)=>a+b, 0);
+  const idx = Math.round(cov.reduce((s,c,i) => s + c*w[i], 0) / W);
+  const [stLabel, bg, fg] = idx >= 75 ? ['Hijau · layak dipilot','var(--g)','#fff'] : idx >= 50 ? ['Kuning · perlu revisi','var(--y)','#2A1E00'] : ['Merah · tidak fit','var(--r)','#fff'];
+  const celah = PILAR.map((p,i) => ({p, i})).filter(x => cov[x.i] < 50 && gaps[x.i] >= 1);
+  document.getElementById('uOut').innerHTML = `
+    <h3>${esc(judul)}</h3>
+    <div class="res" style="background:${bg};color:${fg}">
+      <div class="small" style="color:inherit">Indeks engagement fit (mockup)</div>
+      <div style="font-size:56px;font-weight:800">${idx}</div>
+      <div style="font-weight:600">${stLabel}</div>
+    </div>
+    <p class="small" style="margin-top:10px">Ambang sementara: hijau ≥ 75, kuning ≥ 50.</p>
+    ${PILAR.map((p,i) => `<div class="prow"><div><b>${p.no}</b> ${p.nama}</div><div class="bar"><i style="width:${cov[i]}%;background:${cov[i]>=75?'var(--g)':cov[i]>=50?'#D9A21B':'var(--r)'}"></i></div><div style="text-align:right;font-weight:700">${cov[i]}</div></div>`).join('')}
+    <h3 style="margin-top:18px;font-size:16px">Celah yang terlihat</h3>
+    ${celah.length ? celah.map(x => `<div class="gapbox"><b>Pilar ${x.p.no} · ${x.p.nama}</b><br>Kebutuhan ${fmt(gaps[x.i])} dari 4, tetapi naskah baru menggarapnya ${cov[x.i]}.</div>`).join('') : '<p class="small">Tidak ada celah berarti menurut kata kunci.</p>'}
+  `;
+}
+
+// ===================== START =====================
+renderSurvei();
+renderProfil();
+renderUji();
+route();
+</script>
+</body>
+</html>
