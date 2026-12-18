@@ -345,6 +345,8 @@ h1,h2{letter-spacing:-.02em}
  .mhint{display:block}
 }
 .mhint{display:none;font-size:12px;color:var(--t2);margin:0 0 6px}
+.authbar{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:flex-end;font-size:14px;color:#3F4E64;padding-top:14px}
+.authbar:empty{display:none}
 </style>
 </head>
 <body>
@@ -359,7 +361,7 @@ h1,h2{letter-spacing:-.02em}
 </div>
 <div class="wheel" id="wheel" aria-hidden="true"></div>
 </div>
-<div class="w"><nav class="tabs" aria-label="Bagian aplikasi" id="tabs"></nav></div>
+<div class="w"><div id="auth" class="authbar" aria-live="polite"></div><nav class="tabs" aria-label="Bagian aplikasi" id="tabs"></nav></div>
 <svg class="parang" aria-hidden="true"><rect width="100%" height="100%" fill="url(#parang)"/></svg>
 </header>
 
@@ -568,6 +570,95 @@ h1,h2{letter-spacing:-.02em}
 <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
 <script>
+// Penyambung ke Firebase. Menggantikan window.claude.use() yang hanya ada di claude.ai.
+(() => {
+  const V = 'https://www.gstatic.com/firebasejs/13.5.1/';
+  const cfg = {
+    apiKey: "AIzaSyCYkoxmplGbGHNnUSz5uUjS0u5uv_3N3iw",
+    authDomain: "redco-engagement-fit.firebaseapp.com",
+    projectId: "redco-engagement-fit",
+    storageBucket: "redco-engagement-fit.firebasestorage.app",
+    messagingSenderId: "77430208021",
+    appId: "1:77430208021:web:e6cdad5e479995bdddc01c"
+  };
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ready = Promise.all([import(V + 'firebase-app.js'), import(V + 'firebase-auth.js'), import(V + 'firebase-firestore.js')])
+    .then(([appM, A, F]) => {
+      const app = appM.initializeApp(cfg);
+      return {A, F, auth: A.getAuth(app), fs: F.getFirestore(app)};
+    })
+    .catch(e => { console.error('Firebase gagal dimuat', e); return null; });
+  // Snapshot dokumen: Firestore memakai exists() sebagai fungsi, kode halaman memakai properti.
+  const wrap = s => ({exists: s.exists(), data: () => s.data()});
+
+  window.claude = window.claude || {};
+  window.claude.use = async name => {
+    const fb = await ready;
+    if (!fb) return null;
+    const {A, F, auth, fs} = fb;
+    if (name === 'user') {
+      await auth.authStateReady();
+      return {
+        id: () => auth.currentUser?.uid ?? null,
+        isOwner: async () => {
+          const u = auth.currentUser;
+          if (!u?.email || !u.emailVerified) return false;
+          try { return (await F.getDoc(F.doc(fs, 'admins', u.email))).exists(); } catch (e) { return false; }
+        }
+      };
+    }
+    if (name === 'db') return {
+      doc: path => {
+        const ref = F.doc(fs, path);
+        return {
+          get: async () => wrap(await F.getDoc(ref)),
+          set: d => F.setDoc(ref, d),
+          delete: () => F.deleteDoc(ref),
+          onSnapshot: (next, err) => F.onSnapshot(ref, s => next(wrap(s)), err)
+        };
+      },
+      collection: cname => {
+        const ref = F.collection(fs, cname);
+        return {onSnapshot: (next, err) => F.onSnapshot(ref, next, err)};
+      }
+    };
+    if (name === 'downloads') return {
+      save: async ({filename, data}) => {
+        const url = URL.createObjectURL(new Blob([data], {type: 'application/pdf'}));
+        const a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+    };
+    return null; // 'sample' (analisis AI) dinonaktifkan pada versi ini
+  };
+
+  // Bilah masuk/keluar Google
+  const bar = document.getElementById('auth');
+  ready.then(async fb => {
+    if (!fb || !bar) return;
+    const {A, auth} = fb;
+    await auth.authStateReady();
+    const draw = (msg = '') => {
+      const u = auth.currentUser;
+      bar.innerHTML = u
+        ? `<span>Masuk sebagai <b style="font-weight:500">${esc(u.email)}</b></span><button type="button" class="btnx" id="authOut">Keluar</button>`
+        : `<span>Masuk dengan Google untuk mengisi survei dan melihat hasil.</span><button type="button" class="btnx" id="authIn">Masuk dengan Google</button>`;
+      if (msg) bar.insertAdjacentHTML('beforeend', `<span style="color:#B3261E;flex-basis:100%;text-align:right">${esc(msg)}</span>`);
+    };
+    bar.addEventListener('click', async e => {
+      const b = e.target.closest('button'); if (!b) return;
+      try {
+        if (b.id === 'authIn') { await A.signInWithPopup(auth, new A.GoogleAuthProvider()); location.reload(); }
+        if (b.id === 'authOut') { await A.signOut(auth); location.reload(); }
+      } catch (x) { draw('Gagal: ' + (x?.code || x?.message || 'kesalahan')); }
+    });
+    draw();
+  });
+})();
+</script>
+<script>
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -678,12 +769,12 @@ $('prev').onclick = () => { if (step > 0) { step--; renderStep(); $('sv').scroll
 $('next').onclick = async () => {
   if (step < STEPS.length - 1) { step++; renderStep(); $('sv').scrollIntoView({block:'start'}); return; }
   const m = $('svMsg');
-  if (!db || !uid) { m.innerHTML = '<div class="err">Penyimpanan belum tersedia. Pastikan Anda masuk ke claude.ai dan halaman ini dibagikan kepada Anda.</div>'; return; }
+  if (!db || !uid) { m.innerHTML = '<div class="err">Masuk dengan Google dulu (tombol di bagian atas halaman), lalu kirim lagi.</div>'; return; }
   const g = genOf(+S.lahir);
   const doc = {tahun: TAHUN, instansi: S.inst.trim().slice(0, 120), ikey: keyOf(S.inst), unit: S.unit.trim().slice(0, 80), ukey: keyOf(S.unit), gen: g, a: {...S.a}, p: {...S.p}, t: Object.fromEntries(Object.entries(S.t).map(([k, v]) => [k, String(v).trim().slice(0, 600)]).filter(x => x[1])), waktu: new Date().toISOString().slice(0, 10)};
   $('next').disabled = true; m.innerHTML = '<p class="small">Menyimpan…</p>';
   try { await db.doc('survei/' + uid).set(doc); mineDoc = doc; showMine(); m.innerHTML = '<div class="ok"><b>Terima kasih, jawaban Anda tersimpan.</b> Lihat hasil pribadi Anda di kolom kanan. Profil instansi diperbarui ketika peneliti membuka aplikasi.</div>' + `<div class="box" style="margin-top:12px"><h3>Hasil Anda</h3>${myResult(doc)}</div>`; }
-  catch (x) { m.innerHTML = `<div class="err">Gagal menyimpan: ${esc(x?.message || 'izin menulis ditolak')}. Minta peneliti mengundang Anda melalui tombol Share.</div>`; }
+  catch (x) { m.innerHTML = `<div class="err">Gagal menyimpan: ${esc(x?.message || 'izin menulis ditolak')}. Jika email Anda belum terdaftar sebagai responden, hubungi peneliti.</div>`; }
   $('next').disabled = false;
 };
 function showMine(){ $('mine').hidden = !mineDoc; if (mineDoc) { $('mineRes').innerHTML = myResult(mineDoc); $('mineTxt').textContent = `Tersimpan ${mineDoc.waktu} untuk ${mineDoc.instansi} (${genLabel(mineDoc.gen)}). Hasil ini hanya terlihat oleh Anda. Isi ulang survei untuk memperbaruinya.`; } renderUji(); }
@@ -988,7 +1079,7 @@ $('pdfBtn').onclick = async () => {
 let TEMA = null;
 function renderTema(){
   const k = $('pfInst').value || '*', t = TEMA?.groups?.[k];
-  const btn = owner ? `<button type="button" class="dk" id="temaGo">Rangkum cerita pegawai</button>` : '';
+  const btn = ''; // perangkuman tema butuh analisis AI, dinonaktifkan pada versi ini
   if (!t) { $('pfTema').innerHTML = `<div class="acts"><div><h3>Suara pegawai per pilar</h3><p class="small" style="margin:4px 0 0">${owner ? 'Belum ada ringkasan. Portal membaca cerita bebas dan merangkumnya menjadi tema, tanpa kutipan yang bisa mengenali orang.' : 'Ringkasan tema belum dibuat oleh peneliti.'}</p></div>${btn}</div><div id="temaMsg" aria-live="polite"></div>`; return; }
   $('pfTema').innerHTML = `<div class="acts"><div><h3>Suara pegawai per pilar</h3><p class="small" style="margin:4px 0 0">Tema dari ${t.n} cerita, dirangkum portal ${esc(t.waktu)}.</p></div>${btn}</div><div id="temaMsg" aria-live="polite"></div><div class="flow">${P.map(p => `<div><b style="${p.no === 'I' || p.no === 'II' ? 'background:var(--or)' : ''}">${p.no}</b><h3 style="font-size:16px">${esc(p.s)}</h3><ul class="small" style="margin:8px 0 0;padding-left:18px">${(t.tema?.[p.no] || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>Belum ada cerita.</li>'}</ul></div>`).join('')}</div>`;
 }
@@ -1207,7 +1298,7 @@ $('f').onsubmit = async e => {
   let teks = $('teks').value.trim();
   if (teks.length < 100) { st.innerHTML = '<div class="err">Isi naskah belum ada atau terlalu pendek. Unggah berkas, tempel teks, atau pakai naskah contoh.</div>'; return; }
   if (!sample) { try { sample = await window.claude?.use?.('sample'); } catch (x) {} }
-  if (!sample) { st.innerHTML = '<div class="err">Fitur analisis portal tidak tersedia di tampilan ini. Buka halaman ini dari claude.ai dalam keadaan masuk.</div>'; return; }
+  if (!sample) { st.innerHTML = '<div class="err">Analisis naskah dinonaktifkan pada versi ini. Profil dan riwayat tetap bisa dilihat.</div>'; return; }
   let cut = false; if (teks.length > MAX) { teks = teks.slice(0, MAX); cut = true; }
   const nd = needFor(gr), t0 = Date.now();
   $('go').disabled = true;
@@ -1256,7 +1347,7 @@ hot?.ready ? hot.ready(boot) : boot(hot?.data ?? {});
 (async () => {
   try { user = await window.claude?.use?.('user'); owner = (await user?.isOwner?.()) ?? false; uid = await user?.id?.(); } catch (e) {}
   try { db = await window.claude?.use?.('db'); } catch (e) {}
-  if (!db) { $('pfFoot').textContent = 'Penyimpanan bersama tidak tersedia di tampilan ini.'; renderStep(); return; }
+  if (!db) { $('pfFoot').textContent = 'Penyimpanan tidak tersedia. Muat ulang halaman, atau periksa koneksi internet.'; renderStep(); return; }
   renderStep();
   if (uid) { try { const s = await db.doc('survei/' + uid).get(); if (s.exists) { mineDoc = s.data(); if (mineDoc.tahun === TAHUN && !Object.keys(S.a).length) { S.a = {...mineDoc.a}; S.p = {...mineDoc.p}; S.t = {...(mineDoc.t || {})}; S.inst = mineDoc.instansi; S.unit = mineDoc.unit || ''; S.ok = true; renderStep(); } } showMine(); } catch (e) {} }
   db.doc('agregat/' + TAHUN).onSnapshot(s => { AGG = s.exists ? s.data() : null; refresh(); if (mineDoc) showMine(); }, () => {});
