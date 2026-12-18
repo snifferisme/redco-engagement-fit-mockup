@@ -1,42 +1,48 @@
-# REDCO Engagement Fit · Mockup
+# REDCO Engagement Fit
 
-Mockup statis satu file (`index.html`) untuk mempelajari tampilan dan alur aplikasi REDCO Engagement Fit. Tidak ada backend, tidak ada database, dan tidak ada panggilan AI. Semua data adalah contoh.
+Aplikasi ujicoba berbasis Model REDCO untuk mengukur kesesuaian rancangan kebijakan kepegawaian dengan kebutuhan pegawai ASN. Prakarsa: Iqbal Saffariz Santosa, riset disertasi Model REDCO, Sekolah Pascasarjana UGM.
 
-## Cara membuka
+Halaman ini berjalan di GitHub Pages dan memakai Firebase (Authentication dengan Google, dan Cloud Firestore) untuk menyimpan data.
 
-Klik dua kali `index.html`. Tidak perlu server atau instalasi.
+## Status
 
-## Isi
+- **Versi ujicoba.** Bukan layanan resmi pemerintah.
+- **Salinan belum terverifikasi.** `index.html` di repo ini dibuat ulang dari artifact asal dan memiliki ukuran 150.412 byte, sedangkan sumber asal melaporkan 150.418 byte. Belum dicocokkan byte per byte dengan versi asli dari pemilik.
+- **Analisis naskah dengan AI dinonaktifkan.** Tab Uji kebijakan tetap bisa diisi, tetapi tombol analisis menampilkan pesan bahwa fitur ini belum aktif.
+- **Ambang dan bobot belum dikalibrasi.** Ambang hijau 75 dan kuning 50 hanya titik awal. Bobot pilar I dan II berasal dari koefisien disertasi. Bobot pilar III–VI masih sementara.
 
-| Tab | Yang ada |
+## Cara kerja
+
+| Peran | Yang bisa dilakukan |
 |---|---|
-| 1. Isi survei | Enam bagian pilar, masing-masing dua pernyataan (skala 1–5, satu pernyataan dibalik), pertanyaan seberapa penting, dan kolom cerita. Di akhir muncul hasil pribadi. |
-| 2. Profil pegawai | KPI, peta kebutuhan pilar × generasi, dan batang harapan vs kondisi. Filter generasi tersedia. |
-| 3. Uji kebijakan | Tempel naskah, lalu klik uji. Muncul indeks 0–100, status hijau/kuning/merah, cakupan per pilar, dan celah. |
+| Tanpa login | Melihat halaman dan tombol masuk. Tidak bisa membaca data atau mengirim jawaban. |
+| Responden (terdaftar di `invited`) | Mengisi dan memperbarui survei sendiri, menghapus jawabannya, dan membaca agregat instansi (hanya kelompok dengan minimal 5 responden). |
+| Peneliti (terdaftar di `admins`) | Semua di atas, plus membaca semua jawaban, mengatur jumlah pegawai per instansi, dan menyusun agregat. |
 
-## Cara membangunnya sendiri (urutan belajar)
+Data disimpan di Firestore dengan struktur berikut:
 
-Urutan ini mengikuti struktur file. Setiap langkah bisa Anda kerjakan dan uji sebelum lanjut.
+- `survei/{uid}`: jawaban satu responden. Hanya responden itu dan peneliti yang bisa membacanya.
+- `invited/{email}`: daftar email responden. Hanya bisa dibaca peneliti.
+- `admins/{email}`: daftar email peneliti. Setiap orang hanya bisa membaca dokumennya sendiri.
+- `agregat/{tahun}` dan dokumen turunannya: rata-rata per instansi dan generasi. Dibaca oleh responden terdaftar, ditulis oleh peneliti.
 
-1. **Data pilar (`PILAR`).** Enam objek berisi nomor, nama, kalimat "seberapa penting", dua pernyataan dengan tanda arah (1 atau -1), dan kata kunci untuk uji naskah. Mulai dari sini karena semua tampilan membacanya.
-2. **Data profil (`GENS`).** Rata-rata kondisi dan harapan per generasi. Fungsi `agregat()` menghitung kolom "Semua" berdasarkan jumlah responden, sama seperti di aplikasi asli.
-3. **Rumus.** Selisih = max(0, harapan − kondisi). Pernyataan yang dibalik memakai `6 − skor`. Kategori: < 0,5 rendah, < 1 sedang, < 1,5 tinggi, ≥ 1,5 mendesak.
-4. **Survei.** `renderSurvei()` menggambar satu bagian pada satu waktu. Input dibaca lewat event delegation di `v-survei`, sehingga tidak perlu menyambungkan setiap elemen satu per satu.
-5. **Profil.** `renderProfil()` membuat KPI, `heatTable()` membuat peta panas, dan `pBar()` membuat batang per pilar.
-6. **Uji naskah.** `uji()` menghitung cakupan dari kata kunci, lalu indeks dihitung sebagai rata-rata tertimbang dengan bobot (1 + selisih).
+Aturan keamanan Firestore ada di konsol Firebase (tab Rules), bukan di repo ini. Pastikan aturan di konsol sesuai dengan yang dipakai saat aplikasi diuji.
 
-## Batasan mockup
+## Mengelola akses
 
-- Tidak ada penyimpanan. Jawaban survei hilang saat halaman ditutup.
-- Uji naskah hanya mencocokkan kata kunci. Hasilnya tidak mewakili penilaian portal atau model AI yang sebenarnya.
-- Ambang 75/50 dan bobot ini hanya titik awal. Bobot pilar III–VI belum punya dasar empiris.
-- Semua data profil adalah simulasi.
+Tambah atau hapus akses lewat Firestore Console, tanpa mengubah kode:
+
+1. Responden: buat dokumen di koleksi `invited` dengan ID berupa email Google mereka, huruf kecil semua.
+2. Peneliti: buat dokumen di koleksi `admins` dengan ID berupa email Google mereka, huruf kecil semua.
+
+## Batasan
+
+- Halaman bersifat publik. Keamanan data bergantung sepenuhnya pada aturan Firestore dan daftar `invited`/`admins`, bukan pada kerahasiaan kode.
+- Kunci API Firebase di kode bersifat publik dan memang dirancang untuk itu. Pembatasan referrer di Google Cloud Console disarankan sebagai lapisan tambahan.
+- Penilaian naskah oleh AI belum aktif. Hasil uji kebijakan belum mewakili penilaian portal yang sebenarnya.
 
 ## Langkah berikutnya
 
-Setelah mockup ini dipahami, versi berfungsi penuh memerlukan:
-
-- Backend (rencananya Firebase Firestore dan Firebase Auth), untuk menyimpan jawaban dan membedakan peneliti dan pengguna biasa.
-- Aturan keamanan Firestore yang membatasi akses per pengguna.
-- Analisis naskah lewat fungsi server, supaya kunci API tidak terlihat di halaman publik.
-- Sumber asli dari pemilik artifact untuk dibandingkan dengan mockup ini.
+- Cocokkan `index.html` dengan artifact asli dari pemilik.
+- Aktifkan analisis naskah lewat fungsi server, agar kunci API tidak terlihat di halaman publik.
+- Kalibrasi ambang dan bobot bersama pakar.
