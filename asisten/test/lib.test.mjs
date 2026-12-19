@@ -92,3 +92,25 @@ test('isAllowedRoute hanya menerima lima rute', () => {
   for (const r of ROUTES) assert.equal(isAllowedRoute(r), true);
   for (const r of ['', 'http://x', '../x', 'PROFIL', '#profil', 'profil/../users', null, undefined]) assert.equal(isAllowedRoute(r), false);
 });
+
+import { parseMarkdown } from '../lib.js';
+test('parseMarkdown: tebal dan kode sebaris dalam paragraf', () => {
+  assert.deepEqual(parseMarkdown('Ini **tebal** dan `kode`.'), [{ type: 'p', inline: [{ t: 'text', v: 'Ini ' }, { t: 'b', v: 'tebal' }, { t: 'text', v: ' dan ' }, { t: 'code', v: 'kode' }, { t: 'text', v: '.' }] }]);
+});
+test('parseMarkdown: daftar bernomor dan tak bernomor', () => {
+  const b = parseMarkdown('- a\n- b\n\n1. x\n2. y');
+  assert.equal(b[0].type, 'ul'); assert.equal(b[0].items.length, 2); assert.equal(b[1].type, 'ol'); assert.equal(b[1].items[1][0].v, 'y');
+});
+test('parseMarkdown: blok kode berpagar dan judul', () => {
+  const b = parseMarkdown('## Judul\n\n```svg\n<svg/>\n```');
+  assert.deepEqual(b[0], { type: 'h', level: 2, inline: [{ t: 'text', v: 'Judul' }] });
+  assert.deepEqual(b[1], { type: 'code', lang: 'svg', text: '<svg/>' });
+});
+test('parseMarkdown: HTML tetap teks biasa dan paragraf dipisah baris kosong', () => {
+  const b = parseMarkdown('<script>x()</script>\n\nkedua');
+  assert.equal(b.length, 2); assert.deepEqual(b[0].inline, [{ t: 'text', v: '<script>x()</script>' }]);
+});
+test('parseMarkdown: teks kosong atau null menghasilkan daftar kosong; pagar tak tertutup tidak hilang', () => {
+  assert.deepEqual(parseMarkdown(''), []); assert.deepEqual(parseMarkdown(null), []);
+  assert.equal(parseMarkdown('```\nbelum ditutup')[0].type, 'code');
+});

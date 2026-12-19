@@ -90,3 +90,38 @@ export function toMarkdown(thread) {
   }
   return out.join('\n');
 }
+
+// Markdown sederhana menjadi blok data; peramban membangun node DOM darinya (tanpa innerHTML).
+function inline(s) {
+  const out = []; const re = /\*\*([^*]+)\*\*|`([^`]+)`/g; let i = 0, m;
+  while ((m = re.exec(s))) {
+    if (m.index > i) out.push({ t: 'text', v: s.slice(i, m.index) });
+    out.push(m[1] !== undefined ? { t: 'b', v: m[1] } : { t: 'code', v: m[2] });
+    i = m.index + m[0].length;
+  }
+  if (i < s.length) out.push({ t: 'text', v: s.slice(i) });
+  return out;
+}
+export function parseMarkdown(text) {
+  if (!text) return [];
+  const lines = String(text).replace(/\r\n/g, '\n').split('\n'), blocks = [];
+  let para = [];
+  const flush = () => { if (para.length) { blocks.push({ type: 'p', inline: inline(para.join(' ')) }); para = []; } };
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i];
+    const f = /^```\s*([A-Za-z0-9_-]*)\s*$/.exec(l);
+    if (f) { flush(); const buf = []; i++; while (i < lines.length && !/^```\s*$/.test(lines[i])) buf.push(lines[i++]); blocks.push({ type: 'code', lang: f[1], text: buf.join('\n') }); continue; }
+    if (!l.trim()) { flush(); continue; }
+    const h = /^(#{1,6})\s+(.*)$/.exec(l);
+    if (h) { flush(); blocks.push({ type: 'h', level: h[1].length, inline: inline(h[2]) }); continue; }
+    const ul = /^\s*[-*]\s+(.*)$/.exec(l), ol = /^\s*\d+[.)]\s+(.*)$/.exec(l);
+    if (ul || ol) {
+      flush(); const tipe = ul ? 'ul' : 'ol', items = [];
+      for (; i < lines.length; i++) { const x = (ul ? /^\s*[-*]\s+(.*)$/ : /^\s*\d+[.)]\s+(.*)$/).exec(lines[i]); if (!x) { i--; break; } items.push(inline(x[1])); }
+      blocks.push({ type: tipe, items }); continue;
+    }
+    para.push(l.trim());
+  }
+  flush();
+  return blocks;
+}
