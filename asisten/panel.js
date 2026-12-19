@@ -44,9 +44,17 @@ const CSS = `
 .ask-card{align-self:stretch;border:1px solid #F2C14E;background:var(--note,#FBF3DE);color:var(--notei,#5E4E1F);border-radius:12px;padding:10px 12px;font-size:13px}
 .ask-card .t{font-weight:700;margin-bottom:4px}
 .ask-card .d{margin-bottom:8px;overflow-wrap:anywhere}
-.ask-card .row{display:flex;gap:8px}
-.ask-card button{border:1px solid var(--line,#E3E8F4);background:var(--card,#fff);color:inherit;border-radius:8px;padding:6px 12px;font:600 12.5px var(--body,system-ui);cursor:pointer}
+.ask-card .row{display:flex;justify-content:flex-end;gap:8px;margin-top:2px}
+.ask-card button{height:36px;min-width:104px;padding:0 16px;border-radius:10px;border:1px solid var(--line,#E3E8F4);background:var(--card,#fff);color:var(--ink,#151C40);font:600 13px var(--body,system-ui);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.ask-card button:hover{background:var(--pan2,#EAEEFB)}
 .ask-card button.ok{background:#25317A;color:#fff;border-color:#25317A}
+.ask-card button.ok:hover{background:#34439C}
+#askPanel button{min-height:32px;padding:0 12px;border-radius:10px;font-size:13px;line-height:1.2;box-shadow:none}
+#askPanel .ask-head button{min-height:0;width:30px;height:30px;padding:0;border-radius:8px}
+#askPanel .ask-mode button{min-height:28px;padding:0 12px;border-radius:999px}
+#askPanel .ask-ref{min-height:0;height:22px;padding:0 8px;border-radius:6px;font-size:12px}
+#askPanel .ask-newrow{min-height:0;padding:8px}
+#askPanel .ask-row button{min-height:0;padding:4px 8px}
 .ask-a code{background:var(--pan2,#EAEEFB);padding:1px 5px;border-radius:5px;font-size:12.5px}
 .ask-a pre{background:#0F1430;color:#E8EBFA;padding:10px;border-radius:10px;overflow:auto;font-size:12px;margin:0 0 8px}
 .ask-a pre code{background:none;padding:0}
