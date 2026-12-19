@@ -64,10 +64,15 @@ async function main() {
 
   await pastikanSubdomain(token, acc);
 
-  const form = new FormData();
-  form.append('metadata', new Blob([JSON.stringify(meta)], { type: 'application/json' }));
-  for (const m of MODULES) form.append(m, new Blob([await readFile(path.join(dir, m))], { type: 'application/javascript+module' }), m);
-  const up = await cf(token, 'PUT', `/accounts/${acc}/workers/scripts/${NAME}`, form, true);
+  const kirim = async metadata => {
+    const form = new FormData();
+    form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
+    for (const m of MODULES) form.append(m, new Blob([await readFile(path.join(dir, m))], { type: 'application/javascript+module' }), m);
+    return cf(token, 'PUT', `/accounts/${acc}/workers/scripts/${NAME}`, form, true);
+  };
+  let up = await kirim(meta);
+  // Migrasi Durable Object hanya boleh dipasang sekali; unggahan ulang cukup tanpa migrasi.
+  if (!up.ok && JSON.stringify(up.j).includes('10079')) { const { migrations, ...tanpa } = meta; up = await kirim(tanpa); }
   if (!up.ok) throw new Error(galat('unggah Worker', up));
   console.log('Worker terunggah:', NAME);
 

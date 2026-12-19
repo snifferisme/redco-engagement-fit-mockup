@@ -36,3 +36,14 @@ test('isAdmin membaca admins/{email} dengan ID token pengguna', async () => {
 test('isAdmin false untuk 403 dan 404', async () => {
   for (const status of [403, 404]) assert.equal(await isAdmin('a@b.co', 't', async () => new Response('{}', { status })), false);
 });
+
+import { readFileSync } from 'node:fs';
+test('auth.js tidak memakai Buffer (tidak ada di Cloudflare Workers tanpa nodejs_compat)', () => {
+  assert.doesNotMatch(readFileSync(new URL('../src/auth.js', import.meta.url), 'utf8'), /\bBuffer\b/);
+});
+test('verifyIdToken menerima token sah walau Buffer tidak tersedia', async () => {
+  const token = await makeToken(), o = await opts();
+  const B = globalThis.Buffer; delete globalThis.Buffer;
+  try { assert.deepEqual(await verifyIdToken(token, o), { uid: 'uid-1', email: 'peneliti@example.com' }); }
+  finally { globalThis.Buffer = B; }
+});

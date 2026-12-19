@@ -15,8 +15,8 @@ export async function fetchGoogleKeys(fetchFn = fetch, now = Date.now) {
   return keyCache.jwks;
 }
 
-const dec = s => Buffer.from(s, 'base64url');
-const parse = s => JSON.parse(dec(s).toString('utf8'));
+const dec = s => { const b = atob(s.replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+const parse = s => JSON.parse(new TextDecoder().decode(dec(s)));
 
 export async function verifyIdToken(token, { projectId, fetchKeys, now }) {
   const bad = m => new AuthError(m, 401);
@@ -28,7 +28,7 @@ export async function verifyIdToken(token, { projectId, fetchKeys, now }) {
   const jwk = (await fetchKeys()).keys?.find(k => k.kid === head.kid);
   if (!jwk) throw bad('kunci tidak dikenal');
   const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
-  const okSig = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, dec(parts[2]), Buffer.from(parts[0] + '.' + parts[1]));
+  const okSig = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, dec(parts[2]), new TextEncoder().encode(parts[0] + '.' + parts[1]));
   if (!okSig) throw bad('tanda tangan tidak sah');
   if (payload.aud !== projectId) throw bad('aud salah');
   if (payload.iss !== 'https://securetoken.google.com/' + projectId) throw bad('iss salah');
