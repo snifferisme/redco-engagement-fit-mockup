@@ -49,7 +49,7 @@
 --bg:#FFFFFF;--pan:rgba(255,255,255,.62);--pan2:#E9EDF8;--line:rgba(37,49,122,.12);--line2:rgba(37,49,122,.2);
 --g:#1E7A55;--y:#F2C14E;--r:#B3261E;
 --note:#FFF4DF;--notei:#6A4507;
---gX:#3F5FD8;--gY:#E08A1C;--gZ:#0E9C8B;
+--gX:#3F5FD8;--gY:#9C2F6B;--gZ:#0E9C8B;
 --t1:#151C40;--t2:#4D5679;--s1:transparent;--s2:rgba(255,255,255,.7);
 --disp:"Bricolage Grotesque","Plus Jakarta Sans",system-ui,sans-serif;
 --body:"Plus Jakarta Sans",system-ui,"Segoe UI",sans-serif;
@@ -800,7 +800,7 @@ body{background:var(--embun);font-family:var(--body);letter-spacing:-.003em}
 
 /* ---------- bilah atas: rata, tipis, penuh ---------- */
 #app .appbar{padding-top:0;background:rgba(245,246,250,.78);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-bottom:1px solid var(--line)}
-#app .appbar .bar{min-height:68px;border-radius:0;padding:10px 24px;background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;width:100%;max-width:1288px}
+#app .appbar .bar{min-height:68px;border-radius:0;padding:10px 24px;background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;width:100%;max-width:1240px}
 #app .brand svg{width:38px;height:38px}
 #app .brand b{font-family:"Bricolage Grotesque",var(--disp);font-size:20px;font-weight:700;letter-spacing:-.02em}
 #app .brand span{font-family:var(--body);font-size:13px;color:var(--mut2)}
@@ -1038,10 +1038,8 @@ body[data-state=login] #gate,body[data-state=noaccess] #gate{background:
 #app .sar{background:#fff;box-shadow:none;padding:20px 22px 18px 26px}
 #app .sar::after{width:3px}
 #app .rumd{margin-top:12px;border-radius:12px;border:1px solid rgba(232,150,42,.25);background:#FFFAF3;overflow:hidden}
-#app .rumd summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:10px 14px;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--soga)}
+#app .rumd summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--soga)}
 #app .rumd summary::-webkit-details-marker{display:none}
-#app .rumd summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s var(--ease)}
-#app .rumd[open] summary::before{transform:rotate(45deg) translate(-2px,-2px)}
 #app .rumd .rum{margin:0;border:0;border-top:1px solid rgba(232,150,42,.2);border-radius:0;background:transparent;color:#5A3A10;font-size:15px;line-height:1.6;padding:12px 14px 14px}
 #app .sar .rum{background:#FFFAF3;border-color:rgba(232,150,42,.25);color:#5A3A10}
 
@@ -1078,6 +1076,61 @@ body[data-state=login] #gate,body[data-state=noaccess] #gate{background:
  body #askPanel .ask-head button{min-width:40px;min-height:40px}
  body #askPanel .ask-hero{height:clamp(150px,40cqh,260px)}
 }
+
+/* =====================================================================
+   Putaran akhir: kuning hanya untuk status, kunyit hanya untuk merek
+   ===================================================================== */
+/* catatan, label simulasi, dan rumusan: netral-nila, bukan kuning */
+#app .note{background:#F1F4FF;color:#26306B;border:1px solid rgba(59,76,176,.18);border-radius:12px}
+#app .note a{color:var(--nila);font-weight:600}
+#app .simtag{background:#F1F2F7;color:#3E4666;border:1px solid var(--line2);font-weight:500;border-radius:12px;align-items:flex-start;padding:7px 12px;line-height:1.45}
+#app .simtag::before{content:"";flex:none;width:7px;height:7px;margin-top:.5em;border-radius:50%;background:#8A90AB}
+#app .rumd{border-color:rgba(59,76,176,.18);background:#F7F8FD}
+#app .rumd summary{color:var(--nila)}
+#app .rumd .rum,#app .sar .rum{background:#F7F8FD;border-color:rgba(59,76,176,.16);color:#26306B}
+#app .rumd .rum{border-top:1px solid rgba(59,76,176,.14)}
+#app .sar[style*="sky"]::after{background:var(--nila2)}
+#app .actc .tg span.hot{background:#EEF1FD;color:#26306B;border-color:rgba(59,76,176,.18)}
+#app .actc .vo{background:#F3F5FD;border-left-color:var(--nila2)}
+#app .why{background:#F5F6FA}
+/* aksen merek: nila; kunyit disisakan untuk logo dan kata "cocok" */
+#app .eyebrow,#app #dash section.panel>.acts:first-child h3::before{color:var(--nila2)}
+#app .hero .kick,#gate .gover{background:#F1F4FF;border-color:rgba(59,76,176,.2);color:#2E3B92}
+#app .howto li:nth-child(3) b,#gate .ghow li:nth-child(3) b{color:var(--nila)}
+#app .steps i.on{background:var(--nilaGrad)}
+#app .side li::marker{color:var(--nila2)}
+#app .flow b[style*="--or"]{background:var(--nila2)!important;color:#fff}
+#app .hero .txt::after,#gate .gwrap:not(.narrow) .gtxt::after{background:radial-gradient(circle,rgba(190,202,255,.42) 0%,transparent 68%)}
+
+/* kartu prioritas: rincian dapat dilipat */
+#app .actd{position:relative;z-index:1;border-top:1px solid var(--line);padding-top:10px;margin-top:2px}
+#app .actd summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:var(--nila);min-height:32px}
+#app .actd summary::-webkit-details-marker{display:none}
+#app .actd>div,#app .actd>.r90,#app .actd>p{margin-top:10px}
+
+/* survei: kartu samping mengikuti isinya */
+#app #v-survei .side>.card{flex:none}
+
+/* ukuran teks terkecil di desktop: 12,5 px */
+@media (min-width:641px){
+ #app .actc .tg span,#app .chip,#app .rel,#app .rpill,#app .rwrap{font-size:12.5px}
+ #app .hm td small,#app .heat td small,#app .hm.cmp td small{font-size:12px}
+ #app .dbax,#app .pg,#app .cpx .h,#app .cpx .nm small,#app .bl .h,#app .trd .h,#app .trd .c.e,#app .scl p,#app .q .code{font-size:12.5px}
+ #app .lg,#app .wheel .wl{font-size:13px}
+ #app .r90 div,#app .actc .mt{font-size:13px}
+ #app .prow .mini em,#app .scl .ax{font-size:11.5px}
+}
+
+/* ---------- tombol REFA: label "Tanya REFA!" yang ikut saat diseret ---------- */
+body #askBtn::after{content:"Tanya REFA!";position:absolute;top:50%;right:calc(100% + 12px);transform:translateY(-50%);white-space:nowrap;padding:9px 14px;border-radius:14px;background:var(--nilaGrad);color:#fff;font:600 14px/1 var(--body);letter-spacing:-.005em;box-shadow:0 12px 26px -12px rgba(15,20,51,.6);transition:opacity .35s ease,transform .35s ease}
+body #askBtn::before{content:"";position:absolute;top:50%;right:calc(100% + 7px);width:11px;height:11px;margin-top:-5.5px;background:#2C3B9C;transform:rotate(45deg);border-radius:2px;transition:opacity .35s ease}
+body #askBtn.lab-r::after{right:auto;left:calc(100% + 12px)}
+body #askBtn.lab-r::before{right:auto;left:calc(100% + 7px)}
+body #askBtn.lab-off::after{opacity:0;transform:translateY(-50%) scale(.92);pointer-events:none}
+body #askBtn.lab-off::before{opacity:0}
+body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
+@media (max-width:640px){body #askBtn::after{font-size:13px;padding:8px 12px}}
+@media print{body #askBtn::after,body #askBtn::before{display:none}}
 </style>
 </head>
 <body data-state="splash">
@@ -1648,7 +1701,7 @@ const WL = [['Sumber daya','kerja'],['Sumber daya','personal'],['Tata kelola','t
   const c = 200, D = 106;
   const pets = P.map((p, i) => { const a = i * 60, emp = i < 2, rad = (a - 90) * Math.PI / 180, x = c + D * Math.cos(rad), y = c + D * Math.sin(rad);
     return `<g><ellipse class="pet" cx="${c}" cy="${c - D}" rx="50" ry="82" transform="rotate(${a} ${c} ${c})" fill="url(#${emp ? 'pk' : 'pg'})" stroke="${emp ? '#E0841A' : 'rgba(37,49,122,.22)'}" stroke-width="1.2"/><text x="${x.toFixed(1)}" y="${(y - 8).toFixed(1)}" text-anchor="middle" font-family="'Bricolage Grotesque',sans-serif" font-size="24" font-weight="700" fill="${emp ? '#3A2300' : '#25317A'}">${p.no}</text><text x="${x.toFixed(1)}" y="${(y + 11).toFixed(1)}" class="wn" text-anchor="middle" font-size="10.5" font-weight="600" fill="${emp ? '#5A3500' : '#4D5679'}">${esc(WL[i][0])}</text><text x="${x.toFixed(1)}" y="${(y + 24).toFixed(1)}" class="wn" text-anchor="middle" font-size="10.5" font-weight="600" fill="${emp ? '#5A3500' : '#4D5679'}">${esc(WL[i][1])}</text></g>`; }).join('');
-  const WHEELSVG = `<svg viewBox="0 0 400 400" font-family="'Plus Jakarta Sans', sans-serif"><defs><linearGradient id="pk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD08A"/><stop offset="1" stop-color="#F2A23A"/></linearGradient><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="#E6EBFB" stop-opacity=".75"/></linearGradient><radialGradient id="cg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#3B4CB0"/><stop offset="1" stop-color="#1C2563"/></radialGradient></defs><g class="orb"><circle cx="${c}" cy="${c}" r="196" fill="none" stroke="#25317A" stroke-opacity=".22" stroke-dasharray="2 8"/><circle cx="${c}" cy="4" r="7" fill="#3F5FD8"/><circle cx="${(c + 196 * Math.cos(Math.PI / 6)).toFixed(1)}" cy="${(c + 196 * Math.sin(Math.PI / 6)).toFixed(1)}" r="7" fill="#E08A1C"/><circle cx="${(c - 196 * Math.cos(Math.PI / 6)).toFixed(1)}" cy="${(c + 196 * Math.sin(Math.PI / 6)).toFixed(1)}" r="7" fill="#0E9C8B"/></g>${pets}<circle cx="${c}" cy="${c}" r="64" fill="#fff" opacity=".6"/><circle cx="${c}" cy="${c}" r="57" fill="url(#cg)"/><text x="${c}" y="${c - 3}" text-anchor="middle" font-family="'Bricolage Grotesque',sans-serif" font-size="15" font-weight="700" fill="#fff">Work</text><text x="${c}" y="${c + 16}" text-anchor="middle" font-family="'Bricolage Grotesque',sans-serif" font-size="15" font-weight="700" fill="#fff">engagement</text></svg><div class="wl"><span><i style="background:linear-gradient(#FFD08A,#F2A23A)"></i>Bobot empiris (pilar I, II)</span><span><i style="background:#fff;border:1px solid rgba(37,49,122,.3)"></i>Bobot sementara</span><span><i style="background:#3F5FD8"></i><i style="background:#E08A1C"></i><i style="background:#0E9C8B"></i>Gen X, Y, Z</span></div>`;
+  const WHEELSVG = `<svg viewBox="0 0 400 400" font-family="'Plus Jakarta Sans', sans-serif"><defs><linearGradient id="pk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD08A"/><stop offset="1" stop-color="#F2A23A"/></linearGradient><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="#E6EBFB" stop-opacity=".75"/></linearGradient><radialGradient id="cg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#3B4CB0"/><stop offset="1" stop-color="#1C2563"/></radialGradient></defs><g class="orb"><circle cx="${c}" cy="${c}" r="196" fill="none" stroke="#25317A" stroke-opacity=".22" stroke-dasharray="2 8"/><circle cx="${c}" cy="4" r="7" fill="#3F5FD8"/><circle cx="${(c + 196 * Math.cos(Math.PI / 6)).toFixed(1)}" cy="${(c + 196 * Math.sin(Math.PI / 6)).toFixed(1)}" r="7" fill="#9C2F6B"/><circle cx="${(c - 196 * Math.cos(Math.PI / 6)).toFixed(1)}" cy="${(c + 196 * Math.sin(Math.PI / 6)).toFixed(1)}" r="7" fill="#0E9C8B"/></g>${pets}<circle cx="${c}" cy="${c}" r="64" fill="#fff" opacity=".6"/><circle cx="${c}" cy="${c}" r="57" fill="url(#cg)"/><text x="${c}" y="${c - 3}" text-anchor="middle" font-family="'Bricolage Grotesque',sans-serif" font-size="15" font-weight="700" fill="#fff">Work</text><text x="${c}" y="${c + 16}" text-anchor="middle" font-family="'Bricolage Grotesque',sans-serif" font-size="15" font-weight="700" fill="#fff">engagement</text></svg><div class="wl"><span><i style="background:linear-gradient(#FFD08A,#F2A23A)"></i>Bobot empiris (pilar I, II)</span><span><i style="background:#fff;border:1px solid rgba(37,49,122,.3)"></i>Bobot sementara</span><span><i style="background:#3F5FD8"></i><i style="background:#9C2F6B"></i><i style="background:#0E9C8B"></i>Gen X, Y, Z</span></div>`;
 document.querySelectorAll('.wheel').forEach(w => { const k = w.id === 'wheel2' ? '' : 'g'; w.innerHTML = WHEELSVG.replace(/id="(\w+)"/g, 'id="$1' + k + '"').replace(/url\(#(\w+)\)/g, 'url(#$1' + k + ')'); });
 })();
 
@@ -1794,7 +1847,7 @@ function unitOptions(ik){ const g = profileSrc()?.groups?.[ik]; return g?.units 
 function instOptions(){ const a = profileSrc(); return a ? Object.entries(a.groups).filter(([k, v]) => k !== '*' && !v.sim).map(([k, v]) => ({k, label: v.label, n: v.n})) : []; }
 
 // ---------- profile view ----------
-const GC = {X:'#3F5FD8', Y:'#E08A1C', Z:'#0E9C8B'};
+const GC = {X:'#3F5FD8', Y:'#9C2F6B', Z:'#0E9C8B'};
 function heatColor(l){ return l == null ? ['#F1F4F8','#556479'] : [['#D3EEDD','#1B5E3B'],['#FBE7A1','#5C4500'],['#F7B267','#4A2500'],['#D2382E','#fff']][l]; }
 let dGen = 'all', rdOn = {X:true, Y:true, Z:true};
 function tipShow(e, html){ const t = $('dTip'), r = $('dash').getBoundingClientRect(); t.innerHTML = html; t.classList.add('on'); const x = Math.min(e.clientX - r.left + 14, r.width - 250), y = e.clientY - r.top + 14; t.style.left = x + 'px'; t.style.top = y + 'px'; }
@@ -1895,10 +1948,10 @@ function renderActions(gr, CE, GL){
   $('pfAct').innerHTML = L.map((x, k) => `<article class="actc" style="--hc:${HC[x.l]};--hb:${HB[x.l]}"><div class="rk"><b>${k + 1}</b><div><h4>Pilar ${x.p.no} · ${esc(x.p.s)}</h4><div class="mt">Selisih ${fmt(x.g)} dari 4 · ${LV[x.l].toLowerCase()}${x.l === 3 ? ' (mendesak)' : ''}</div></div></div>
 <div class="tg">${dGen === 'all' && x.gens.length ? `<span class="hot">Paling terasa: Gen ${x.gens[0][0]} (${fmt(x.gens[0][1])})</span>` : ''}${x.units.length > 1 ? `<span class="hot">Unit terberat: ${esc(x.units[0][0])} (${fmt(x.units[0][1])})</span>` : ''}${BETA[x.p.no] ? `<span>Pengaruh pada engagement signifikan (β ${fmt(BETA[x.p.no][dGen] ?? BETA[x.p.no].all, 3)})</span>` : '<span>Bobot pilar masih sementara</span>'}</div>
 <div class="why"><b>Mengapa:</b> harapan ${fmt(x.imp, 1)} tetapi kondisi ${fmt(x.cond, 1)} dari 5. ${x.why}</div>
-<div><p style="margin:0 0 4px"><b>Arah program:</b></p><ul class="prg">${x.act.p.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+<details class="actd"><summary>Arah program dan rencana 90 hari</summary><div><p style="margin:0 0 4px"><b>Arah program:</b></p><ul class="prg">${x.act.p.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
 ${x.tema ? `<div class="vo">Suara pegawai: ${esc(x.tema)}</div>` : ''}
 <div class="r90"><div><b>Bulan 1</b>Bahas temuan dengan ${x.units.length > 1 ? 'unit kerja ' + esc(x.units[0][0].replace(/^SIMULASI · /, '')) : 'unit kerja terkait'}.</div><div><b>Bulan 2</b>Rumuskan dan uji coba langkah perbaikan di unit kerja tersebut.</div><div><b>Bulan 3</b>Pantau perubahan melalui survei singkat Pilar ${x.p.no}.</div></div>
-<p class="mt"><b>Ukuran keberhasilan:</b> selisih turun di bawah 1,0 pada survei ${TAHUN + 1}. Indikator proses: ${esc(x.act.u)}</p></article>`).join('');
+<p class="mt"><b>Ukuran keberhasilan:</b> selisih turun di bawah 1,0 pada survei ${TAHUN + 1}. Indikator proses: ${esc(x.act.u)}</p></details></article>`).join('');
 }
 // ---------- partisipasi ----------
 let PEG = null;
@@ -1915,7 +1968,7 @@ function partTile(gr, CE, GL){
 function renderPegEdit(gr){
   if (!owner || !db) { $('pegEdit').innerHTML = ''; return; }
   const ik = $('pfInst').value, pg = pegOf(ik) || {}, us = Object.entries(gr.units || {}).sort((a, b) => a[1].label.localeCompare(b[1].label, 'id', {numeric: true}));
-  $('pegEdit').innerHTML = `<details class="pe"${pg.all ? '' : ' open'}><summary>Atur jumlah pegawai ${esc(gr.label.replace(/^SIMULASI · /, ''))} (untuk tingkat partisipasi)</summary><p class="small" style="margin:6px 0 0">Hanya peneliti yang dapat mengubah. Isi dari data kepegawaian instansi per ${TAHUN}.</p><div class="pgr"><label>Seluruh pegawai<input type="text" inputmode="numeric" data-k="all" value="${pg.all ?? ''}"></label>${G.map(g => `<label>Gen ${g}<input type="text" inputmode="numeric" data-k="${g}" value="${pg[g] ?? ''}"></label>`).join('')}${us.map(([k, u]) => `<label>${esc(u.label)}<input type="text" inputmode="numeric" data-u="${esc(k)}" value="${pg.units?.[k] ?? ''}"></label>`).join('')}</div><div class="acts" style="margin-top:10px;justify-content:flex-end"><span class="small" id="pegMsg" aria-live="polite"></span><button type="button" class="btnx" id="pegSave">Simpan jumlah pegawai</button></div></details>`;
+  $('pegEdit').innerHTML = `<details class="pe"><summary>Atur jumlah pegawai ${esc(gr.label.replace(/^SIMULASI · /, ''))} (untuk tingkat partisipasi)</summary><p class="small" style="margin:6px 0 0">Hanya peneliti yang dapat mengubah. Isi dari data kepegawaian instansi per ${TAHUN}.</p><div class="pgr"><label>Seluruh pegawai<input type="text" inputmode="numeric" data-k="all" value="${pg.all ?? ''}"></label>${G.map(g => `<label>Gen ${g}<input type="text" inputmode="numeric" data-k="${g}" value="${pg[g] ?? ''}"></label>`).join('')}${us.map(([k, u]) => `<label>${esc(u.label)}<input type="text" inputmode="numeric" data-u="${esc(k)}" value="${pg.units?.[k] ?? ''}"></label>`).join('')}</div><div class="acts" style="margin-top:10px;justify-content:flex-end"><span class="small" id="pegMsg" aria-live="polite"></span><button type="button" class="btnx" id="pegSave">Simpan jumlah pegawai</button></div></details>`;
 }
 document.addEventListener('click', async e => {
   if (e.target.id !== 'pegSave') return;
@@ -2599,6 +2652,24 @@ document.addEventListener('pointerdown', e => {
   const min = p.querySelector('button[aria-label="Kecilkan ke tombol REFA"]');
   if (min) { e.preventDefault(); min.click(); }
 }, true);
+// Tampilan saja: label "Tanya REFA!" pindah sisi bila tombol dekat tepi kiri;
+// di ponsel label tampil sebentar (saat dibuka dan saat pindah halaman) agar tidak menutupi teks.
+(() => {
+  let t = 0;
+  const setup = fab => {
+    const side = () => { const r = fab.getBoundingClientRect(); if (r.width) fab.classList.toggle('lab-r', r.left < 150); };
+    const peek = ms => {
+      clearTimeout(t); fab.classList.remove('lab-off');
+      if (innerWidth <= 640) t = setTimeout(() => fab.classList.add('lab-off'), ms);
+    };
+    new MutationObserver(side).observe(fab, {attributes: true, attributeFilter: ['style', 'hidden', 'class']});
+    addEventListener('resize', () => { side(); peek(5000); });
+    addEventListener('hashchange', () => peek(4000));
+    side(); peek(6000);
+  };
+  const find = () => { const f = document.getElementById('askBtn'); if (f && !f.dataset.lab) { f.dataset.lab = '1'; setup(f); return true; } return false; };
+  if (!find()) { const mo = new MutationObserver(() => { if (find()) mo.disconnect(); }); mo.observe(document.body, {childList: true}); }
+})();
 </script>
 </body>
 </html>
