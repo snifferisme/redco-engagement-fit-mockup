@@ -225,7 +225,7 @@ export function mountAssistant({ session, workerUrl, go, app, users, role }) {
         for (const tc of m.tool_calls || []) {
           let args = {}; try { args = JSON.parse(tc.function.arguments); } catch { /* kosong */ }
           if (tc.function.name === 'buat_gambar') msgs.append(figure(args.judul, args.svg));
-          else if (LABEL[tc.function.name]) msgs.append(el('div', { class: 'ask-chip' }, LABEL[tc.function.name] + (args.rute ? ': ' + args.rute : '')));
+          else msgs.append(el('div', { class: 'ask-chip' }, (LABEL[tc.function.name] || 'Memanggil ' + tc.function.name) + (args.rute ? ': ' + args.rute : '')));
         }
       }
     }
@@ -329,7 +329,10 @@ export function mountAssistant({ session, workerUrl, go, app, users, role }) {
     const hasil = await runTurn({
       mode: S.mode, messages: trimHistory(kirim),
       post: async (m, mode) => fetch(workerUrl.replace(/\/$/, '') + '/chat', { method: 'POST', signal: S.abort.signal, headers: { 'content-type': 'application/json', authorization: 'Bearer ' + await session.getIdToken() }, body: JSON.stringify({ mode, messages: m }) }),
-      handleClientTool,
+      handleClientTool: async e => {
+        try { return await handleClientTool(e); }
+        catch (x) { const m = x?.message || String(x); msgs.append(el('div', {class: 'ask-err', role: 'alert'}, el('b', {}, 'Alat ' + e.name + ' gagal: '), m)); scroll(); throw x; }
+      },
       onEvent: e => { teks += e.delta; renderMarkdown(S.live, teks); scroll(); }
     });
     const dihentikan = S.abort.signal.aborted;

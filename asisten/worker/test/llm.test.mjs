@@ -130,3 +130,9 @@ test('system prompt tidak lagi menyatakan semua tool hanya membaca, dan mengatur
   assert.match(s, /hasil tool/);
   assert.match(s, /jawaban perorangan/);
 });
+test('system prompt mewajibkan memanggil tool akun, bukan hanya menjelaskan langkah manual', () => {
+  const s = buildSystemTautan('x', 'ringkas');
+  assert.match(s, /kelola_user/);
+  assert.match(s, /panggil tool/i);
+  assert.match(s, /jangan hanya menjelaskan langkah/i);
+});
