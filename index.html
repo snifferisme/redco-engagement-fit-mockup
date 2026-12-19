@@ -424,16 +424,20 @@ body:not([data-state=app]) .app,body:not([data-state=app]) .bnav{display:none!im
 .acctbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 4px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:14px}
 .acctbtn .aname{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .acctbtn svg{width:16px;height:16px;flex:none}
+@media (max-width:640px){.acctbtn{padding:4px 10px 4px 4px}.acctbtn .aname{display:none}}
 .avatar{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;overflow:hidden;background:#25317A;color:#fff;font:700 13px var(--disp);flex:none}
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .avatar.big{width:44px;height:44px;font-size:16px}
-.acctmenu{position:absolute;right:0;top:calc(100% + 8px);width:268px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px rgba(21,28,64,.22);padding:8px;z-index:40}
+.acctmenu{position:absolute;right:0;top:calc(100% + 8px);width:min(320px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px rgba(21,28,64,.22);padding:8px;z-index:40}
 .ainfo{display:flex;gap:12px;align-items:center;padding:10px 10px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}
-.ainfo b{display:block;font-size:15px;line-height:1.25}.ainfo small{display:block;color:var(--mut);font-size:12.5px;overflow-wrap:anywhere}
+.ainfo>div{min-width:0;flex:1}
+.ainfo b{display:block;font-size:15px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ainfo small{display:block;color:var(--mut);font-size:12.5px;line-height:1.45;overflow-wrap:break-word}
 .arole{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:2px 9px;background:var(--pan2);color:var(--navy)}
 .acctmenu a,.acctmenu button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-weight:500;text-decoration:none;text-align:left}
 .acctmenu a:hover,.acctmenu button:hover{background:var(--pan2)}
 .acctmenu .aout{color:var(--r);font-weight:700}
+.acctmenu .aout.armed,.acctmenu .aout.armed:hover{background:var(--r);color:#fff}
 .acctmenu svg{width:18px;height:18px}
 @media (min-width:900px){.acctmenu .ph-only{display:none}}
 @media (max-width:760px){.gscreen .wheel{display:none}.gwrap{padding-block:24px}}
@@ -915,20 +919,40 @@ details.story[open] summary{margin-bottom:12px}
     return 'Gagal masuk: ' + esc(c || x?.message || 'kesalahan tidak dikenal');
   };
   const doLogout = async fb => { try { await fb.A.signOut(fb.auth); } catch (e) {} location.hash = ''; location.reload(); };
+  // Email dipecah hanya setelah '@' dan titik, tidak pernah di tengah kata. Teks di-escape dulu.
+  const mailHtml = e => esc(e).replace(/@/g, '@<wbr>').replace(/\./g, '.<wbr>');
   const drawAcct = (fb, role) => {
     const u = fb.auth.currentUser, name = u.displayName || u.email, box = $$('acct');
-    box.innerHTML = `<button type="button" class="acctbtn" id="acctBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="acctMenu"><span id="acctAv"></span><span class="aname">${esc(name.split(' ')[0])}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-<div class="acctmenu" id="acctMenu" role="menu" hidden><div class="ainfo"><span id="acctAv2"></span><div><b>${esc(name)}</b><small>${esc(u.email)}</small><span class="arole">${esc(ROLE_LABEL[role] || '')}</span></div></div>
+    box.innerHTML = `<button type="button" class="acctbtn" id="acctBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="acctMenu" title="${esc(name)}"><span id="acctAv"></span><span class="aname">${esc(name.split(' ')[0])}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="acctmenu" id="acctMenu" role="menu" aria-labelledby="acctBtn" hidden><div class="ainfo"><span id="acctAv2"></span><div><b title="${esc(name)}">${esc(name)}</b><small title="${esc(u.email)}">${mailHtml(u.email)}</small><span class="arole">${esc(ROLE_LABEL[role] || '')}</span></div></div>
 ${role === 'owner' || role === 'admin' ? '<a role="menuitem" href="#users" class="ph-only"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Users</a>' : ''}
-<button type="button" role="menuitem" class="aout" id="authOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Logout</button></div>`;
+<button type="button" role="menuitem" class="aout" id="authOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Logout</span></button></div>`;
     $$('acctAv').replaceWith(avatar(u)); $$('acctAv2').replaceWith(avatar(u, true));
-    const btn = $$('acctBtn'), menu = $$('acctMenu');
-    const close = () => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
-    btn.addEventListener('click', e => { e.stopPropagation(); const open = menu.hidden; menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); });
+    const btn = $$('acctBtn'), menu = $$('acctMenu'), out = $$('authOut');
+    const items = () => [...menu.querySelectorAll('[role=menuitem]')].filter(x => x.getClientRects().length);
+    let armTimer = null;
+    // Logout dua langkah: klik pertama meminta konfirmasi selama 3 detik, klik kedua benar-benar keluar.
+    const disarm = () => { clearTimeout(armTimer); out.classList.remove('armed'); out.querySelector('span').textContent = 'Logout'; };
+    const close = () => { disarm(); menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
+    // Dibuka dengan mouse: fokus tetap di tombol. Dibuka dengan keyboard (detail 0): fokus ke item pertama.
+    const open = (last, viaKeys) => { menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); if (!viaKeys) return; const it = items(); (last ? it.at(-1) : it[0])?.focus(); };
+    btn.addEventListener('click', e => { e.stopPropagation(); if (menu.hidden) open(false, e.detail === 0); else close(); });
+    btn.addEventListener('keydown', e => { if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && menu.hidden) { e.preventDefault(); open(e.key === 'ArrowUp', true); } });
+    menu.addEventListener('keydown', e => {
+      const it = items(), i = it.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); it[(i + 1) % it.length]?.focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); it[(i - 1 + it.length) % it.length]?.focus(); }
+      else if (e.key === 'Home') { e.preventDefault(); it[0]?.focus(); }
+      else if (e.key === 'End') { e.preventDefault(); it.at(-1)?.focus(); }
+      else if (e.key === 'Tab') close();
+    });
     menu.addEventListener('click', e => { if (e.target.closest('a')) close(); });
     document.addEventListener('click', e => { if (!box.contains(e.target)) close(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') { close(); btn.focus(); } });
-    $$('authOut').addEventListener('click', () => doLogout(fb));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { close(); btn.focus(); } });
+    out.addEventListener('click', () => {
+      if (!out.classList.contains('armed')) { out.classList.add('armed'); out.querySelector('span').textContent = 'Ya, keluar'; armTimer = setTimeout(disarm, 3000); return; }
+      doLogout(fb);
+    });
   };
   let FB = null; ready.then(f => { FB = f; }); // popup harus dipanggil langsung saat klik (Safari)
   $$('authIn')?.addEventListener('click', async () => {
@@ -942,7 +966,7 @@ ${role === 'owner' || role === 'admin' ? '<a role="menuitem" href="#users" class
     const u = fb.auth.currentUser;
     if (!u) { await minWait; setState('login'); return; }
     const role = await roleOf(fb); await minWait;
-    if (!role) { $$('naEmail').textContent = u.email; $$('authOutNa').addEventListener('click', () => doLogout(fb)); setState('noaccess'); return; }
+    if (!role) { $$('naEmail').innerHTML = mailHtml(u.email); $$('authOutNa').addEventListener('click', () => doLogout(fb)); setState('noaccess'); return; }
     drawAcct(fb, role); setState('app');
   });
   setTimeout(() => { if (document.body.dataset.state === 'splash') { setState('login'); $$('authMsg').textContent = 'Layanan masuk tidak merespons. Periksa koneksi internet lalu muat ulang halaman.'; } }, 10000);
