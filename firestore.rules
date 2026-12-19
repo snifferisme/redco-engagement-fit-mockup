@@ -41,5 +41,12 @@ service cloud.firestore {
       allow read: if isInvited();
       allow write: if isAdmin();
     }
+    // Riwayat asisten AI: hanya peneliti pemilik uid yang bersangkutan.
+    match /asisten/{uid}/percakapan/{id} {
+      allow read, write: if isAdmin() && request.auth.uid == uid;
+      match /pesan/{n} {
+        allow read, write: if isAdmin() && request.auth.uid == uid;
+      }
+    }
   }
 }
