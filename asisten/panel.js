@@ -25,6 +25,7 @@ const ICON = {
 
 // Semua aturan dikunci di bawah #askPanel / #askBtn agar tidak bentrok dengan kelas global aplikasi
 // (button, .row, .ok, ...). Memakai CSS bersarang, sama seperti light-dark() yang sudah dipakai aplikasi.
+const HERO = new URL('./hero.webp', import.meta.url).href; // dimuat hanya saat panel tampil (latar CSS pada elemen display:none tidak diunduh)
 const CSS = `
 #askBtn{position:fixed;right:18px;bottom:18px;z-index:55;display:flex;align-items:center;gap:8px;height:48px;min-height:0;padding:0 18px 0 14px;border:0;border-radius:24px;background:#25317A;color:#fff;font:600 14px var(--body,system-ui);box-shadow:0 8px 24px rgba(21,28,64,.35);cursor:pointer}
 #askBtn svg{width:20px;height:20px;color:#F6B04A}
@@ -61,11 +62,19 @@ const CSS = `
 #askPanel .ask-rz[data-h=se]{bottom:0;right:0;width:14px;height:14px;cursor:nwse-resize}
 #askPanel.max .ask-rz{display:none}
 #askPanel .ask-body{flex:1;min-height:0;display:flex;flex-direction:column}
-#askPanel .ask-msgwrap{position:relative;flex:1;min-height:0;display:flex}
+#askPanel .ask-msgwrap{position:relative;flex:1;min-height:0;display:flex;container-type:size}
+#askPanel .ask-hero{position:absolute;top:0;left:0;right:0;height:clamp(170px,62cqh,420px);pointer-events:none;opacity:0;transition:opacity .3s ease;overflow:hidden}
+#askPanel .ask-msgwrap.empty .ask-hero{opacity:1}
+#askPanel .ask-hero::before{content:'';position:absolute;top:0;bottom:0;left:50%;aspect-ratio:1;transform:translateX(-50%);background:url("${HERO}") center / 100% 100% no-repeat;-webkit-mask-image:radial-gradient(ellipse 50% 60% at 50% 38%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 50% 60% at 50% 38%,#000 50%,transparent 100%)}
+#askPanel .ask-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgb(15 20 48/.4),transparent 34%),light-dark(transparent,rgb(11 15 36/.34))}
+:root[data-theme=dark] #askPanel .ask-hero::before{filter:brightness(.8) saturate(.9)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #askPanel .ask-hero::before{filter:brightness(.8) saturate(.9)}}
+@media (prefers-reduced-motion:reduce){#askPanel .ask-hero{transition:none}}
+@container (max-height:340px){#askPanel .ask-hero{opacity:0}#askPanel .ask-msgwrap.empty .ask-hero{opacity:.4}#askPanel .ask-empty .desc{display:none}}
 #askPanel .ask-msgwrap[hidden]{display:none}
-#askPanel .ask-msgs{flex:1;min-width:0;overflow:auto;padding:14px 14px 10px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+#askPanel .ask-msgs{position:relative;z-index:1;flex:1;min-width:0;overflow:auto;padding:14px 14px 10px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
 #askPanel .ask-msgs[hidden],#askPanel .ask-list[hidden],#askPanel .ask-foot[hidden]{display:none}
-#askPanel .ask-down{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;background:var(--card,#fff);border:1px solid var(--line,#E3E8F4);box-shadow:0 4px 12px rgba(21,28,64,.2);color:var(--ink,#151C40)}
+#askPanel .ask-down{z-index:2;position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;background:var(--card,#fff);border:1px solid var(--line,#E3E8F4);box-shadow:0 4px 12px rgba(21,28,64,.2);color:var(--ink,#151C40)}
 #askPanel .ask-down[hidden]{display:none}
 #askPanel .ask-u{align-self:flex-end;max-width:88%;background:var(--navy,#25317A);color:#fff;padding:9px 13px;border-radius:16px 16px 4px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
 #askPanel .ask-ma{display:flex;flex-direction:column;gap:2px;align-self:stretch;min-width:0}
@@ -125,7 +134,7 @@ const CSS = `
 #askPanel .ask-card .d{margin-bottom:10px;overflow-wrap:anywhere}
 #askPanel .ask-card .ask-acts{justify-content:flex-end;margin:0}
 #askPanel .ask-card .ask-btn{min-width:104px}
-#askPanel .ask-empty{margin:auto 0;text-align:center;color:var(--mut,#4D5679)}
+#askPanel .ask-empty{margin:auto 0 0;padding-top:12px;text-align:center;color:var(--mut,#4D5679)}
 #askPanel .ask-empty h3{margin:0 0 6px;color:var(--ink,#151C40);font:700 16px var(--disp,system-ui)}
 #askPanel .ask-empty .sug{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
 #askPanel .ask-pill{height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--line,#E3E8F4);background:var(--card,#fff);color:var(--ink,#151C40);font:600 12.5px var(--body,system-ui)}
@@ -293,7 +302,9 @@ export function mountAssistant({ session, workerUrl, go, app, users, role }) {
   const head = el('div', { class: 'ask-head' }, title,
     ibtn('list', 'Daftar percakapan', () => toggleList()), ibtn('plus', 'Percakapan baru', () => newThread()), exportBtn,
     el('span', { class: 'hsep' }), resetBtn, ibtn('min', 'Kecilkan ke tombol Asisten', () => minimize()), maxBtn, ibtn('x', 'Tutup dan mulai baru', () => closePanel(), 'hb close'));
-  const body = el('div', { class: 'ask-body' }, el('div', { class: 'ask-msgwrap' }, msgs, downBtn), list,
+  const hero = el('div', { class: 'ask-hero', 'aria-hidden': 'true' });
+  const wrap = el('div', { class: 'ask-msgwrap' }, hero, msgs, downBtn);
+  const body = el('div', { class: 'ask-body' }, wrap, list,
     el('div', { class: 'ask-foot' }, el('div', { class: 'ask-seg', role: 'group', 'aria-label': 'Mode jawaban' }, modeBtns.ringkas, modeBtns.mendalam), attBox,
       el('div', { class: 'ask-in' }, el('button', { type: 'button', class: 'ib', 'aria-label': 'Lampirkan berkas', title: 'Lampirkan .txt, .md, atau .csv (maks 5 MB)', html: ICON.clip, onclick: () => file.click() }), input, sendBtn)));
   const handles = HANDLES.map(h => el('div', { class: 'ask-rz', 'data-h': h }));
@@ -384,10 +395,11 @@ export function mountAssistant({ session, workerUrl, go, app, users, role }) {
   function renderMsgs() {
     msgs.textContent = '';
     exportBtn.disabled = !S.messages.length;
+    wrap.classList.toggle('empty', !S.messages.length && !S.busy);
     if (!S.messages.length && !S.busy) {
       const sug = el('div', { class: 'sug' });
       for (const t of ['Buka halaman profil', 'Jelaskan enam pilar REDCO', 'Gambarkan alur pengisian survei']) sug.append(el('button', { type: 'button', class: 'ask-pill', onclick: () => { if (!S.busy) send(t); } }, t));
-      msgs.append(el('div', { class: 'ask-empty' }, el('h3', {}, 'Tanya apa saja'), el('div', {}, 'Cara memakai aplikasi, arti angka, data agregat, atau minta dibukakan halaman.'), sug));
+      msgs.append(el('div', { class: 'ask-empty' }, el('h3', {}, 'Tanya apa saja'), el('div', { class: 'desc' }, 'Cara memakai aplikasi, arti angka, data agregat, atau minta dibukakan halaman.'), sug));
     }
     for (const m of S.messages) {
       if (m.role === 'user') msgs.append(el('div', { class: 'ask-u' }, m.content));
