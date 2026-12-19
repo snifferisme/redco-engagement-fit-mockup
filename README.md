@@ -13,27 +13,34 @@ Halaman ini berjalan di GitHub Pages dan memakai Firebase (Authentication dengan
 
 ## Cara kerja
 
-| Peran | Yang bisa dilakukan |
-|---|---|
-| Tanpa login | Melihat halaman dan tombol masuk. Tidak bisa membaca data atau mengirim jawaban. |
-| Responden (terdaftar di `invited`) | Mengisi dan memperbarui survei sendiri, menghapus jawabannya, dan membaca agregat instansi (hanya kelompok dengan minimal 5 responden). |
-| Peneliti (terdaftar di `admins`) | Semua di atas, plus membaca semua jawaban, mengatur jumlah pegawai per instansi, dan menyusun agregat. |
+Aplikasi ini PWA: bisa dipasang ke layar utama ponsel atau laptop (Chrome/Edge: "Pasang aplikasi"; iPhone: Safari, Bagikan, Tambah ke Layar Utama). Tampilan awal hanya splash lalu halaman login Google; isi aplikasi tidak terlihat sebelum masuk. Tombol "Masuk dengan Google" hanya ada di halaman login, dan menu akun (foto Google, nama, peran, Logout) ada di pojok kanan atas.
+
+| Peran | Disimpan di | Yang bisa dilakukan |
+|---|---|---|
+| Tanpa login | - | Hanya melihat splash dan halaman login. |
+| Responden | `invited/{email}` | Mengisi dan memperbarui survei sendiri, menghapus jawabannya, membaca agregat instansi (kelompok minimal 5 responden). |
+| Admin | `admins/{email}` dengan `role: "admin"` | Semua di atas, plus membaca semua jawaban, menyusun agregat, dan mengelola **Responden** di menu Users. |
+| Owner | `admins/{email}` dengan `role: "owner"` | Semua di atas, plus menambah, mengubah peran, dan menghapus siapa saja (kecuali dirinya sendiri) di menu Users. |
+
+Menu **Users** (berbahasa Inggris) hanya tampil untuk Admin dan Owner. Tidak ada yang bisa menghapus atau menurunkan perannya sendiri. Menghapus responden hanya mencabut akses; jawaban yang sudah masuk tetap tersimpan.
 
 Data disimpan di Firestore dengan struktur berikut:
 
 - `survei/{uid}`: jawaban satu responden. Hanya responden itu dan peneliti yang bisa membacanya.
-- `invited/{email}`: daftar email responden. Hanya bisa dibaca peneliti.
-- `admins/{email}`: daftar email peneliti. Setiap orang hanya bisa membaca dokumennya sendiri.
+- `invited/{email}`: daftar responden (`addedBy`, `addedAt`). Dibaca peneliti dan pemilik emailnya.
+- `admins/{email}`: daftar Admin dan Owner (`role`, `addedBy`, `addedAt`). Dibaca peneliti dan pemilik emailnya; hanya Owner yang boleh mengubah.
 - `agregat/{tahun}` dan dokumen turunannya: rata-rata per instansi dan generasi. Dibaca oleh responden terdaftar, ditulis oleh peneliti.
 
-Aturan keamanan Firestore ada di konsol Firebase (tab Rules), bukan di repo ini. Pastikan aturan di konsol sesuai dengan yang dipakai saat aplikasi diuji.
+Aturan keamanan Firestore tercatat di `firestore.rules` (salinan acuan). Aturan yang berlaku adalah yang dipublikasikan di konsol Firebase (tab Rules), jadi setiap perubahan harus dipublikasikan di sana.
 
 ## Mengelola akses
 
-Tambah atau hapus akses lewat Firestore Console, tanpa mengubah kode:
+Lewat aplikasi: buka menu **Users**, isi email Google, pilih peran, klik Add. Konsol Firestore tetap bisa dipakai sebagai cadangan (ID dokumen = email huruf kecil; untuk `admins` wajib ada field `role`).
 
-1. Responden: buat dokumen di koleksi `invited` dengan ID berupa email Google mereka, huruf kecil semua.
-2. Peneliti: buat dokumen di koleksi `admins` dengan ID berupa email Google mereka, huruf kecil semua.
+## Berkas PWA dan identitas merek
+
+- `manifest.webmanifest`, `sw.js` (service worker: hanya menyimpan cangkang aplikasi; data Firebase tidak pernah disimpan), folder `icons/` dan `brand/` dari REDCO Brand Kit.
+- Setelah deploy baru, muat ulang halaman; `index.html` selalu diambil dari jaringan lebih dulu. Untuk memaksa semua klien memperbarui aset statis, naikkan `VERSION` di `sw.js`.
 
 ## Batasan
 

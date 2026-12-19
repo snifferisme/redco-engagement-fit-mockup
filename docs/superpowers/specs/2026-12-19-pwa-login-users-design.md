@@ -1,6 +1,6 @@
 # REDCO Engagement Fit: PWA, login gate, logout, and Users management
 
-Status: draft for approval. Date: 2026-12-19.
+Status: implemented on branch feat/pwa-users (pending rollout and acceptance run). Date: 2026-12-19.
 Mockup references (in `docs/superpowers/specs/mockups/`): `pwa-login-users-mockup.html` (splash, login, account menu, Users) and `workspace-layout-mockup.html` (final laptop and phone layout, with Google photo).
 
 ## 1. Intent and why
