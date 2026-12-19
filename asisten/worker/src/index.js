@@ -1,5 +1,9 @@
 // Router Worker redco-asisten: /health, /chat, preflight CORS.
 import { verifyIdToken, isAdmin, fetchGoogleKeys, AuthError, PROJECT_ID } from './auth.js';
+import { createChat } from './chat.js';
+import { Kuota } from './quota.js';
+
+export { Kuota };
 
 export function corsHeaders(origin, env) {
   const ok = (env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean).includes(origin);
@@ -32,7 +36,8 @@ export function createHandler(deps) {
 
 const realDeps = {
   verifyIdToken: token => verifyIdToken(token, { projectId: PROJECT_ID, fetchKeys: () => fetchGoogleKeys(), now: Date.now }),
-  isAdmin: (email, token) => isAdmin(email, token)
+  isAdmin: (email, token) => isAdmin(email, token),
+  chat: createChat()
 };
 
 export default { fetch: (request, env, ctx) => createHandler(realDeps)(request, env, ctx) };

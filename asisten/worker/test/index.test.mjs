@@ -50,3 +50,15 @@ test('corsHeaders kosong untuk origin tak dikenal', () => {
 test('rute tidak dikenal ke 404', async () => {
   assert.equal((await mk().h(new Request('https://w.example/lain'), env)).status, 404);
 });
+
+test('modul utama mengekspor Kuota dan menjawab /health lewat fetch bawaan', async () => {
+  const mod = await import('../src/index.js');
+  assert.equal(typeof mod.Kuota, 'function');
+  const r = await mod.default.fetch(new Request('https://w.example/health'), env, {});
+  assert.equal(r.status, 200);
+});
+test('/chat sungguhan terpasang: token palsu ke 401, bukan 501', async () => {
+  const mod = await import('../src/index.js');
+  const r = await mod.default.fetch(new Request('https://w.example/chat', { method: 'POST', headers: { authorization: 'Bearer bukan.jwt.valid' }, body: '{}' }), env, {});
+  assert.equal(r.status, 401);
+});
