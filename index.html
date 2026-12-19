@@ -1131,6 +1131,117 @@ body #askBtn.lab-off::before{opacity:0}
 body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
 @media (max-width:640px){body #askBtn::after{font-size:13px;padding:8px 12px}}
 @media print{body #askBtn::after,body #askBtn::before{display:none}}
+
+/* ---------- keterangan sejajar di dasar kartu ---------- */
+#app #pfKpi .tile .stk,#app #pfKpi .tile .scl{margin-top:auto}
+#app #pfKpi .tile .stk{margin-bottom:2px}
+#app .actc .actd{margin-top:auto}
+/* ---------- kartu samping survei: rata kiri-kanan di web ---------- */
+@media (min-width:641px){
+ #app #v-survei .side ul,#app #v-survei .side ol{font-size:13.5px!important;line-height:1.6}
+ #app #v-survei .side li{text-align:justify;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:6 3 3}
+}
+
+/* =====================================================================
+   Kaca modern ("liquid glass"): latar aurora + kaca buram bertepi cahaya
+   ===================================================================== */
+:root{
+ --lgBg:linear-gradient(150deg,rgba(255,255,255,.74) 0%,rgba(255,255,255,.52) 100%);
+ --lgBlur:blur(26px) saturate(185%);
+ --lgSh:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.25),0 1px 2px rgba(15,20,51,.05),0 10px 24px -14px rgba(15,20,51,.14),0 32px 64px -40px rgba(28,37,99,.32);
+ --lgRim:linear-gradient(145deg,rgba(255,255,255,.98) 0%,rgba(255,255,255,.18) 34%,rgba(255,255,255,.08) 62%,rgba(255,255,255,.7) 100%);
+}
+/* latar: gumpalan warna lembut yang bergerak pelan, butiran halus, titik memudar */
+#app .bgfx,body[data-state=login] #gate,body[data-state=noaccess] #gate{background:
+ radial-gradient(60% 50% at 92% -4%,rgba(178,192,255,.75) 0%,transparent 64%),
+ radial-gradient(50% 44% at -6% 26%,rgba(255,214,170,.78) 0%,transparent 64%),
+ radial-gradient(46% 40% at 60% 104%,rgba(170,232,214,.7) 0%,transparent 64%),
+ radial-gradient(36% 30% at 36% 46%,rgba(222,208,252,.5) 0%,transparent 70%),
+ linear-gradient(180deg,#F6F7FC 0%,#F1F3FA 100%)}
+#app .bgfx i{display:block;filter:blur(90px);opacity:.55}
+#app .bgfx .b1{background:#FFD3A8}#app .bgfx .b2{background:#B7C5FF}#app .bgfx .b3{background:#B5EAD9}#app .bgfx .b4{background:#DCCDFB;opacity:.45}
+#app .bgfx::before,#gate::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.32;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .12 0 0 0 0 .3 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#app .bgfx::after{opacity:.55}
+#gate::after{z-index:0}
+
+/* permukaan utama: kaca buram */
+#app .glass,#app .panel,#app .tile,#app .dTop,#app .gauge,#app .howto li,#app .hero .txt,#app footer .fbar,#app .crumb a,#app .jump button,
+#gate .gwrap:not(.narrow) .gtxt,#gate .ghow li,#gate .gwrap.narrow .gtxt{
+ background:var(--lgBg);border:1px solid rgba(255,255,255,.62);box-shadow:var(--lgSh);-webkit-backdrop-filter:var(--lgBlur);backdrop-filter:var(--lgBlur)}
+#app .glass.sky,#app .side .card.sky{background:linear-gradient(160deg,rgba(236,240,255,.82) 0%,rgba(255,255,255,.5) 100%)!important;border-color:rgba(255,255,255,.65)}
+#app .glass.peach,#app .side .card.peach{background:linear-gradient(160deg,rgba(255,243,230,.84) 0%,rgba(255,255,255,.5) 100%)!important;border-color:rgba(255,255,255,.65)}
+#app #dash section.panel.spot:first-of-type,#app #out .outHead{background:linear-gradient(170deg,rgba(236,240,255,.86) 0%,rgba(255,255,255,.55) 180px)!important;border-color:rgba(255,255,255,.65)}
+/* tepi cahaya bergradasi (cincin 1 px) */
+#app .glass::before,#app .panel::before,#app .tile::before,#app .dTop::before,#app .hero .txt::before,#app .howto li::before,
+#gate .gwrap:not(.narrow) .gtxt::before,#gate .ghow li::before{
+ display:block;content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;background:var(--lgRim);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+#app .howto li,#gate .ghow li,#app .dTop{position:relative}
+/* kartu di dalam kaca: lapisan susu tanpa blur (ringan untuk ponsel) */
+#app .glass .card,#app .glass .box,#app .glass .flow>div,#app .panel .card,#app .gap,#app .sar,#app .actc{background:rgba(255,255,255,.62)!important;border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(15,20,51,.04)}
+#app .why,#app .r90{background:rgba(245,246,250,.75)}
+/* petak roda: kaca berwarna */
+#app .hero .wheel,#gate .gwrap:not(.narrow) .wheel{border-color:rgba(255,255,255,.62);box-shadow:var(--lgSh);-webkit-backdrop-filter:var(--lgBlur);backdrop-filter:var(--lgBlur);background:
+ radial-gradient(60% 55% at 50% 46%,rgba(255,255,255,.9) 0%,rgba(255,255,255,0) 72%),
+ linear-gradient(rgba(37,49,122,.05) 1px,transparent 1px) 0 0/28px 28px,
+ linear-gradient(90deg,rgba(37,49,122,.05) 1px,transparent 1px) 0 0/28px 28px,
+ linear-gradient(160deg,rgba(232,237,255,.78) 0%,rgba(246,247,254,.55) 55%,rgba(255,243,230,.7) 100%)}
+/* bilah atas, navigasi, dok ponsel */
+#app .appbar{background:rgba(246,247,252,.55);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border-bottom:1px solid rgba(255,255,255,.6);box-shadow:0 1px 0 rgba(15,20,51,.05)}
+#app nav.tabs{background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 18px -10px rgba(15,20,51,.22);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%)}
+#app nav.tabs a:not([aria-current=page]):hover{background:rgba(255,255,255,.7)}
+#app .seg,#app .gens{background:rgba(255,255,255,.45);border-color:rgba(255,255,255,.7);box-shadow:inset 0 1px 2px rgba(15,20,51,.06)}
+#app .btn.ghost,#app .acts button:not(.pri):not(.dk):not([aria-pressed]),#app .btnx{background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.8);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(15,20,51,.06);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#app input[type=text],#app input[type=number],#app input[type=search],#app input[type=email],#app textarea,#app select{background-color:rgba(255,255,255,.78)}
+#app .lk label,#app .chk{background:rgba(255,255,255,.7)}
+@media (max-width:820px){
+ #app nav.tabs{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 #fff,0 18px 40px -18px rgba(15,20,51,.4)}
+}
+/* ponsel: blur lebih ringan */
+@media (max-width:640px){
+ :root{--lgBlur:blur(16px) saturate(170%)}
+ #app .bgfx i{filter:blur(60px)}
+}
+/* cadangan: peramban tanpa backdrop-filter, atau pengguna yang meminta transparansi/gerak dikurangi */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ #app .glass,#app .panel,#app .tile,#app .dTop,#app .gauge,#app .howto li,#app .hero .txt,#app footer .fbar,#app .hero .wheel,#gate .gwrap .gtxt,#gate .ghow li,#gate .gwrap:not(.narrow) .wheel{background-color:#fff!important}
+ #app .appbar{background:rgba(246,247,252,.96)}
+ #app nav.tabs{background:#fff}
+}
+@media (prefers-reduced-transparency:reduce){
+ #app .glass,#app .panel,#app .tile,#app .dTop,#app .gauge,#app .howto li,#app .hero .txt,#app footer .fbar,#gate .gwrap .gtxt,#gate .ghow li{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ #app .appbar,#app nav.tabs{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+ #app .bgfx i{display:none}
+}
+@media (prefers-reduced-motion:reduce){#app .bgfx i{animation:none!important}}
+
+/* ---------- kaki halaman ringkas, tidak tertutup tombol REFA ---------- */
+#app footer{padding-bottom:104px}
+#app footer .fbar{padding:14px 22px}
+#app footer .fbar>span{font-weight:600;color:var(--ink);font-family:var(--disp);letter-spacing:-.01em}
+#app footer .fbar>span::before{width:20px;height:20px;vertical-align:-5px}
+@media (max-width:820px){#app footer{padding-bottom:calc(168px + env(safe-area-inset-bottom))}#app footer .fbar{flex-wrap:nowrap}}
+#app .mstat{display:inline-flex;align-items:flex-start;gap:8px;margin:14px 0 0;padding:8px 14px;border-radius:12px;background:rgba(241,242,247,.8);border:1px solid var(--line2);color:#3E4666;font-size:14px;line-height:1.5}
+#app .mstat::before{content:"";flex:none;width:7px;height:7px;margin-top:.55em;border-radius:50%;background:#8A90AB}
+#app footer .fbar{justify-content:flex-start;gap:6px 14px;flex-wrap:wrap}
+#app footer .fbar>a{display:inline-flex;align-items:center;gap:14px}
+#app footer .fbar>a::before{content:"";width:1px;height:16px;background:var(--line2)}
+/* ---------- kaki halaman: Tentang metode + pop-up penjelasan ---------- */
+#app footer .fbar{overflow:visible;z-index:5}
+#app footer .fmet{position:relative;gap:8px}
+#app footer .fmet>svg{width:18px;height:18px;flex:none;color:var(--nila)}
+#app footer .fmet::before{margin-right:6px}
+#app .ftip{position:absolute;left:-6px;bottom:calc(100% + 14px);width:min(340px,calc(100vw - 40px));padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 #fff,0 18px 40px -16px rgba(15,20,51,.35);color:var(--mut);font:400 13.5px/1.55 var(--body);text-align:left;text-decoration:none;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s;pointer-events:none;z-index:30}
+#app .ftip::after{content:"";position:absolute;left:30px;bottom:-6px;width:12px;height:12px;background:#fff;border-right:1px solid rgba(15,20,51,.06);border-bottom:1px solid rgba(15,20,51,.06);transform:rotate(45deg)}
+#app .ftip b{display:block;color:var(--ink);font-weight:600;font-size:14px;margin-bottom:4px}
+#app .ftip i{display:block;font-style:normal;color:var(--nila);font-weight:600;font-size:12.5px;margin-top:8px}
+#app footer .fmet:hover .ftip,#app footer .fmet:focus-visible .ftip{opacity:1;visibility:visible;transform:none;transition:opacity .18s ease,transform .18s ease}
+@media (hover:none){#app footer .fmet:hover .ftip{opacity:0;visibility:hidden}}
+/* kartu Responden: batang dan keterangan sejajar dengan skala kartu sebelah, keterangan satu baris */
+#app #pfKpi .tile .stk{height:8px;margin-bottom:18px}
+#app #pfKpi .tile .lg{flex-wrap:nowrap;gap:0 10px;font-size:12px!important;line-height:20px;white-space:nowrap}
+#app #pfKpi .tile .lg span{gap:5px}
+@media (min-width:981px) and (max-width:1180px){#app #pfKpi .tile .lg{font-size:11.5px!important;gap:0 7px}#app #pfKpi .tile .lg span{gap:4px}}
 </style>
 </head>
 <body data-state="splash">
@@ -1370,6 +1481,7 @@ body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
 <div class="glass gpad">
 <h2 style="margin-top:0">Tentang metode</h2>
 <p class="lead">REDCO Engagement Fit merupakan alat penapis awal (<i>ex-ante</i>) yang membandingkan isi rancangan kebijakan dengan kebutuhan pegawai hasil survei tahunan, baik per pilar Model REDCO maupun per generasi. Hasil analisis merupakan perkiraan awal untuk perbaikan naskah sebelum uji coba dan tidak menggantikan uji coba lapangan.</p>
+<p class="mstat">Versi uji coba untuk riset disertasi Iqbal Saffariz Santosa. Bukan layanan resmi pemerintah.</p>
 <div class="flow" style="margin-top:18px">
 <div><b>1</b><h3>Kebutuhan pegawai</h3><p class="small" style="margin:6px 0 0">Selisih antara harapan dan kondisi yang dirasakan pegawai pada enam pilar, diperoleh dari survei tahunan.</p></div>
 <div><b>2</b><h3>Cakupan naskah</h3><p class="small" style="margin:6px 0 0">Portal menilai tingkat penggarapan setiap pilar dalam naskah berdasarkan rubrik tetap, dengan kutipan naskah sebagai bukti.</p></div>
@@ -1420,7 +1532,7 @@ body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
 <dialog id="uDlg" aria-labelledby="uDlgT"><form method="dialog"><h3 id="uDlgT"></h3><div id="uDlgB" style="margin:12px 0 18px"></div><div class="acts" style="justify-content:flex-end"><button type="button" id="uDlgNo">Batal</button><button type="button" class="pri" id="uDlgOk">Konfirmasi</button></div></form></dialog>
 </section>
 </main>
-<footer><div class="fbar"><span>REDCO Engagement Fit, versi ujicoba untuk riset disertasi Iqbal Saffariz Santosa. Bukan layanan resmi pemerintah.</span><a href="#metode">Tentang metode</a></div></footer>
+<footer><div class="fbar"><span>REDCO Engagement Fit</span><a href="#metode" class="fmet" aria-describedby="fTip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v6.5"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg>Tentang metode<span class="ftip" role="tooltip" id="fTip"><b>Cara portal menilai</b>Isi rancangan kebijakan dibandingkan dengan kebutuhan pegawai hasil survei tahunan pada enam pilar REDCO, per generasi X, Y, dan Z. Hasilnya indeks fit 0–100 beserta celah dan saran penguatan. Ini penapis awal, bukan pengganti uji coba lapangan.<i>Klik untuk penjelasan lengkap</i></span></a></div></footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
