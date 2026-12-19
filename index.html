@@ -95,7 +95,7 @@ body:not([data-view=survei]) .hero{display:none}
 .hero .kick i{width:28px;height:2px;border-radius:2px;background:var(--kunyit);display:block}
 .hero .lead2{margin:22px 0 0;color:var(--mut);font-size:18px;line-height:1.6;max-width:54ch}
 .heroActs{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.by{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--mut2);max-width:60ch}
+.by{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.5;color:var(--mut2);max-width:64ch}
 .by b{color:var(--ink);font-weight:600}
 .wheel{width:100%;max-width:440px;justify-self:center}
 .wheel svg{width:100%;height:auto;display:block;overflow:visible}
@@ -469,6 +469,12 @@ footer a{color:var(--nila);font-weight:600}
 }
 @media print{.bgfx,.hero,.appbar,nav,.dStick,#pdfBtn{display:none!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* survei: kotak samping sejajar atas-bawah dengan kotak survei */
+#v-survei .grid{align-items:stretch}
+#v-survei .side{align-self:stretch}
+#v-survei .side>.card{flex:1 1 auto}
+#v-survei .side h3{font-size:16px;letter-spacing:-.005em}
+#v-survei .side ul,#v-survei .side ol{font-size:14px!important}
 </style>
 </head>
 <body>
@@ -483,11 +489,11 @@ footer a{color:var(--nila);font-weight:600}
 <section class="hero w" aria-labelledby="heroT">
 <div class="heroCard">
 <div class="txt">
-<p class="kick"><i aria-hidden="true"></i>Alat penapis awal kebijakan kepegawaian ASN</p>
+<p class="kick"><i aria-hidden="true"></i>Uji relevansi kebijakan berbasis kebutuhan</p>
 <h1 id="heroT">Apakah kebijakan ini <span class="hl">cocok</span> dengan pegawainya?</h1>
 <p class="lead2">REDCO Engagement Fit mempertemukan suara pegawai dari survei tahunan dengan naskah rancangan kebijakan, lalu menunjukkan pilar mana yang sudah dijawab dan mana yang terlewat, per generasi.</p>
 <div class="heroActs"><a class="btn pri" href="#sv">Mulai survei</a><a class="btn ghost" href="#uji">Uji rancangan kebijakan</a></div>
-<div class="by">Prakarsa <b>Iqbal Saffariz Santosa</b>, riset disertasi Model REDCO, Sekolah Pascasarjana UGM. Versi ujicoba.</div>
+<div class="by">Prakarsa: <b>Iqbal Saffariz Santosa</b>, Program Doktor Kepemimpinan dan Inovasi Kebijakan, Sekolah Pascasarjana UGM, Versi: 1.0</div>
 </div>
 <div class="wheel" id="wheel" aria-hidden="true"></div>
 </div>
@@ -524,8 +530,8 @@ footer a{color:var(--nila);font-weight:600}
 <li>Jawaban dan cerita per orang hanya dapat dibuka oleh peneliti. Pengguna lain hanya melihat rata-rata dan tema yang dirangkum portal.</li>
 <li>Rata-rata baru ditampilkan bila satu kelompok berisi minimal 5 responden.</li>
 <li>Anda dapat memperbarui atau menghapus jawaban kapan saja.</li>
+<li>Jawaban bersifat rahasia, bukan anonim: akun pengisi dicatat agar satu orang hanya mengisi satu kali.</li>
 </ul>
-<p style="font-size:13px;color:var(--mut2);margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)">Catatan jujur: sistem mencatat akun pengisi agar satu orang satu jawaban, jadi sifatnya rahasia, bukan anonim penuh.</p>
 </div>
 <div class="card glass peach">
 <h3>Ke mana jawaban Anda?</h3>
@@ -534,7 +540,7 @@ footer a{color:var(--nila);font-weight:600}
 <li>Profil itu dipakai untuk <b>menguji setiap rancangan kebijakan</b> instansi tahun ini sebelum diterapkan: bagian mana yang sudah menjawab kebutuhan Anda dan mana yang terlewat.</li>
 <li>Survei <span class="yr1"></span> menunjukkan apakah kebutuhan itu mulai terjawab.</li>
 </ol>
-<div id="ujiList"></div>
+<div id="ujiList" hidden></div>
 </div>
 <div class="box" id="mine" hidden>
 <h3>Hasil Anda</h3>
