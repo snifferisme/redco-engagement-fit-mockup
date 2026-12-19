@@ -44,11 +44,11 @@ const CSS = `
 .ask-card{align-self:stretch;border:1px solid #F2C14E;background:var(--note,#FBF3DE);color:var(--notei,#5E4E1F);border-radius:12px;padding:10px 12px;font-size:13px}
 .ask-card .t{font-weight:700;margin-bottom:4px}
 .ask-card .d{margin-bottom:8px;overflow-wrap:anywhere}
-.ask-card .row{display:flex;justify-content:flex-end;gap:8px;margin-top:2px}
+.ask-card .ask-acts{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0;padding:0}
 .ask-card button{height:36px;min-width:104px;padding:0 16px;border-radius:10px;border:1px solid var(--line,#E3E8F4);background:var(--card,#fff);color:var(--ink,#151C40);font:600 13px var(--body,system-ui);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .ask-card button:hover{background:var(--pan2,#EAEEFB)}
-.ask-card button.ok{background:#25317A;color:#fff;border-color:#25317A}
-.ask-card button.ok:hover{background:#34439C}
+.ask-card button.ask-yes{background:#25317A;color:#fff;border-color:#25317A}
+.ask-card button.ask-yes:hover{background:#34439C}
 #askPanel button{min-height:32px;padding:0 12px;border-radius:10px;font-size:13px;line-height:1.2;box-shadow:none}
 #askPanel .ask-head button{min-height:0;width:30px;height:30px;padding:0;border-radius:8px}
 #askPanel .ask-mode button{min-height:28px;padding:0 12px;border-radius:999px}
@@ -64,7 +64,7 @@ const CSS = `
 .ask-fig .cap{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:12.5px;color:#4D5679}
 .ask-fig button,.ask-err button,.ask-empty button{border:1px solid var(--line,#E3E8F4);background:var(--card,#fff);color:inherit;border-radius:8px;padding:4px 10px;font:600 12px var(--body,system-ui);cursor:pointer}
 .ask-err{align-self:stretch;border:1px solid #E7B4B0;background:#FDF0EF;color:#7A1A14;padding:10px 12px;border-radius:12px;font-size:13px}
-.ask-err .row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.ask-err .ask-acts{display:flex;gap:8px;align-items:center;margin:8px 0 0;padding:0}
 .ask-empty{margin:auto 0;text-align:center;color:var(--mut,#4D5679)}
 .ask-empty h3{margin:0 0 6px;color:var(--ink,#151C40);font:700 16px var(--disp,system-ui)}
 .ask-empty .sug{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
@@ -242,7 +242,7 @@ export function mountAssistant({ session, workerUrl, go, app, users, role }) {
   }
   function showError(err, canRetry = true) {
     const box = el('div', { class: 'ask-err', role: 'alert' }, el('div', {}, el('b', {}, 'Gagal: '), err.message || err.code), el('div', { style: 'opacity:.75;font-size:12px' }, 'Kode: ' + err.code + (err.reset ? ' · reset ' + err.reset : '')));
-    if (canRetry) box.append(el('div', { class: 'row' }, el('button', { type: 'button', onclick: () => send('', { retry: true }) }, 'Coba lagi')));
+    if (canRetry) box.append(el('div', { class: 'ask-acts' }, el('button', { type: 'button', onclick: () => send('', { retry: true }) }, 'Coba lagi')));
     msgs.append(box); scroll();
   }
   function setBusy(b) { S.busy = b; sendBtn.innerHTML = b ? ICON.stop : ICON.send; sendBtn.setAttribute('aria-label', b ? 'Hentikan' : 'Kirim'); sendBtn.disabled = false; }
@@ -275,7 +275,7 @@ export function mountAssistant({ session, workerUrl, go, app, users, role }) {
       box = el('div', {class: 'ask-card', role: 'alertdialog', 'aria-label': 'Konfirmasi perubahan'},
         el('div', {class: 't'}, 'Asisten mengusulkan perubahan'),
         el('div', {class: 'd'}, teks),
-        el('div', {class: 'row'}, el('button', {type: 'button', class: 'ok', onclick: () => fin(true)}, 'Setujui'), el('button', {type: 'button', onclick: () => fin(false)}, 'Batal')));
+        el('div', {class: 'ask-acts'}, el('button', {type: 'button', class: 'ask-yes', onclick: () => fin(true)}, 'Setujui'), el('button', {type: 'button', onclick: () => fin(false)}, 'Batal')));
       signal?.addEventListener('abort', batal);
       msgs.append(box); scroll();
     });
