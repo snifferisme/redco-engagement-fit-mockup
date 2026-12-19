@@ -412,6 +412,29 @@ dialog{border:1px solid var(--line);border-radius:18px;padding:22px;max-width:44
 dialog::backdrop{background:rgba(21,28,64,.55)}
 dialog label.opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;cursor:pointer}
 dialog label.opt:has(input:checked){border-color:var(--navy);background:var(--pan2)}
+
+/* ---------- survei: padat, muat satu layar ---------- */
+details.why2{margin-top:4px}
+details.why2 summary{display:inline-flex;min-height:32px;align-items:center;font-size:13.5px;color:var(--navy);font-weight:600;cursor:pointer}
+details.why2 p{margin:4px 0 0}
+details.story{border-bottom:0}
+details.story summary{display:flex;min-height:46px;align-items:center;gap:8px;padding:0 14px;border:1px dashed var(--line);border-radius:12px;color:var(--navy);font-weight:600;cursor:pointer}
+details.story[open] summary{margin-bottom:12px}
+#sv .acts{position:sticky;bottom:0;z-index:5;margin-top:14px;padding:12px 0 2px;background:linear-gradient(180deg,transparent,var(--card) 28%)}
+@media (max-width:760px){
+.w{padding-inline:14px}
+#v-survei .lead{display:none}
+#v-survei h2{font-size:22px}
+#v-survei .steps{margin:10px 0 4px}
+#sv.card{padding:14px;margin-top:8px!important}
+#sv h3{font-size:17px}
+.q{padding:12px 0}
+.q p{font-size:15px;margin-bottom:8px}
+.lk label{min-height:44px}
+#sv .acts{bottom:calc(66px + env(safe-area-inset-bottom))}
+#sv #stepBody>div:first-child>div>h3{font-size:16px}
+.grid{gap:16px}
+}
 </style>
 </head>
 <body data-state="splash">
@@ -937,11 +960,11 @@ function stepHtml(){
    <label class="chk" for="sOk"><input type="checkbox" id="sOk"${S.ok ? ' checked' : ''}><span>Saya memahami tujuan survei ini, bersedia jawaban saya diolah sebagai rata-rata kelompok untuk riset disertasi dan ujicoba alat, dan tahu bahwa saya dapat menghapusnya kapan saja.</span></label>`;
   if (st.k === 'kirim') { const miss = missing(); return `<h3>${st.t}</h3><p style="margin:10px 0 0">${miss.length ? `Masih ada ${miss.length} isian wajib yang kosong, di bagian: ${esc([...new Set(miss.map(m => m.step))].join(', '))}.` : 'Semua isian wajib sudah lengkap. Tekan Kirim untuk menyimpan.'}</p><p class="small" style="margin:10px 0 0">Instansi: ${esc(S.inst || '–')} · ${esc(genLabel(genOf(+S.lahir)))}</p>`; }
   const p = P.find(x => x.no === st.k);
-  return `<div style="display:flex;gap:14px;align-items:center"><span style="display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:${p.no === 'I' || p.no === 'II' ? 'var(--or)' : 'var(--navy)'};color:${p.no === 'I' || p.no === 'II' ? 'var(--on-or)' : '#fff'};font-weight:700;font-size:18px;flex:none">${p.no}</span><div><h3>${esc(p.n)}</h3><p class="small" style="margin:2px 0 0">${esc(p.d)}</p></div></div>
+  return `<div style="display:flex;gap:14px;align-items:center"><span style="display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:${p.no === 'I' || p.no === 'II' ? 'var(--or)' : 'var(--navy)'};color:${p.no === 'I' || p.no === 'II' ? 'var(--on-or)' : '#fff'};font-weight:700;font-size:18px;flex:none">${p.no}</span><div><h3>${esc(p.n)}</h3><details class="why2"><summary>Apa artinya?</summary><p class="small">${esc(p.d)}</p></details></div></div>
    <p class="small" style="margin:16px 0 0"><b>Kondisi yang Anda rasakan sekarang</b></p>
    ${ITEMS.filter(x => x[0] === p.no).map(x => `<div class="q"><p>${esc(x[3])}<span class="code">${x[1]}${x[2] === 's' ? ' · redaksi sementara' : ''}</span></p>${scale('a_' + x[1], S.a[x[1]], LK)}</div>`).join('')}
    <div class="q"><p><b>Seberapa penting bagi Anda:</b> ${esc(p.imp)}</p>${scale('p_' + p.no, S.p[p.no], LKI)}</div>
-   <div class="q"><label class="f" for="t_${p.no}">${esc(ASK[p.no])} <span class="small">(opsional)</span></label><textarea id="t_${p.no}" rows="3" maxlength="600" placeholder="Tulis dengan kata-kata Anda sendiri. Hindari menyebut nama orang.">${esc(S.t[p.no] || '')}</textarea></div>`;
+   <details class="q story"${S.t[p.no] ? ' open' : ''}><summary>Tambah cerita Anda (opsional)</summary><label class="f" for="t_${p.no}">${esc(ASK[p.no])}</label><textarea id="t_${p.no}" rows="3" maxlength="600" placeholder="Tulis dengan kata-kata Anda sendiri. Hindari menyebut nama orang.">${esc(S.t[p.no] || '')}</textarea></details>`;
 }
 const genLabel = g => g === 'L' ? 'di luar Gen X/Y/Z' : g ? 'Gen ' + g : '–';
 function missing(){
