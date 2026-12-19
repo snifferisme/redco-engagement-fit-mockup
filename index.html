@@ -729,6 +729,16 @@ select{-webkit-appearance:none;appearance:none;background-image:url("data:image/
 .gover{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;color:var(--soga);display:flex;align-items:center;gap:10px}
 .gover::before{content:"";width:28px;height:2px;border-radius:2px;background:var(--kunyit);display:block}
 .gtxt h1 span{background:linear-gradient(100deg,#B5600C 0%,#E2861A 55%,#F0A23C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+
+/* tab dan filter aktif: biru nila senada lingkaran Work engagement */
+nav.tabs a[aria-current=page],nav.tabs a[aria-current=page]:hover{background:radial-gradient(120% 140% at 30% 20%,#3B4CB0 0%,#1C2563 100%);color:#fff;box-shadow:0 8px 18px -8px rgba(28,37,99,.75),inset 0 1px 0 rgba(255,255,255,.18)}
+.seg button[aria-pressed=true],.seg button[aria-pressed=true]:hover{background:radial-gradient(120% 140% at 30% 20%,#3B4CB0 0%,#1C2563 100%);color:#fff;box-shadow:0 6px 14px -6px rgba(28,37,99,.7),inset 0 1px 0 rgba(255,255,255,.18)}
+
+/* prakarsa: satu baris selebar garis di atasnya (ponsel: boleh turun baris) */
+.hero .txt,#gate .gtxt{container-type:inline-size}
+.hero .by,#gate .by{max-width:none;align-self:stretch;white-space:nowrap;font-size:calc(100cqi / 75);letter-spacing:0}
+#gate .gwrap:not(.narrow) .gtxt{max-width:620px}
+@container (max-width:590px){.hero .by,#gate .by{white-space:normal;font-size:10.5px}}
 </style>
 </head>
 <body data-state="splash">
