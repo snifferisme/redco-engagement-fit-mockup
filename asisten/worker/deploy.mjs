@@ -1,5 +1,5 @@
 // Deploy Worker redco-asisten lewat API Cloudflare (paket gratis). Tanpa rahasia di berkas ini.
-// Pakai:  CF_API_TOKEN=... LLM_API_KEY=... LLM_BASE_URL=... LLM_MODEL=... node asisten/worker/deploy.mjs
+// Pakai:  CF_API_TOKEN=... (atau CF_API_KEY=... CF_EMAIL=...) LLM_API_KEY=... LLM_BASE_URL=... LLM_MODEL=... node asisten/worker/deploy.mjs
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -26,17 +26,34 @@ export function buildMetadata(env) {
   };
 }
 
+export function authHeaders(env) {
+  if (env.CF_API_TOKEN) return { authorization: 'Bearer ' + env.CF_API_TOKEN };
+  if (env.CF_API_KEY) { if (!env.CF_EMAIL) throw new Error('CF_EMAIL wajib diisi bersama CF_API_KEY'); return { 'x-auth-email': env.CF_EMAIL, 'x-auth-key': env.CF_API_KEY }; }
+  throw new Error('CF_API_TOKEN (atau CF_API_KEY dan CF_EMAIL) wajib diisi');
+}
+
 const API = 'https://api.cloudflare.com/client/v4';
-async function cf(token, method, url, body, isForm = false) {
-  const r = await fetch(API + url, { method, headers: { authorization: 'Bearer ' + token, ...(body && !isForm ? { 'content-type': 'application/json' } : {}) }, body: body ? (isForm ? body : JSON.stringify(body)) : undefined });
+async function cf(auth, method, url, body, isForm = false) {
+  const r = await fetch(API + url, { method, headers: { ...auth, ...(body && !isForm ? { 'content-type': 'application/json' } : {}) }, body: body ? (isForm ? body : JSON.stringify(body)) : undefined });
   const j = await r.json().catch(() => ({}));
   return { status: r.status, ok: r.ok && j.success !== false, j };
 }
 const galat = (langkah, h) => `${langkah}: HTTP ${h.status} ${JSON.stringify(h.j.errors ?? h.j)}`;
 
+// Akun wajib punya subdomain workers.dev agar boleh mengunggah Worker; dibuat bila belum ada.
+async function pastikanSubdomain(auth, acc) {
+  const g = await cf(auth, 'GET', `/accounts/${acc}/workers/subdomain`);
+  if (g.ok && g.j.result?.subdomain) { console.log('subdomain workers.dev sudah ada:', g.j.result.subdomain); return; }
+  for (const nama of ['snifferisme', 'redco-snifferisme', 'redco-asisten-app']) {
+    const p = await cf(auth, 'PUT', `/accounts/${acc}/workers/subdomain`, { subdomain: nama });
+    if (p.ok) { console.log('subdomain workers.dev dibuat:', nama); return; }
+    console.log('subdomain', nama, 'gagal:', JSON.stringify(p.j.errors));
+  }
+  throw new Error('tidak dapat membuat subdomain workers.dev');
+}
+
 async function main() {
-  const token = process.env.CF_API_TOKEN;
-  if (!token) throw new Error('CF_API_TOKEN wajib diisi');
+  const token = authHeaders(process.env);
   const meta = buildMetadata(process.env);
   const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'src');
 
@@ -44,6 +61,8 @@ async function main() {
   if (!z.ok || !z.j.result?.[0]) throw new Error(galat('cari zona', z));
   const zoneId = z.j.result[0].id, acc = z.j.result[0].account.id;
   console.log('zona ditemukan:', ZONE);
+
+  await pastikanSubdomain(token, acc);
 
   const form = new FormData();
   form.append('metadata', new Blob([JSON.stringify(meta)], { type: 'application/json' }));

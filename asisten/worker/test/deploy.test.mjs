@@ -25,3 +25,11 @@ test('semua modul sumber terdaftar', () => assert.deepEqual([...MODULES].sort(),
 test('buildMetadata menolak bila variabel wajib kosong', () => {
   assert.throws(() => buildMetadata({ ...env, LLM_API_KEY: '' }), /LLM_API_KEY/);
 });
+
+import { authHeaders } from '../deploy.mjs';
+test('authHeaders: token ke Bearer', () => assert.deepEqual(authHeaders({ CF_API_TOKEN: 't' }), { authorization: 'Bearer t' }));
+test('authHeaders: kunci global ke X-Auth-Email dan X-Auth-Key', () => assert.deepEqual(authHeaders({ CF_API_KEY: 'k', CF_EMAIL: 'a@b.co' }), { 'x-auth-email': 'a@b.co', 'x-auth-key': 'k' }));
+test('authHeaders: kunci global tanpa email ditolak; tanpa apa pun ditolak', () => {
+  assert.throws(() => authHeaders({ CF_API_KEY: 'k' }), /CF_EMAIL/);
+  assert.throws(() => authHeaders({}), /CF_API_TOKEN/);
+});
