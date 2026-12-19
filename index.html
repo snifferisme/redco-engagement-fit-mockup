@@ -1319,7 +1319,7 @@ const ASISTEN_URL = 'https://asisten.redco.biz.id';
 async function mountAsisten(){
   try {
     const local = ['localhost', '127.0.0.1'].includes(location.hostname) ? new URLSearchParams(location.search).get('asisten') : null;
-    const [m, session, users] = await Promise.all([import('./asisten/panel.js'), window.claude.use('asisten'), window.claude.use('users')]);
+    const [m, session, users] = await Promise.all([import('./asisten/panel.js?v=refa2'), window.claude.use('asisten'), window.claude.use('users')]);
     if (session) m.mountAssistant({session, workerUrl: local || ASISTEN_URL, go: r => { location.hash = '#' + r; }, app: window.REDCO_APP, users, role: ROLE});
   } catch (e) { console.warn('Asisten tidak dimuat:', e); }
 }
