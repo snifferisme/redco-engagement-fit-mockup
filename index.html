@@ -877,6 +877,10 @@ details.story[open] summary{margin-bottom:12px}
         return j.json;
       }
     };
+    if (name === 'asisten') {
+      await auth.authStateReady();
+      return {F, db: fs, uid: auth.currentUser?.uid ?? null, getIdToken: () => auth.currentUser.getIdToken()};
+    }
     return null;
   };
 
@@ -1009,6 +1013,15 @@ const ic = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 // [id, judul halaman, label pendek]
 const VIEWS = [['survei','Isi survei','Survei'],['profil','Profil pegawai','Profil'],['uji','Uji kebijakan','Uji'],['metode','Tentang metode','Metode'],['users','Users','Users']];
 let canUsers = false, ROLE = null;
+// Asisten AI: hanya Owner/Admin. Modul dimuat sesuai kebutuhan; Respondent tidak pernah mengunduhnya.
+const ASISTEN_URL = 'https://asisten.redco.biz.id';
+async function mountAsisten(){
+  try {
+    const local = ['localhost', '127.0.0.1'].includes(location.hostname) ? new URLSearchParams(location.search).get('asisten') : null;
+    const [m, session] = await Promise.all([import('./asisten/panel.js'), window.claude.use('asisten')]);
+    if (session) m.mountAssistant({session, workerUrl: local || ASISTEN_URL, go: r => { location.hash = '#' + r; }});
+  } catch (e) { console.warn('Asisten tidak dimuat:', e); }
+}
 function route(){
   const vis = VIEWS.filter(x => x[0] !== 'users' || canUsers), h = location.hash.slice(1);
   const v = vis.some(x => x[0] === h) ? h : 'survei';
@@ -1750,6 +1763,7 @@ hot?.ready ? hot.ready(boot) : boot(hot?.data ?? {});
 })();
 (async () => {
   try { user = await window.claude?.use?.('user'); owner = (await user?.isOwner?.()) ?? false; uid = await user?.id?.(); ROLE = await user?.role?.(); canUsers = ROLE === 'owner' || ROLE === 'admin'; route(); } catch (e) {}
+  if (canUsers) mountAsisten();
   try { db = await window.claude?.use?.('db'); } catch (e) {}
   if (!db) { $('pfFoot').textContent = 'Penyimpanan tidak tersedia. Muat ulang halaman, atau periksa koneksi internet.'; renderStep(); return; }
   renderStep();
