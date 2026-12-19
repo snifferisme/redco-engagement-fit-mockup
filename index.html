@@ -443,25 +443,47 @@ body:not([data-state=app]) .app,body:not([data-state=app]) .bnav{display:none!im
 @media (max-width:760px){.gscreen .wheel{display:none}.gwrap{padding-block:24px}}
 
 /* ---------- users ---------- */
-.uform{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.uform input{flex:1 1 240px}.uform select{flex:0 1 190px;width:auto}
-.ubar{flex-wrap:wrap;gap:10px 16px}.utools{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 280px;justify-content:flex-end}.utools input{flex:1 1 180px;max-width:260px}.utools select{flex:0 0 auto;width:auto;min-width:130px}
-.upager{margin-bottom:56px;display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
-.upager .pg{display:flex;align-items:center;gap:8px}.upager button{min-height:38px;padding:0 14px}.upager button:disabled{opacity:.45;cursor:not-allowed}.upager b{color:var(--ink)}
-.uempty{padding:22px 4px;text-align:center;color:var(--mut)}
-.urow .avatar{width:38px;height:38px;font-size:14px}.urow .em b{font-weight:700}
-.urow{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line)}
-.urow:last-child{border-bottom:0}
-.urow .em{overflow-wrap:break-word;min-width:0;font-weight:500}.urow .em small{display:block;color:var(--mut);font-weight:400;font-size:12.5px}
-.rpill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;border-radius:999px;padding:3px 11px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.uhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 10px}.uhead h2{margin:0}.uhead .small{font-size:14px}
+.ucard{padding:14px 16px}
+.uform{display:flex;gap:8px}
+.uform input{flex:1 1 auto;min-width:0;min-height:42px;height:42px}.uform select,.uform button{min-height:42px;height:42px;padding-block:0}.uform select{flex:0 0 auto;width:auto;min-width:130px}.uform button{flex:none;padding-inline:22px}
+.utool{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.utool input{flex:1 1 150px;min-width:0;max-width:300px;min-height:42px;height:42px}
+.uchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}.uchips::-webkit-scrollbar{display:none}
+.uchip{flex:none;min-height:36px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13.5px var(--body,inherit);cursor:pointer;white-space:nowrap}
+.uchip:hover{background:var(--pan2)}.uchip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.uchip i{font-style:normal;opacity:.7;font-weight:500;margin-left:5px}
+#uList{margin-top:8px}
+.urow{display:grid;grid-template-columns:34px minmax(0,1fr) auto 38px;gap:0 12px;align-items:center;padding:6px 4px;border-bottom:1px solid var(--line);border-radius:10px}
+.urow:last-child{border-bottom:0}.urow:hover{background:var(--pan2)}
+.urow.flash{animation:uflash 2.2s ease}@keyframes uflash{0%,40%{background:color-mix(in srgb,var(--sky) 35%,transparent)}}
+.urow .avatar{width:34px;height:34px;font-size:12.5px}
+.urow .em{min-width:0;overflow-wrap:break-word;font-weight:600;line-height:1.3}
+.urow .em small{display:block;color:var(--mut);font-weight:400;font-size:12.5px;line-height:1.35}
+.urow.sk .avatar,.urow.sk i{background:var(--pan2);animation:usk 1.2s ease-in-out infinite}.urow.sk i{display:block;height:12px;border-radius:6px;margin:4px 0;width:60%}.urow.sk i+i{width:35%}
+@keyframes usk{50%{opacity:.5}}
+.rpill,.rwrap{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;border-radius:999px;padding:3px 11px;position:relative}
+.rwrap{padding:0}.rwrap::after{content:'';position:absolute;right:11px;top:50%;width:5px;height:5px;margin-top:-4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.rwrap select{appearance:none;-webkit-appearance:none;background:transparent;border:0;color:inherit;font:inherit;letter-spacing:inherit;min-height:32px;height:32px;padding:0 28px 0 12px;border-radius:999px;cursor:pointer;width:auto}
+.rwrap:focus-within{outline:3px solid color-mix(in srgb,var(--navy) 45%,transparent);outline-offset:1px}
 .rp-owner{background:light-dark(#FDEBCB,#4a3a14);color:light-dark(#7A4A00,#F6D08A)}
 .rp-admin{background:light-dark(#E6EAFB,#2A3370);color:light-dark(#25317A,#C9D1FA)}
 .rp-respondent{background:light-dark(#E2F3EB,#16372a);color:light-dark(#145238,#A9E3C8)}
-.uact{display:flex;gap:6px;justify-content:flex-end}
-.uact button{min-height:40px;padding:4px 12px;font-size:14px;border-radius:10px}
-.uact button.dng{color:var(--r);border-color:color-mix(in srgb,var(--r) 35%,var(--line))}
-.ulock{font-size:13px;color:var(--mut)}
-@media (max-width:640px){.urow{grid-template-columns:auto minmax(0,1fr) auto}.urow .uact{grid-column:1 / -1;justify-content:flex-start}.utools{justify-content:stretch}.utools input{max-width:none}}
+.uico{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;min-height:0;padding:0;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--mut);cursor:pointer}
+.uico svg{width:19px;height:19px}.uico.dng:hover{color:var(--r);border-color:color-mix(in srgb,var(--r) 35%,var(--line));background:color-mix(in srgb,var(--r) 8%,transparent)}
+.uico[disabled]{cursor:default;opacity:.5}.uico[disabled]:hover{background:transparent;border-color:transparent;color:var(--mut)}
+.uempty{padding:26px 4px;text-align:center;color:var(--mut)}.uempty button{margin-top:10px}
+.upager{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-top:6px;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+.upager b{color:var(--ink)}.upager .pg{display:flex;align-items:center;gap:4px}
+.upager button{min-height:38px;min-width:38px;padding:0 10px;border-radius:10px}.upager button[aria-current=page]{background:var(--navy);border-color:var(--navy);color:#fff}
+.upager button:disabled{opacity:.4;cursor:not-allowed}.upager .gap{padding:0 2px}
+.utoast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:61;display:flex;gap:14px;align-items:center;max-width:min(560px,calc(100vw - 24px));background:#151C40;color:#fff;border-radius:14px;padding:11px 12px 11px 18px;box-shadow:0 16px 36px -12px rgba(21,28,64,.5);animation:tin .25s ease;font-size:14.5px}
+.utoast[hidden]{display:none}.utoast.err{background:#8A1F1F}
+.utoast button{min-height:36px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#F6B04A;font-weight:700;cursor:pointer;flex:none}.utoast button:hover{background:rgba(255,255,255,.1)}
+@media (max-width:760px){.utoast{bottom:90px}}
+@media (max-width:640px){.umeta{display:none}.urow .em small:empty{display:none}.uform{flex-wrap:wrap}.uform input{flex:1 1 100%}.uform select{flex:1 1 0}.uform button{flex:1 1 0}.utool input{max-width:none;flex-basis:100%}.urow{gap:0 10px}.urow .em{font-size:14.5px}}
+@media (prefers-reduced-motion:reduce){.urow.flash,.urow.sk .avatar,.urow.sk i,.utoast{animation:none}}
 dialog{border:1px solid var(--line);border-radius:18px;padding:22px;max-width:440px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
 dialog::backdrop{background:rgba(21,28,64,.55)}
 dialog label.opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;cursor:pointer}
@@ -733,23 +755,22 @@ details.story[open] summary{margin-bottom:12px}
 </details>
 </section>
 <section id="v-users" hidden>
-<h2>Users</h2>
-<p class="lead">Who may take part in the survey, and who may manage it.</p>
-<form id="uAdd" class="card" style="margin-top:18px" novalidate>
-<h3>Add user</h3>
-<div class="uform">
-<input id="uEmail" type="text" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="email@gmail.com" aria-label="Email address">
+<div class="uhead"><h2>Users</h2><span class="small" id="uCount" aria-live="polite"></span></div>
+<div class="card ucard">
+<form id="uAdd" class="uform" novalidate>
+<input id="uEmail" type="text" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Add by email (paste several at once)" aria-label="Email address, several allowed, separated by comma or space" aria-describedby="uHint">
 <select id="uRole" aria-label="Role"></select>
 <button type="submit" class="pri" id="uBtn">Add</button>
-</div>
-<p class="small" style="margin:10px 0 0" id="uHint"></p>
-<div id="uMsg" aria-live="polite"></div>
+<span id="uHint" class="vh"></span>
 </form>
-<div class="card" style="margin-top:16px">
-<div class="acts ubar"><h3 id="uCount">User list</h3><div class="utools"><input id="uFilter" type="search" placeholder="Search name or email" aria-label="Search by name or email" autocomplete="off"><select id="uRoleF" aria-label="Filter by role"><option value="">All roles</option><option value="owner">Owner</option><option value="admin">Admin</option><option value="respondent">Respondent</option></select></div></div>
-<div id="uList" style="margin-top:10px"></div>
+<div class="utool">
+<input id="uFilter" type="search" placeholder="Search name or email   ( / )" aria-label="Search by name or email" autocomplete="off">
+<div id="uChips" class="uchips" role="group" aria-label="Filter by role"></div>
+</div>
+<div id="uList"></div>
 <nav id="uPager" class="upager" aria-label="User list pages" hidden></nav>
 </div>
+<div class="utoast" id="uToast" hidden role="status"><span id="uToastT"></span><button type="button" id="uUndo" hidden>Undo</button></div>
 <dialog id="uDlg" aria-labelledby="uDlgT"><form method="dialog"><h3 id="uDlgT"></h3><div id="uDlgB" style="margin:12px 0 18px"></div><div class="acts" style="justify-content:flex-end"><button type="button" id="uDlgNo">Cancel</button><button type="button" class="pri" id="uDlgOk">Confirm</button></div></form></dialog>
 </section>
 </main>
@@ -850,6 +871,12 @@ details.story[open] summary{margin-bottom:12px}
           return b.commit();
         },
         remove: (email, role) => F.deleteDoc(F.doc(fs, role === 'respondent' ? 'invited' : 'admins', email)),
+        // Mengembalikan akun yang baru dihapus (untuk Undo), dengan data aslinya.
+        restore: r => {
+          const base = {addedBy: r.addedBy || meEmail(), addedAt: r.addedAt || F.serverTimestamp()};
+          if (r.foto) base.foto = r.foto; if (r.nama) base.nama = r.nama;
+          return F.setDoc(F.doc(fs, r.role === 'respondent' ? 'invited' : 'admins', r.email), r.role === 'respondent' ? base : {role: r.role, ...base});
+        },
         // Sekali baca (untuk asisten): email dan peran semua akun.
         once: async () => {
           const [a, i] = await Promise.all([F.getDocs(F.collection(fs, 'admins')), F.getDocs(F.collection(fs, 'invited'))]);
@@ -1757,79 +1784,164 @@ $('mtBody').innerHTML = P.map(p => { const m = MAP[p.no]; return `<tr><td><b>${p
 {
 const RL = {owner: 'Owner', admin: 'Admin', respondent: 'Respondent'};
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-let U = null, UL = null, ustop = null, meMail = '';
+const UPAGE = 10, UCOL = ['#25317A', '#B9701A', '#1F7A5C', '#7A2E6E', '#2F6DA8'], ORD = {owner: 0, admin: 1, respondent: 2};
+let U = null, UL = null, ustop = null, meMail = '', uPage = 1, uRole = '', uFlash = new Set(), uNoteT = 0, uUndoFn = null;
 const fmtD = d => d ? d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}) : '';
 const uErr = e => e?.code === 'permission-denied' ? 'You do not have permission for this action.' : (e?.message || 'Something went wrong. Try again.');
 const grantable = () => ROLE === 'owner' ? ['respondent', 'admin', 'owner'] : ['respondent'];
 const canDelete = r => r.email !== meMail && (ROLE === 'owner' || (ROLE === 'admin' && r.role === 'respondent'));
 const canChange = r => ROLE === 'owner' && r.email !== meMail;
-function say(kind, txt){ $('uMsg').innerHTML = txt ? `<div class="${kind}" role="${kind === 'err' ? 'alert' : 'status'}">${esc(txt)}</div>` : ''; }
-function uDialog(title, bodyHtml, okText, onOk){
-  const d = $('uDlg'), ok = $('uDlgOk'); $('uDlgT').textContent = title; $('uDlgB').innerHTML = bodyHtml; ok.textContent = okText;
-  ok.onclick = async () => { ok.disabled = true; try { await onOk(d); d.close(); } catch (e) { d.close(); say('err', uErr(e)); } ok.disabled = false; };
-  $('uDlgNo').onclick = () => d.close();
-  d.showModal();
-}
 const uMail = e => esc(e).replace(/@/g, '@<wbr>').replace(/\./g, '.<wbr>');
-const UPAGE = 10, UCOL = ['#25317A', '#B9701A', '#1F7A5C', '#7A2E6E', '#2F6DA8'];
-let uPage = 1;
 const uIni = r => (String(r.nama || r.email).trim().split(/[\s@.]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('') || '?').toUpperCase();
 const uAv = r => {
   const col = UCOL[([...r.email].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7) >>> 0) % UCOL.length];
   const img = /^https:\/\//.test(r.foto) ? `<img src="${esc(r.foto.replace(/=s\d+(-c)?$/, '=s80-c'))}" alt="" referrerpolicy="no-referrer" loading="lazy">` : esc(uIni(r));
   return `<span class="avatar" style="background:${col}" data-i="${esc(uIni(r))}">${img}</span>`;
 };
-function drawUsers(){
-  if (!UL) { $('uList').innerHTML = '<p class="small">Loading…</p>'; return; }
-  const q = $('uFilter').value.trim().toLowerCase(), rf = $('uRoleF').value;
-  const ord = {owner: 0, admin: 1, respondent: 2};
-  const rows = UL.filter(r => (!q || r.email.includes(q) || r.nama.toLowerCase().includes(q)) && (!rf || r.role === rf)).sort((a, b) => ord[a.role] - ord[b.role] || a.email.localeCompare(b.email));
+const TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
+const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+
+// Pemberitahuan kecil di bawah layar; dengan fn tersedia tombol Undo (8 detik).
+function uNote(msg, kind, undo) {
+  const t = $('uToast'), bt = $('uUndo');
+  $('uToastT').textContent = msg; t.className = 'utoast' + (kind === 'err' ? ' err' : ''); t.hidden = false;
+  bt.hidden = !undo; uUndoFn = undo || null;
+  clearTimeout(uNoteT); uNoteT = setTimeout(() => { t.hidden = true; uUndoFn = null; }, undo ? 8000 : (kind === 'err' ? 6000 : 3500));
+}
+$('uUndo').addEventListener('click', async () => {
+  const fn = uUndoFn; $('uToast').hidden = true; uUndoFn = null; if (!fn) return;
+  try { await fn(); uNote('Restored.'); } catch (x) { uNote(uErr(x), 'err'); }
+});
+
+const store = () => { try { sessionStorage.setItem('redco.uf', JSON.stringify({q: $('uFilter').value, r: uRole})); } catch (e) {} };
+const restore = () => { try { const o = JSON.parse(sessionStorage.getItem('redco.uf') || '{}'); $('uFilter').value = o.q || ''; uRole = ORD[o.r] !== undefined ? o.r : ''; } catch (e) {} };
+
+function uRows() {
+  const q = $('uFilter').value.trim().toLowerCase();
+  return UL.filter(r => (!q || r.email.includes(q) || r.nama.toLowerCase().includes(q)) && (!uRole || r.role === uRole))
+    .sort((a, b) => ORD[a.role] - ORD[b.role] || a.email.localeCompare(b.email));
+}
+function uRowHtml(r) {
+  const short = r.addedBy ? r.addedBy.split('@')[0] : '';
+  const meta = [r.addedAt ? esc(fmtD(r.addedAt)) : '', short ? `by <span title="${esc(r.addedBy)}">${esc(short)}</span>` : ''].filter(Boolean).join(' · ');
+  const you = r.email === meMail ? ' <span class="small">(you)</span>' : '';
+  const line2 = (r.nama ? uMail(r.email) : '') + (meta ? `<span class="umeta">${r.nama ? ' · ' : ''}${meta}</span>` : '');
+  const role = canChange(r)
+    ? `<span class="rwrap rp-${r.role}"><select data-a="role" data-e="${esc(r.email)}" aria-label="Role of ${esc(r.email)}">${grantable().map(x => `<option value="${x}"${x === r.role ? ' selected' : ''}>${RL[x]}</option>`).join('')}</select></span>`
+    : `<span class="rpill rp-${r.role}">${RL[r.role]}</span>`;
+  const act = canDelete(r)
+    ? `<button type="button" class="uico dng" data-a="del" data-e="${esc(r.email)}" aria-label="Delete ${esc(r.email)}" title="Delete">${TRASH}</button>`
+    : `<button type="button" class="uico" disabled aria-label="${r.email === meMail ? 'You cannot change your own account' : 'You cannot delete this user'}" title="${r.email === meMail ? 'Your own account is locked' : 'Not allowed for your role'}">${LOCK}</button>`;
+  return `<div class="urow" data-e="${esc(r.email)}">${uAv(r)}<div class="em">${r.nama ? esc(r.nama) : uMail(r.email)}${you}${line2 ? `<small>${line2}</small>` : ''}</div>${role}${act}</div>`;
+}
+function uChips() {
+  const n = {'': UL.length, owner: 0, admin: 0, respondent: 0}; UL.forEach(r => n[r.role]++);
+  $('uChips').innerHTML = [['', 'All'], ['owner', 'Owner'], ['admin', 'Admin'], ['respondent', 'Respondent']].map(([k, l]) => `<button type="button" class="uchip" data-r="${k}" aria-pressed="${uRole === k}">${l}<i>${n[k]}</i></button>`).join('');
+}
+function uPagerHtml(rows, from, shown, pages) {
+  const set = [...new Set([1, uPage - 1, uPage, uPage + 1, pages])].filter(n => n >= 1 && n <= pages).sort((a, b) => a - b);
+  let nums = '', last = 0;
+  for (const n of set) { if (n - last > 1) nums += '<span class="gap" aria-hidden="true">…</span>'; nums += `<button type="button" data-p="${n}"${n === uPage ? ' aria-current="page"' : ''} aria-label="Page ${n}">${n}</button>`; last = n; }
+  return `<span>Showing <b>${from + 1}–${from + shown}</b> of <b>${rows}</b></span>` + (pages > 1 ? `<span class="pg"><button type="button" data-p="${uPage - 1}" aria-label="Previous page"${uPage <= 1 ? ' disabled' : ''}>‹</button>${nums}<button type="button" data-p="${uPage + 1}" aria-label="Next page"${uPage >= pages ? ' disabled' : ''}>›</button></span>` : '');
+}
+function drawUsers() {
+  if (!UL) { $('uList').innerHTML = Array.from({length: 5}, () => '<div class="urow sk" aria-hidden="true"><span class="avatar"></span><div class="em"><i></i><i></i></div></div>').join(''); $('uCount').textContent = ''; return; }
+  uChips();
+  let rows = uRows();
+  // Akun yang baru ditambahkan: tampilkan halamannya.
+  const flashE = [...uFlash].filter(e => UL.some(r => r.email === e));
+  if (flashE.length) { const i = rows.findIndex(r => r.email === flashE[0]); if (i >= 0) uPage = Math.floor(i / UPAGE) + 1; }
   const pages = Math.max(1, Math.ceil(rows.length / UPAGE));
   uPage = Math.min(Math.max(1, uPage), pages);
   const from = (uPage - 1) * UPAGE, show = rows.slice(from, from + UPAGE);
-  $('uCount').textContent = rows.length === UL.length ? `User list (${UL.length})` : `User list (${rows.length} of ${UL.length})`;
-  $('uList').innerHTML = show.length ? show.map(r => {
-    const meta = [r.addedAt ? 'Added ' + esc(fmtD(r.addedAt)) : '', r.addedBy ? 'by ' + uMail(r.addedBy) : ''].filter(Boolean).join(' ');
-    const acts = [canChange(r) ? `<button type="button" data-a="role" data-e="${esc(r.email)}">Change role</button>` : '', canDelete(r) ? `<button type="button" class="dng" data-a="del" data-e="${esc(r.email)}">Delete</button>` : ''].join('');
-    const youTag = r.email === meMail ? ' <span class="small">(you)</span>' : '';
-    return `<div class="urow">${uAv(r)}<div class="em">${r.nama ? `<b>${esc(r.nama)}</b>${youTag}<small>${uMail(r.email)}</small>` : uMail(r.email) + youTag}${meta ? `<small>${meta}</small>` : ''}</div><span class="rpill rp-${r.role}">${RL[r.role]}</span><div class="uact">${acts || '<span class="ulock">Locked</span>'}</div></div>`;
-  }).join('') : `<p class="uempty">${UL.length ? 'No users match your search or filter.' : 'No users yet.'}</p>`;
-  const pg = $('uPager');
-  pg.hidden = !rows.length;
-  if (rows.length) pg.innerHTML = `<span>Showing <b>${from + 1}–${from + show.length}</b> of <b>${rows.length}</b></span>` + (pages > 1 ? `<span class="pg"><button type="button" data-p="${uPage - 1}"${uPage <= 1 ? ' disabled' : ''}>Previous</button><span>Page <b>${uPage}</b> of <b>${pages}</b></span><button type="button" data-p="${uPage + 1}"${uPage >= pages ? ' disabled' : ''}>Next</button></span>` : '');
+  $('uCount').textContent = rows.length === UL.length ? `${UL.length} user${UL.length === 1 ? '' : 's'}` : `${rows.length} of ${UL.length} users`;
+  $('uList').innerHTML = show.length ? show.map(uRowHtml).join('') : `<div class="uempty">${UL.length ? 'No users match your search or filter.<br><button type="button" id="uClear">Clear filters</button>' : 'No users yet. Add the first one above.'}</div>`;
+  const pg = $('uPager'); pg.hidden = !rows.length;
+  if (rows.length) pg.innerHTML = uPagerHtml(rows.length, from, show.length, pages);
+  if (flashE.length) {
+    const els = flashE.map(e => [...$('uList').children].find(c => c.dataset.e === e)).filter(Boolean);
+    els.forEach(x => x.classList.add('flash')); els[0]?.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+    flashE.forEach(e => uFlash.delete(e));
+  }
 }
-window.renderUsers = async function(){
+function uResetPage() { uPage = 1; store(); drawUsers(); }
+
+window.renderUsers = async function () {
   if (!canUsers) return;
   if (!U) {
     U = await window.claude?.use?.('users');
     if (!U) { $('uList').innerHTML = '<p class="small">Users are unavailable. Reload the page.</p>'; return; }
-    meMail = U.me();
+    meMail = U.me(); restore();
     $('uRole').innerHTML = grantable().map(r => `<option value="${r}">${RL[r]}</option>`).join('');
-    $('uHint').textContent = ROLE === 'owner' ? 'Must be a Google account. Owners can grant any role.' : 'Must be a Google account. Admins can add Respondents; only an Owner can grant Admin or Owner.';
-    ustop = U.watch(list => { UL = list; drawUsers(); }, e => { $('uList').innerHTML = `<div class="err">${esc(uErr(e))}</div>`; });
+    $('uRole').hidden = grantable().length === 1;
+    $('uHint').textContent = ROLE === 'owner' ? 'Must be Google accounts. Owners can grant any role.' : 'Must be Google accounts. Admins can add Respondents; only an Owner can grant Admin or Owner.';
+    $('uEmail').title = $('uHint').textContent;
     drawUsers();
+    ustop = U.watch(list => { UL = list; drawUsers(); }, e => { $('uList').innerHTML = `<div class="err">${esc(uErr(e))}</div>`; });
   }
 };
-$('uFilter').addEventListener('input', () => { uPage = 1; drawUsers(); });
-$('uRoleF').addEventListener('change', () => { uPage = 1; drawUsers(); });
-$('uPager').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if (!b || b.disabled) return; uPage = +b.dataset.p; drawUsers(); $('uCount').scrollIntoView({block: 'nearest', behavior: 'smooth'}); });
+
+$('uFilter').addEventListener('input', uResetPage);
+$('uFilter').addEventListener('keydown', e => { if (e.key === 'Escape' && $('uFilter').value) { e.preventDefault(); $('uFilter').value = ''; uResetPage(); } });
+$('uChips').addEventListener('click', e => { const b = e.target.closest('button[data-r]'); if (!b) return; uRole = b.dataset.r; uResetPage(); });
+$('uPager').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if (!b || b.disabled) return; uPage = +b.dataset.p; drawUsers(); });
+$('uList').addEventListener('click', e => { if (e.target.id === 'uClear') { $('uFilter').value = ''; uRole = ''; uResetPage(); } });
+document.addEventListener('keydown', e => {
+  if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || $('v-users').hidden || $('uDlg').open) return;
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable) return;
+  e.preventDefault(); $('uFilter').focus(); $('uFilter').select();
+});
 // Foto gagal dimuat: kembali ke inisial.
 $('uList').addEventListener('error', e => { const im = e.target; if (im.tagName === 'IMG' && im.parentElement?.dataset.i) im.parentElement.textContent = im.parentElement.dataset.i; }, true);
+
+// Tempel dari spreadsheet/daftar: baris baru dijadikan pemisah (kolom ini satu baris dan akan menyatukannya).
+$('uEmail').addEventListener('paste', e => {
+  const t = e.clipboardData?.getData('text'); if (!t || !/[\r\n]/.test(t)) return;
+  e.preventDefault(); const i = e.target; i.setRangeText(t.trim().replace(/[\r\n]+/g, ', '), i.selectionStart, i.selectionEnd, 'end');
+});
+// Tambah satu atau banyak email sekaligus (dipisah koma, spasi, atau baris baru).
 $('uAdd').addEventListener('submit', async e => {
-  e.preventDefault(); say('', '');
-  const em = $('uEmail').value.trim().toLowerCase(), role = $('uRole').value;
-  if (!EMAIL_RE.test(em)) { say('err', 'Enter a valid email address.'); return; }
-  if (UL?.some(r => r.email === em)) { say('err', `${em} is already in the list.`); return; }
+  e.preventDefault();
+  const raw = $('uEmail').value.split(/[\s,;]+/).map(x => x.trim().toLowerCase()).filter(Boolean);
+  if (!raw.length) { uNote('Enter an email address.', 'err'); $('uEmail').focus(); return; }
+  const role = $('uRole').value, seen = new Set(), ok = [], dup = [], bad = [];
+  for (const em of raw) { if (!EMAIL_RE.test(em)) bad.push(em); else if (seen.has(em) || UL?.some(r => r.email === em)) dup.push(em); else { seen.add(em); ok.push(em); } }
   const b = $('uBtn'); b.disabled = true;
-  try { await U.add(em, role); $('uEmail').value = ''; say('ok', `${em} was added as ${RL[role]}.`); } catch (x) { say('err', uErr(x)); }
+  const res = await Promise.allSettled(ok.map(em => U.add(em, role)));
+  const added = ok.filter((_, i) => res[i].status === 'fulfilled'), failed = res.filter(r => r.status === 'rejected');
   b.disabled = false;
+  added.forEach(x => uFlash.add(x));
+  if (added.length) { $('uFilter').value = ''; uRole = ''; store(); setTimeout(() => uFlash.clear(), 6000); if (UL) drawUsers(); }
+  $('uEmail').value = bad.join(' '); $('uEmail').focus();
+  const parts = [added.length && `${added.length} added as ${RL[role]}`, dup.length && `${dup.length} already in the list`, bad.length && `${bad.length} not a valid email`, failed.length && uErr(failed[0].reason)].filter(Boolean);
+  uNote(parts.join(' · ') || 'Nothing to add.', added.length && !bad.length && !failed.length ? '' : 'err');
 });
+
+// Ubah peran lewat pill (Undo untuk yang aman, dialog untuk yang berisiko).
+$('uList').addEventListener('change', e => {
+  const sel = e.target.closest('select[data-a=role]'); if (!sel) return;
+  const r = UL?.find(x => x.email === sel.dataset.e); const to = sel.value; if (!r || to === r.role) return;
+  const from = r.role, doIt = () => U.setRole(r.email, from, to);
+  const risky = to === 'owner' || from === 'owner' || (from === 'admin' && to === 'respondent');
+  if (!risky) { U.setRole(r.email, from, to).then(() => uNote(`${r.email} is now ${RL[to]}.`, '', () => U.setRole(r.email, to, from)), x => { uNote(uErr(x), 'err'); drawUsers(); }); return; }
+  const warn = to === 'owner' ? 'An Owner can manage all users and roles.' : from === 'owner' ? 'They will lose Owner rights.' : 'They will lose access to manage the survey.';
+  uDialog('Change role?', `<p style="margin:0"><b>${esc(r.email)}</b> will change from ${RL[from]} to <b>${RL[to]}</b>. ${warn}</p>`, 'Change role', doIt, () => drawUsers());
+});
+// Hapus: respondent langsung (Undo); Owner/Admin lewat konfirmasi.
 $('uList').addEventListener('click', e => {
-  const b = e.target.closest('button[data-a]'); if (!b) return;
-  const r = UL?.find(x => x.email === b.dataset.e); if (!r) return; say('', '');
-  if (b.dataset.a === 'del') uDialog('Delete user?', `<p style="margin:0"><b>${esc(r.email)}</b> (${RL[r.role]}) will lose access immediately.${r.role === 'respondent' ? ' Answers already submitted are kept.' : ''}</p>`, 'Delete', () => U.remove(r.email, r.role));
-  else uDialog('Change role', `<p style="margin:0 0 4px"><b>${esc(r.email)}</b></p>${grantable().map(x => `<label class="opt"><input type="radio" name="nr" value="${x}"${x === r.role ? ' checked' : ''}> ${RL[x]}</label>`).join('')}`, 'Save', d => { const to = d.querySelector('input[name=nr]:checked')?.value; if (to && to !== r.role) return U.setRole(r.email, r.role, to); });
+  const b = e.target.closest('button[data-a=del]'); if (!b) return;
+  const r = UL?.find(x => x.email === b.dataset.e); if (!r) return;
+  if (r.role !== 'respondent') { uDialog('Delete user?', `<p style="margin:0"><b>${esc(r.email)}</b> (${RL[r.role]}) will lose access immediately.</p>`, 'Delete', () => U.remove(r.email, r.role)); return; }
+  U.remove(r.email, r.role).then(() => uNote(`${r.email} was deleted. Submitted answers are kept.`, '', () => U.restore(r)), x => uNote(uErr(x), 'err'));
 });
+
+function uDialog(title, bodyHtml, okText, onOk, onCancel) {
+  const d = $('uDlg'), ok = $('uDlgOk'); $('uDlgT').textContent = title; $('uDlgB').innerHTML = bodyHtml; ok.textContent = okText;
+  ok.onclick = async () => { ok.disabled = true; try { await onOk(d); d.close(); } catch (e) { d.close(); uNote(uErr(e), 'err'); } ok.disabled = false; };
+  $('uDlgNo').onclick = () => d.close();
+  d.onclose = () => { d.onclose = null; if (!ok.dataset.done) onCancel?.(); };
+  d.showModal();
+}
 }
 
 // ---------- boot ----------
