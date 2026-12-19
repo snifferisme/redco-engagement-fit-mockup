@@ -1,5 +1,5 @@
 // Panel asisten AI (hanya Owner/Admin). Dimuat sebagai ES module oleh index.html bila peran sesuai.
-import { trimHistory, validateUpload, prepareAttachment, sanitizeSvg, toMarkdown, isAllowedRoute, parseMarkdown, defaultRect, maximizeRect, clampRect, resizeRect } from './lib.js';
+import { trimHistory, validateUpload, prepareAttachment, sanitizeSvg, toMarkdown, isAllowedRoute, parseMarkdown, defaultRect, maximizeRect, clampRect, resizeRect, stripReasoning } from './lib.js';
 import { createStore } from './store.js';
 import { runTurn } from './turn.js';
 import { validateAction, describeAction } from './actions.js';
@@ -392,8 +392,8 @@ export function mountAssistant({ session, workerUrl, go, app, users, role }) {
       if (m.role === 'user') msgs.append(el('div', { class: 'ask-u' }, m.content));
       else if (m.role === 'assistant') {
         if (m.content) {
-          const a = el('div', { class: 'ask-a' }); renderMarkdown(a, m.content);
-          msgs.append(el('div', { class: 'ask-ma' }, a, el('div', { class: 'ask-act' }, el('button', { type: 'button', class: 'ask-btn ghost sm', title: 'Salin jawaban', html: ICON.copy + '<span>Salin</span>', onclick: e => salin(m.content, e.currentTarget) }))));
+          const a = el('div', { class: 'ask-a' }); renderMarkdown(a, stripReasoning(m.content));
+          msgs.append(el('div', { class: 'ask-ma' }, a, el('div', { class: 'ask-act' }, el('button', { type: 'button', class: 'ask-btn ghost sm', title: 'Salin jawaban', html: ICON.copy + '<span>Salin</span>', onclick: e => salin(stripReasoning(m.content), e.currentTarget) }))));
         }
         for (const tc of m.tool_calls || []) {
           let args = {}; try { args = JSON.parse(tc.function.arguments); } catch { /* kosong */ }
@@ -511,7 +511,7 @@ export function mountAssistant({ session, workerUrl, go, app, users, role }) {
         try { return await handleClientTool(e); }
         catch (x) { const m = x?.message || String(x); msgs.append(el('div', {class: 'ask-err', role: 'alert'}, el('b', {}, 'Alat ' + e.name + ' gagal: '), m)); scroll(); throw x; }
       },
-      onEvent: e => { teks += e.delta; renderMarkdown(S.live, teks); scroll(); }
+      onEvent: e => { teks += e.delta; renderMarkdown(S.live, stripReasoning(teks)); scroll(); }
     });
     const dihentikan = S.abort.signal.aborted;
     S.live = null; setBusy(false);

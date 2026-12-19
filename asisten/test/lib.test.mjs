@@ -247,3 +247,21 @@ test('md ketahanan: masukan sangat panjang atau patologis selesai cepat dan tida
     assert.doesNotThrow(() => parseMarkdown(s));
   assert.ok(Date.now() - t0 < 4000, 'terlalu lambat: ' + (Date.now() - t0));
 });
+
+import { stripReasoning } from '../lib.js';
+test('stripReasoning: membuang blok <think> berpasangan', () => {
+  assert.equal(stripReasoning('<think>pikir dulu</think>Halo'), 'Halo');
+  assert.equal(stripReasoning('Halo <think>a</think> dunia'), 'Halo  dunia');
+});
+test('stripReasoning: penutup </think> tanpa pembuka membuang semua teks sebelumnya', () => {
+  assert.equal(stripReasoning('The user wants X. Keep it short. </think> Selesai.'), 'Selesai.');
+});
+test('stripReasoning: pembuka tanpa penutup membuang sampai akhir', () => {
+  assert.equal(stripReasoning('Jawaban<think>masih berpikir'), 'Jawaban');
+});
+test('stripReasoning: tidak mengubah teks biasa dan tidak peka huruf besar', () => {
+  assert.equal(stripReasoning('Teks biasa, tanpa tag.'), 'Teks biasa, tanpa tag.');
+  assert.equal(stripReasoning('<THINK>x</THINK>Ya'), 'Ya');
+  assert.equal(stripReasoning(''), '');
+  assert.equal(stripReasoning(null), '');
+});

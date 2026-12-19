@@ -1,7 +1,7 @@
 /* REDCO Engagement Fit service worker.
    Tujuan: aplikasi bisa dipasang (installable) dan cangkangnya cepat dibuka.
    Data (Firebase/Google) TIDAK pernah dicegat atau disimpan. */
-const VERSION = 'redco-v9';
+const VERSION = 'redco-v10';
 const SHELL = [
   './',
   'index.html',

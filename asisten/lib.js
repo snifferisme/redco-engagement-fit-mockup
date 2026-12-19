@@ -239,3 +239,14 @@ export function resizeRect(rect, handle, dx, dy, vp, min) {
   if (handle.includes('n')) { y = Math.max(0, Math.min(y + dy, bottom - min.h)); h = bottom - y; }
   return { x, y, w, h };
 }
+
+// Model kadang menulis penalarannya ke isi jawaban (tanpa pembuka, hanya penutup </think>).
+// Yang tampil hanya teks setelah penutup terakhir; blok <think> berpasangan dan pembuka yang tak tertutup dibuang.
+export function stripReasoning(s) {
+  let t = String(s ?? '');
+  t = t.replace(/<think>[\s\S]*?<\/think>/gi, '');
+  const i = t.toLowerCase().lastIndexOf('</think>');
+  if (i >= 0) t = t.slice(i + '</think>'.length);
+  t = t.replace(/<think>[\s\S]*$/i, '');
+  return t.trim();
+}

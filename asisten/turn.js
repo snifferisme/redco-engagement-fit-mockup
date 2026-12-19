@@ -1,3 +1,4 @@
+import { stripReasoning } from './lib.js';
 // Giliran percakapan di sisi browser: baca SSE dari Worker, jalankan tool klien, lanjutkan.
 export async function* sseEvents(res) {
   const reader = res.body.getReader(), dec = new TextDecoder();
@@ -40,7 +41,8 @@ export async function runTurn({ mode, messages, post, handleClientTool, onEvent,
     } catch (e) { return { ok: false, error: { code: 'aliran_putus', message: 'Aliran terputus: ' + (e?.message || e) } }; }
     if (galat) return { ok: false, error: { code: galat.code, message: galat.message } };
     if (!selesai) return { ok: false, error: { code: 'aliran_putus', message: 'Jawaban terputus sebelum selesai.' } };
-    history.push(...selesai.produced); semua.push(...selesai.produced);
+    const bersih = selesai.produced.map(m => m.role === 'assistant' && typeof m.content === 'string' ? { ...m, content: stripReasoning(m.content) } : m);
+    history.push(...bersih); semua.push(...bersih);
     if (!selesai.awaitingClient) return { ok: true, produced: semua };
     for (const e of klien) {
       let isi;
