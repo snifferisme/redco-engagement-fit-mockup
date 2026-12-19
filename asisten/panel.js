@@ -25,13 +25,18 @@ const ICON = {
 
 // Semua aturan dikunci di bawah #askPanel / #askBtn agar tidak bentrok dengan kelas global aplikasi
 // (button, .row, .ok, ...). Memakai CSS bersarang, sama seperti light-dark() yang sudah dipakai aplikasi.
-const HERO = new URL('./hero.webp', import.meta.url).href; // dimuat hanya saat panel tampil (latar CSS pada elemen display:none tidak diunduh)
+// REFA: potret ilustrasi asisten (ikon tombol dan kepala panel), disematkan agar tidak perlu berkas tambahan.
+const REFA = 'data:image/webp;base64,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';
+const HERO = new URL('./refa.webp', import.meta.url).href; // ilustrasi REFA untuk latar panel saat percakapan kosong // dimuat hanya saat panel tampil (latar CSS pada elemen display:none tidak diunduh)
 const CSS = `
-#askBtn{position:fixed;right:18px;bottom:18px;z-index:55;display:flex;align-items:center;gap:8px;height:48px;min-height:0;padding:0 18px 0 14px;border:0;border-radius:24px;background:#25317A;color:#fff;font:600 14px var(--body,system-ui);box-shadow:0 8px 24px rgba(21,28,64,.35);cursor:pointer}
-#askBtn svg{width:20px;height:20px;color:#F6B04A}
-#askBtn:hover{background:#34439C}
+#askBtn{position:fixed;right:18px;bottom:18px;z-index:55;display:block;width:62px;height:62px;min-height:0;margin:0;padding:0;border:3px solid #fff;border-radius:50%;background:#25317A;box-shadow:0 12px 28px -8px rgba(21,28,64,.5),0 0 0 1px rgba(37,49,122,.14);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+#askBtn{touch-action:none;-webkit-user-select:none;user-select:none}
+#askBtn.drag{cursor:grabbing;transform:scale(1.08);box-shadow:0 20px 40px -10px rgba(21,28,64,.6),0 0 0 1px rgba(37,49,122,.14);transition:none}
+#askBtn img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#EEF1FA;pointer-events:none}
+#askBtn:hover{background:#25317A;transform:translateY(-2px) scale(1.05);box-shadow:0 16px 32px -8px rgba(21,28,64,.55),0 0 0 1px rgba(37,49,122,.14)}
+#askPanel .ask-av{width:28px;height:28px;border-radius:50%;object-fit:cover;background:#EEF1FA;flex:none;margin-right:8px;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
 #askBtn:focus-visible{outline:3px solid #F6B04A;outline-offset:3px}
-#askBtn .dot{display:none;position:absolute;top:5px;right:6px;width:11px;height:11px;border-radius:50%;background:#F6B04A;box-shadow:0 0 0 2px #25317A}
+#askBtn .dot{display:none;position:absolute;top:-1px;right:-1px;width:14px;height:14px;border-radius:50%;background:#F6B04A;box-shadow:0 0 0 2.5px #fff}
 #askBtn.attn .dot{display:block;animation:askpulse 1.4s ease-in-out infinite}
 #askBtn[hidden]{display:none}
 @keyframes askpulse{50%{transform:scale(1.35);opacity:.7}}
@@ -163,7 +168,7 @@ const CSS = `
 #askPanel .ask-row .t span{font-size:12px;color:var(--mut,#4D5679)}
 #askPanel .ask-newrow{width:100%;margin:0 0 8px;border-style:dashed}
 @media (max-width:640px){
-  #askBtn{bottom:calc(76px + env(safe-area-inset-bottom));right:12px}
+  #askBtn{bottom:calc(84px + env(safe-area-inset-bottom));right:12px;width:56px;height:56px}
   #askPanel,#askPanel.max{left:0!important;right:0!important;top:auto!important;bottom:0!important;width:100%!important;height:88vh!important;border-radius:16px 16px 0 0}
   #askPanel.max{top:0!important;height:100dvh!important;border-radius:0}
   #askPanel .ask-head{cursor:default}
@@ -295,22 +300,51 @@ export function mountAssistant({ session, workerUrl, go, app, users, role }) {
   const attBox = el('div', { hidden: true });
   const sendBtn = el('button', { type: 'button', class: 'ib send', 'aria-label': 'Kirim', title: 'Kirim', html: ICON.send, disabled: true });
   const modeBtns = { ringkas: el('button', { type: 'button' }, 'Ringkas'), mendalam: el('button', { type: 'button' }, 'Mendalam') };
-  const title = el('div', { class: 'ask-title' }, 'Asisten REDCO');
+  const title = el('div', { class: 'ask-title' }, 'REFA');
   const exportBtn = ibtn('down', 'Ekspor percakapan', () => doExport());
   const resetBtn = ibtn('reset', 'Pulihkan ukuran', () => resetRect());
   const maxBtn = ibtn('max', 'Perbesar', () => toggleMax());
-  const head = el('div', { class: 'ask-head' }, title,
+  const head = el('div', { class: 'ask-head' }, el('img', { class: 'ask-av', src: REFA, alt: '' }), title,
     ibtn('list', 'Daftar percakapan', () => toggleList()), ibtn('plus', 'Percakapan baru', () => newThread()), exportBtn,
-    el('span', { class: 'hsep' }), resetBtn, ibtn('min', 'Kecilkan ke tombol Asisten', () => minimize()), maxBtn, ibtn('x', 'Tutup dan mulai baru', () => closePanel(), 'hb close'));
+    el('span', { class: 'hsep' }), resetBtn, ibtn('min', 'Kecilkan ke tombol REFA', () => minimize()), maxBtn, ibtn('x', 'Tutup dan mulai baru', () => closePanel(), 'hb close'));
   const hero = el('div', { class: 'ask-hero', 'aria-hidden': 'true' });
   const wrap = el('div', { class: 'ask-msgwrap' }, hero, msgs, downBtn);
   const body = el('div', { class: 'ask-body' }, wrap, list,
     el('div', { class: 'ask-foot' }, el('div', { class: 'ask-seg', role: 'group', 'aria-label': 'Mode jawaban' }, modeBtns.ringkas, modeBtns.mendalam), attBox,
       el('div', { class: 'ask-in' }, el('button', { type: 'button', class: 'ib', 'aria-label': 'Lampirkan berkas', title: 'Lampirkan .txt, .md, atau .csv (maks 5 MB)', html: ICON.clip, onclick: () => file.click() }), input, sendBtn)));
   const handles = HANDLES.map(h => el('div', { class: 'ask-rz', 'data-h': h }));
-  const panel = el('div', { id: 'askPanel', role: 'dialog', 'aria-label': 'Asisten REDCO', hidden: true }, head, body, status, file, ...handles);
-  const fab = el('button', { id: 'askBtn', type: 'button', 'aria-label': 'Buka asisten', html: ICON.spark + '<span>Asisten</span><i class="dot"></i>', onclick: () => openPanel() });
+  const panel = el('div', { id: 'askPanel', role: 'dialog', 'aria-label': 'REFA', hidden: true }, head, body, status, file, ...handles);
+  const fab = el('button', { id: 'askBtn', type: 'button', 'aria-label': 'Buka REFA (dapat diseret)', html: '<img src="' + REFA + '" alt=""><i class="dot"></i>', onclick: e => { if (fabMoved) { e.preventDefault(); fabMoved = false; return; } openPanel(); } });
   document.body.append(fab, panel);
+
+  // ---------- Tombol REFA dapat diseret ke mana saja; posisinya diingat ----------
+  const FAB_KEY = 'redco-refa-pos';
+  let fabMoved = false;
+  const fabClamp = (x, y) => {
+    const w = fab.offsetWidth || 62, h = fab.offsetHeight || 62, m = 8;
+    return [Math.min(Math.max(m, x), innerWidth - w - m), Math.min(Math.max(m, y), innerHeight - h - m)];
+  };
+  const fabPlace = (x, y) => { [x, y] = fabClamp(x, y); Object.assign(fab.style, { left: x + 'px', top: y + 'px', right: 'auto', bottom: 'auto' }); return [x, y]; };
+  try { const p = JSON.parse(localStorage.getItem(FAB_KEY)); if (p && Number.isFinite(p.fx) && Number.isFinite(p.fy)) requestAnimationFrame(() => fabPlace(p.fx * innerWidth, p.fy * innerHeight)); } catch { /* abaikan */ }
+  fab.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    const r = fab.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top, sx = e.clientX, sy = e.clientY;
+    let drag = false;
+    const move = ev => {
+      if (!drag && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 6) return;
+      if (!drag) { drag = true; fab.classList.add('drag'); try { fab.setPointerCapture(e.pointerId); } catch { /* abaikan */ } }
+      ev.preventDefault(); fabPlace(ev.clientX - dx, ev.clientY - dy);
+    };
+    const up = () => {
+      removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up);
+      if (!drag) return;
+      fab.classList.remove('drag'); fabMoved = true; setTimeout(() => { fabMoved = false; }, 0);
+      const r2 = fab.getBoundingClientRect();
+      try { localStorage.setItem(FAB_KEY, JSON.stringify({ fx: r2.left / innerWidth, fy: r2.top / innerHeight })); } catch { /* penuh */ }
+    };
+    addEventListener('pointermove', move, { passive: false }); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  });
+  addEventListener('resize', () => { if (fab.style.left) { const r = fab.getBoundingClientRect(); fabPlace(r.left, r.top); } });
 
   // ---------- Jendela: minimize, maximize/restore, seret, ubah ukuran ----------
   const isPhone = () => window.matchMedia('(max-width:640px)').matches;
@@ -330,7 +364,7 @@ export function mountAssistant({ session, workerUrl, go, app, users, role }) {
   function syncFab() {
     const attn = !S.open && (S.busy || S.pending > 0);
     fab.classList.toggle('attn', attn);
-    fab.title = attn ? (S.pending > 0 ? 'Menunggu persetujuan Anda' : 'Asisten sedang menjawab') : '';
+    fab.title = attn ? (S.pending > 0 ? 'Menunggu persetujuan Anda' : 'REFA sedang menjawab') : 'REFA';
   }
   function layout() {
     panel.hidden = !S.open; fab.hidden = S.open;
@@ -389,7 +423,7 @@ export function mountAssistant({ session, workerUrl, go, app, users, role }) {
   msgs.addEventListener('scroll', () => { S.stick = nearBottom(); downBtn.hidden = S.stick; });
   const scroll = (force = false) => { if (force || S.stick) { msgs.scrollTop = msgs.scrollHeight; S.stick = true; downBtn.hidden = true; } };
   downBtn.addEventListener('click', () => scroll(true));
-  const typing = () => el('span', { class: 'ask-typing', role: 'img', 'aria-label': 'Asisten sedang mengetik' }, el('i'), el('i'), el('i'));
+  const typing = () => el('span', { class: 'ask-typing', role: 'img', 'aria-label': 'REFA sedang mengetik' }, el('i'), el('i'), el('i'));
   const updateSend = () => { sendBtn.disabled = !S.busy && !input.value.trim() && !S.attach; };
 
   function renderMsgs() {
@@ -426,13 +460,13 @@ export function mountAssistant({ session, workerUrl, go, app, users, role }) {
   }
   function showKosong(adaTool) {
     const box = el('div', { class: 'ask-err', role: 'alert' },
-      el('div', {}, el('b', {}, 'Asisten belum memberi jawaban teks. '), adaTool ? 'Langkah di atas sudah dijalankan; yang kurang hanya penjelasannya.' : 'Model hanya berpikir tanpa menulis jawaban.'),
+      el('div', {}, el('b', {}, 'REFA belum memberi jawaban teks. '), adaTool ? 'Langkah di atas sudah dijalankan; yang kurang hanya penjelasannya.' : 'Model hanya berpikir tanpa menulis jawaban.'),
       el('div', { class: 'ask-acts' }, el('button', { type: 'button', class: 'ask-btn', onclick: () => send('', { resume: true }) }, 'Minta jawaban lagi')));
     msgs.append(box); scroll(true);
   }
   function setBusy(b) {
     S.busy = b; sendBtn.innerHTML = b ? ICON.stop : ICON.send; sendBtn.setAttribute('aria-label', b ? 'Hentikan' : 'Kirim'); sendBtn.title = b ? 'Hentikan' : 'Kirim';
-    status.textContent = b ? 'Asisten sedang menjawab' : 'Jawaban selesai'; updateSend(); syncFab();
+    status.textContent = b ? 'REFA sedang menjawab' : 'Jawaban selesai'; updateSend(); syncFab();
   }
 
   const cariInstansi = x => app.instansi().find(o => o.label === x || o.key === x) || null;
@@ -461,7 +495,7 @@ export function mountAssistant({ session, workerUrl, go, app, users, role }) {
       const fin = v => { box?.remove(); signal?.removeEventListener('abort', batal); S.pending--; syncFab(); resolve(v); };
       const batal = () => fin(false);
       box = el('div', {class: 'ask-card', role: 'alertdialog', 'aria-label': 'Konfirmasi perubahan'},
-        el('div', {class: 't'}, 'Asisten mengusulkan perubahan'),
+        el('div', {class: 't'}, 'REFA mengusulkan perubahan'),
         el('div', {class: 'd'}, teks),
         el('div', {class: 'ask-acts'}, el('button', {type: 'button', class: 'ask-btn pri ask-yes', onclick: () => fin(true)}, 'Setujui'), el('button', {type: 'button', class: 'ask-btn', onclick: () => fin(false)}, 'Batal')));
       signal?.addEventListener('abort', batal);
@@ -575,10 +609,10 @@ export function mountAssistant({ session, workerUrl, go, app, users, role }) {
 
   async function openThread(id) {
     S.threadId = id; S.messages = await store.loadMessages(id); S.override = null;
-    const t = (await store.list()).find(x => x.id === id); title.textContent = t?.judul || 'Asisten REDCO';
+    const t = (await store.list()).find(x => x.id === id); title.textContent = t?.judul || 'REFA';
     S.view = 'chat'; syncView(); renderMsgs();
   }
-  function resetThread() { if (S.busy) S.abort?.abort(); S.threadId = null; S.messages = []; S.override = null; S.attach = null; S.live = null; input.value = ''; input.style.height = ''; drawAttach(); title.textContent = 'Asisten REDCO'; S.view = 'chat'; syncView(); renderMsgs(); }
+  function resetThread() { if (S.busy) S.abort?.abort(); S.threadId = null; S.messages = []; S.override = null; S.attach = null; S.live = null; input.value = ''; input.style.height = ''; drawAttach(); title.textContent = 'REFA'; S.view = 'chat'; syncView(); renderMsgs(); }
   function newThread() { resetThread(); input.focus(); }
   function syncView() { msgs.parentElement.hidden = S.view !== 'chat'; list.hidden = S.view !== 'list'; body.querySelector('.ask-foot').hidden = S.view !== 'chat'; }
   async function toggleList() {
@@ -595,7 +629,7 @@ export function mountAssistant({ session, workerUrl, go, app, users, role }) {
         e.stopPropagation();
         if (!armed) { armed = true; del.textContent = 'Yakin?'; setTimeout(() => { armed = false; del.textContent = 'Hapus'; }, 3000); return; }
         await store.remove(t.id);
-        if (S.threadId === t.id) { S.threadId = null; S.messages = []; S.override = null; title.textContent = 'Asisten REDCO'; renderMsgs(); }
+        if (S.threadId === t.id) { S.threadId = null; S.messages = []; S.override = null; title.textContent = 'REFA'; renderMsgs(); }
         S.view = 'chat'; await toggleList();
       });
       const waktu = t.diubah?.toDate ? t.diubah.toDate().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '';
