@@ -445,9 +445,14 @@ body:not([data-state=app]) .app,body:not([data-state=app]) .bnav{display:none!im
 /* ---------- users ---------- */
 .uform{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .uform input{flex:1 1 240px}.uform select{flex:0 1 190px;width:auto}
-.urow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 16px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line)}
+.ubar{flex-wrap:wrap;gap:10px 16px}.utools{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 280px;justify-content:flex-end}.utools input{flex:1 1 180px;max-width:260px}.utools select{flex:0 0 auto;width:auto;min-width:130px}
+.upager{margin-bottom:56px;display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+.upager .pg{display:flex;align-items:center;gap:8px}.upager button{min-height:38px;padding:0 14px}.upager button:disabled{opacity:.45;cursor:not-allowed}.upager b{color:var(--ink)}
+.uempty{padding:22px 4px;text-align:center;color:var(--mut)}
+.urow .avatar{width:38px;height:38px;font-size:14px}.urow .em b{font-weight:700}
+.urow{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line)}
 .urow:last-child{border-bottom:0}
-.urow .em{overflow-wrap:anywhere;font-weight:500}.urow .em small{display:block;color:var(--mut);font-weight:400;font-size:12.5px}
+.urow .em{overflow-wrap:break-word;min-width:0;font-weight:500}.urow .em small{display:block;color:var(--mut);font-weight:400;font-size:12.5px}
 .rpill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;border-radius:999px;padding:3px 11px}
 .rp-owner{background:light-dark(#FDEBCB,#4a3a14);color:light-dark(#7A4A00,#F6D08A)}
 .rp-admin{background:light-dark(#E6EAFB,#2A3370);color:light-dark(#25317A,#C9D1FA)}
@@ -456,7 +461,7 @@ body:not([data-state=app]) .app,body:not([data-state=app]) .bnav{display:none!im
 .uact button{min-height:40px;padding:4px 12px;font-size:14px;border-radius:10px}
 .uact button.dng{color:var(--r);border-color:color-mix(in srgb,var(--r) 35%,var(--line))}
 .ulock{font-size:13px;color:var(--mut)}
-@media (max-width:640px){.urow{grid-template-columns:minmax(0,1fr) auto}.urow .uact{grid-column:1 / -1;justify-content:flex-start}}
+@media (max-width:640px){.urow{grid-template-columns:auto minmax(0,1fr) auto}.urow .uact{grid-column:1 / -1;justify-content:flex-start}.utools{justify-content:stretch}.utools input{max-width:none}}
 dialog{border:1px solid var(--line);border-radius:18px;padding:22px;max-width:440px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
 dialog::backdrop{background:rgba(21,28,64,.55)}
 dialog label.opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;cursor:pointer}
@@ -741,8 +746,9 @@ details.story[open] summary{margin-bottom:12px}
 <div id="uMsg" aria-live="polite"></div>
 </form>
 <div class="card" style="margin-top:16px">
-<div class="acts"><h3 id="uCount">User list</h3><input id="uFilter" type="search" placeholder="Filter by email" aria-label="Filter by email" style="max-width:260px"></div>
+<div class="acts ubar"><h3 id="uCount">User list</h3><div class="utools"><input id="uFilter" type="search" placeholder="Search name or email" aria-label="Search by name or email" autocomplete="off"><select id="uRoleF" aria-label="Filter by role"><option value="">All roles</option><option value="owner">Owner</option><option value="admin">Admin</option><option value="respondent">Respondent</option></select></div></div>
 <div id="uList" style="margin-top:10px"></div>
+<nav id="uPager" class="upager" aria-label="User list pages" hidden></nav>
 </div>
 <dialog id="uDlg" aria-labelledby="uDlgT"><form method="dialog"><h3 id="uDlgT"></h3><div id="uDlgB" style="margin:12px 0 18px"></div><div class="acts" style="justify-content:flex-end"><button type="button" id="uDlgNo">Cancel</button><button type="button" class="pri" id="uDlgOk">Confirm</button></div></form></dialog>
 </section>
@@ -792,8 +798,14 @@ details.story[open] summary{margin-bottom:12px}
     const {auth, fs, F} = fb, u = auth.currentUser;
     if (!u?.email || !u.emailVerified) return null;
     const em = u.email.toLowerCase();
-    try { const a = await F.getDoc(F.doc(fs, 'admins', em)); if (a.exists()) return a.data().role === 'owner' ? 'owner' : 'admin'; } catch (e) {}
-    try { if ((await F.getDoc(F.doc(fs, 'invited', em))).exists()) return 'respondent'; return null; } catch (e) {}
+    // Menyimpan foto dan nama Google milik sendiri di dokumen peran, supaya daftar Users dapat menampilkannya.
+    const sync = snap => {
+      const foto = /^https:\/\//.test(u.photoURL || '') ? u.photoURL.slice(0, 500) : '', nama = (u.displayName || '').slice(0, 100), d = snap.data();
+      if ((!foto && !nama) || ((d.foto || '') === foto && (d.nama || '') === nama)) return;
+      F.updateDoc(snap.ref, {foto, nama}).catch(() => {});
+    };
+    try { const a = await F.getDoc(F.doc(fs, 'admins', em)); if (a.exists()) { sync(a); return a.data().role === 'owner' ? 'owner' : 'admin'; } } catch (e) {}
+    try { const v = await F.getDoc(F.doc(fs, 'invited', em)); if (v.exists()) { sync(v); return 'respondent'; } return null; } catch (e) {}
     // Aturan lama melarang responden membaca invited; agregat hanya dapat dibaca oleh yang terdaftar.
     try { await F.getDoc(F.doc(fs, 'agregat', '2026')); return 'respondent'; } catch (e) { return null; }
   })());
@@ -816,7 +828,7 @@ details.story[open] summary{margin-bottom:12px}
       await auth.authStateReady();
       const meEmail = () => (auth.currentUser?.email || '').toLowerCase();
       const stamp = () => ({addedBy: meEmail(), addedAt: F.serverTimestamp()});
-      const row = (d, role) => { const x = d.data(); return {email: d.id, role, addedBy: x.addedBy || '', addedAt: x.addedAt?.toDate?.() || null}; };
+      const row = (d, role) => { const x = d.data(); return {email: d.id, role, addedBy: x.addedBy || '', addedAt: x.addedAt?.toDate?.() || null, foto: typeof x.foto === 'string' ? x.foto : '', nama: typeof x.nama === 'string' ? x.nama : ''}; };
       return {
         me: meEmail,
         // Memantau dua koleksi sekaligus; mengembalikan fungsi untuk berhenti.
@@ -1758,17 +1770,33 @@ function uDialog(title, bodyHtml, okText, onOk){
   $('uDlgNo').onclick = () => d.close();
   d.showModal();
 }
+const uMail = e => esc(e).replace(/@/g, '@<wbr>').replace(/\./g, '.<wbr>');
+const UPAGE = 10, UCOL = ['#25317A', '#B9701A', '#1F7A5C', '#7A2E6E', '#2F6DA8'];
+let uPage = 1;
+const uIni = r => (String(r.nama || r.email).trim().split(/[\s@.]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('') || '?').toUpperCase();
+const uAv = r => {
+  const col = UCOL[([...r.email].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7) >>> 0) % UCOL.length];
+  const img = /^https:\/\//.test(r.foto) ? `<img src="${esc(r.foto.replace(/=s\d+(-c)?$/, '=s80-c'))}" alt="" referrerpolicy="no-referrer" loading="lazy">` : esc(uIni(r));
+  return `<span class="avatar" style="background:${col}" data-i="${esc(uIni(r))}">${img}</span>`;
+};
 function drawUsers(){
   if (!UL) { $('uList').innerHTML = '<p class="small">Loading…</p>'; return; }
-  const q = $('uFilter').value.trim().toLowerCase();
+  const q = $('uFilter').value.trim().toLowerCase(), rf = $('uRoleF').value;
   const ord = {owner: 0, admin: 1, respondent: 2};
-  const rows = UL.filter(r => !q || r.email.includes(q)).sort((a, b) => ord[a.role] - ord[b.role] || a.email.localeCompare(b.email));
-  $('uCount').textContent = `User list (${UL.length})`;
-  $('uList').innerHTML = rows.length ? rows.map(r => {
-    const meta = [r.addedAt ? 'Added ' + fmtD(r.addedAt) : '', r.addedBy ? 'by ' + r.addedBy : ''].filter(Boolean).join(' ');
+  const rows = UL.filter(r => (!q || r.email.includes(q) || r.nama.toLowerCase().includes(q)) && (!rf || r.role === rf)).sort((a, b) => ord[a.role] - ord[b.role] || a.email.localeCompare(b.email));
+  const pages = Math.max(1, Math.ceil(rows.length / UPAGE));
+  uPage = Math.min(Math.max(1, uPage), pages);
+  const from = (uPage - 1) * UPAGE, show = rows.slice(from, from + UPAGE);
+  $('uCount').textContent = rows.length === UL.length ? `User list (${UL.length})` : `User list (${rows.length} of ${UL.length})`;
+  $('uList').innerHTML = show.length ? show.map(r => {
+    const meta = [r.addedAt ? 'Added ' + esc(fmtD(r.addedAt)) : '', r.addedBy ? 'by ' + uMail(r.addedBy) : ''].filter(Boolean).join(' ');
     const acts = [canChange(r) ? `<button type="button" data-a="role" data-e="${esc(r.email)}">Change role</button>` : '', canDelete(r) ? `<button type="button" class="dng" data-a="del" data-e="${esc(r.email)}">Delete</button>` : ''].join('');
-    return `<div class="urow"><div class="em">${esc(r.email)}${r.email === meMail ? ' <span class="small">(you)</span>' : ''}${meta ? `<small>${esc(meta)}</small>` : ''}</div><span class="rpill rp-${r.role}">${RL[r.role]}</span><div class="uact">${acts || '<span class="ulock">Locked</span>'}</div></div>`;
-  }).join('') : '<p class="small">No users match.</p>';
+    const youTag = r.email === meMail ? ' <span class="small">(you)</span>' : '';
+    return `<div class="urow">${uAv(r)}<div class="em">${r.nama ? `<b>${esc(r.nama)}</b>${youTag}<small>${uMail(r.email)}</small>` : uMail(r.email) + youTag}${meta ? `<small>${meta}</small>` : ''}</div><span class="rpill rp-${r.role}">${RL[r.role]}</span><div class="uact">${acts || '<span class="ulock">Locked</span>'}</div></div>`;
+  }).join('') : `<p class="uempty">${UL.length ? 'No users match your search or filter.' : 'No users yet.'}</p>`;
+  const pg = $('uPager');
+  pg.hidden = !rows.length;
+  if (rows.length) pg.innerHTML = `<span>Showing <b>${from + 1}–${from + show.length}</b> of <b>${rows.length}</b></span>` + (pages > 1 ? `<span class="pg"><button type="button" data-p="${uPage - 1}"${uPage <= 1 ? ' disabled' : ''}>Previous</button><span>Page <b>${uPage}</b> of <b>${pages}</b></span><button type="button" data-p="${uPage + 1}"${uPage >= pages ? ' disabled' : ''}>Next</button></span>` : '');
 }
 window.renderUsers = async function(){
   if (!canUsers) return;
@@ -1782,7 +1810,11 @@ window.renderUsers = async function(){
     drawUsers();
   }
 };
-$('uFilter').addEventListener('input', drawUsers);
+$('uFilter').addEventListener('input', () => { uPage = 1; drawUsers(); });
+$('uRoleF').addEventListener('change', () => { uPage = 1; drawUsers(); });
+$('uPager').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if (!b || b.disabled) return; uPage = +b.dataset.p; drawUsers(); $('uCount').scrollIntoView({block: 'nearest', behavior: 'smooth'}); });
+// Foto gagal dimuat: kembali ke inisial.
+$('uList').addEventListener('error', e => { const im = e.target; if (im.tagName === 'IMG' && im.parentElement?.dataset.i) im.parentElement.textContent = im.parentElement.dataset.i; }, true);
 $('uAdd').addEventListener('submit', async e => {
   e.preventDefault(); say('', '');
   const em = $('uEmail').value.trim().toLowerCase(), role = $('uRole').value;
