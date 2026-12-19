@@ -114,3 +114,17 @@ test('parseMarkdown: teks kosong atau null menghasilkan daftar kosong; pagar tak
   assert.deepEqual(parseMarkdown(''), []); assert.deepEqual(parseMarkdown(null), []);
   assert.equal(parseMarkdown('```\nbelum ditutup')[0].type, 'code');
 });
+
+test('parseMarkdown: tautan ke rute yang diizinkan menjadi token link', () => {
+  const b = parseMarkdown('Lihat [Profil pegawai](#profil) ya.');
+  assert.deepEqual(b[0].inline, [{ t: 'text', v: 'Lihat ' }, { t: 'link', v: 'Profil pegawai', rute: 'profil' }, { t: 'text', v: ' ya.' }]);
+});
+test('parseMarkdown: tautan berbahaya atau rute tak dikenal tetap teks', () => {
+  for (const s of ['[x](https://evil.example)', '[x](javascript:alert(1))', '[x](#bukan-rute)', '[x](/profil)']) {
+    assert.ok(!parseMarkdown(s)[0].inline.some(t => t.t === 'link'), s);
+  }
+});
+test('parseMarkdown: tautan berdampingan dengan tebal dan kode tetap benar', () => {
+  const t = parseMarkdown('**Penting** di [Uji kebijakan](#uji) `x`')[0].inline;
+  assert.deepEqual(t.map(x => x.t), ['b', 'text', 'link', 'text', 'code']);
+});

@@ -116,3 +116,10 @@ test('pesan tool dari browser diteruskan apa adanya dalam urutan', async () => {
   await kumpul(streamChat(base({ fetchFn: f, messages })));
   assert.deepEqual(dipakai[0].body.messages.slice(1), messages);
 });
+
+import { buildSystem as buildSystemTautan } from '../src/llm.js';
+test('system prompt menyuruh model menulis rujukan halaman sebagai tautan #rute', () => {
+  const s = buildSystemTautan('pengetahuan', 'ringkas');
+  assert.match(s, /\[nama halaman\]\(#rute\)/);
+  for (const r of ['survei', 'profil', 'uji', 'metode', 'users']) assert.ok(s.includes('#' + r) || s.includes(r), r);
+});

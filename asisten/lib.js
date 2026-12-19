@@ -93,10 +93,13 @@ export function toMarkdown(thread) {
 
 // Markdown sederhana menjadi blok data; peramban membangun node DOM darinya (tanpa innerHTML).
 function inline(s) {
-  const out = []; const re = /\*\*([^*]+)\*\*|`([^`]+)`/g; let i = 0, m;
+  const out = []; const re = /\*\*([^*]+)\*\*|`([^`]+)`|\[([^\]]+)\]\(#([a-z]+)\)/g; let i = 0, m;
   while ((m = re.exec(s))) {
     if (m.index > i) out.push({ t: 'text', v: s.slice(i, m.index) });
-    out.push(m[1] !== undefined ? { t: 'b', v: m[1] } : { t: 'code', v: m[2] });
+    if (m[1] !== undefined) out.push({ t: 'b', v: m[1] });
+    else if (m[2] !== undefined) out.push({ t: 'code', v: m[2] });
+    else if (isAllowedRoute(m[4])) out.push({ t: 'link', v: m[3], rute: m[4] });
+    else out.push({ t: 'text', v: m[0] });
     i = m.index + m[0].length;
   }
   if (i < s.length) out.push({ t: 'text', v: s.slice(i) });

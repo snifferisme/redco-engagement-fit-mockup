@@ -37,6 +37,9 @@ const CSS = `
 .ask-u{align-self:flex-end;max-width:85%;background:var(--pan2,#EAEEFB);padding:9px 12px;border-radius:14px 14px 4px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
 .ask-a{align-self:stretch;overflow-wrap:anywhere;line-height:1.5}
 .ask-a p{margin:0 0 8px}.ask-a ul,.ask-a ol{margin:0 0 8px;padding-left:20px}.ask-a h3,.ask-a h4,.ask-a h5{margin:6px 0}
+.ask-ref{display:inline-flex;align-items:center;margin:0 2px;padding:0 8px;height:22px;border:1px solid #25317A;border-radius:6px;background:var(--card,#fff);color:#25317A;font:600 12px var(--body,system-ui);cursor:pointer;vertical-align:1px}
+.ask-ref:hover{background:#25317A;color:#fff}
+.ask-ref:focus-visible{outline:2px solid #F6B04A;outline-offset:2px}
 .ask-a code{background:var(--pan2,#EAEEFB);padding:1px 5px;border-radius:5px;font-size:12.5px}
 .ask-a pre{background:#0F1430;color:#E8EBFA;padding:10px;border-radius:10px;overflow:auto;font-size:12px;margin:0 0 8px}
 .ask-a pre code{background:none;padding:0}
@@ -89,8 +92,15 @@ const el = (tag, props = {}, ...kids) => {
 };
 const ibtn = (icon, label, onclick) => el('button', { type: 'button', 'aria-label': label, title: label, html: ICON[icon], onclick });
 
+const NAMA_HALAMAN = { survei: 'Isi survei', profil: 'Profil pegawai', uji: 'Uji kebijakan', metode: 'Tentang metode', users: 'Kelola pengguna' };
+let goHalaman = () => {};
 function renderInline(parent, toks) {
-  for (const t of toks) parent.append(t.t === 'b' ? el('strong', {}, t.v) : t.t === 'code' ? el('code', {}, t.v) : document.createTextNode(t.v));
+  for (const t of toks) {
+    if (t.t === 'b') parent.append(el('strong', {}, t.v));
+    else if (t.t === 'code') parent.append(el('code', {}, t.v));
+    else if (t.t === 'link') parent.append(el('button', { type: 'button', class: 'ask-ref', title: 'Buka ' + NAMA_HALAMAN[t.rute], onclick: () => goHalaman(t.rute) }, t.v));
+    else parent.append(document.createTextNode(t.v));
+  }
 }
 function renderMarkdown(host, text) {
   host.textContent = '';
@@ -140,6 +150,7 @@ const POS_KEY = 'asisten.pos';
 
 export function mountAssistant({ session, workerUrl, go }) {
   if (document.getElementById('askPanel')) return;
+  goHalaman = r => { go(r); if (!isPhone()) return; S.mini = true; layout(); };
   document.head.append(el('style', {}, CSS));
   const store = createStore(session.F, session.db, session.uid);
   const S = { open: false, mini: false, big: false, view: 'chat', threadId: null, messages: [], mode: 'ringkas', busy: false, attach: null, abort: null, override: null, live: null };
