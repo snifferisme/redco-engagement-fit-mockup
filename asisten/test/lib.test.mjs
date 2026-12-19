@@ -99,7 +99,7 @@ test('parseMarkdown: tebal dan kode sebaris dalam paragraf', () => {
 });
 test('parseMarkdown: daftar bernomor dan tak bernomor', () => {
   const b = parseMarkdown('- a\n- b\n\n1. x\n2. y');
-  assert.equal(b[0].type, 'ul'); assert.equal(b[0].items.length, 2); assert.equal(b[1].type, 'ol'); assert.equal(b[1].items[1][0].v, 'y');
+  assert.equal(b[0].type, 'ul'); assert.equal(b[0].items.length, 2); assert.equal(b[1].type, 'ol'); assert.equal(b[1].items[1].inline[0].v, 'y');
 });
 test('parseMarkdown: blok kode berpagar dan judul', () => {
   const b = parseMarkdown('## Judul\n\n```svg\n<svg/>\n```');
@@ -127,4 +127,123 @@ test('parseMarkdown: tautan berbahaya atau rute tak dikenal tetap teks', () => {
 test('parseMarkdown: tautan berdampingan dengan tebal dan kode tetap benar', () => {
   const t = parseMarkdown('**Penting** di [Uji kebijakan](#uji) `x`')[0].inline;
   assert.deepEqual(t.map(x => x.t), ['b', 'text', 'link', 'text', 'code']);
+});
+
+import { defaultRect, maximizeRect, clampRect, resizeRect } from '../lib.js';
+const VP = { w: 1280, h: 800 }, MIN = { w: 340, h: 420 };
+
+test('defaultRect: 400x640 di kanan bawah dengan margin 18, dijepit ke viewport kecil', () => {
+  assert.deepEqual(defaultRect(VP), { x: 1280 - 400 - 18, y: 800 - 640 - 18, w: 400, h: 640 });
+  const k = defaultRect({ w: 380, h: 500 });
+  assert.ok(k.w <= 380 - 24 && k.h <= 500 - 24 && k.x >= 0 && k.y >= 0);
+});
+test('maximizeRect: memenuhi viewport dengan margin', () => {
+  assert.deepEqual(maximizeRect(VP, 12), { x: 12, y: 12, w: 1256, h: 776 });
+});
+test('clampRect: ukuran dijepit ke min dan viewport, posisi ke dalam layar', () => {
+  assert.deepEqual(clampRect({ x: -50, y: -50, w: 100, h: 100 }, VP, MIN), { x: 0, y: 0, w: 340, h: 420 });
+  const r = clampRect({ x: 1200, y: 700, w: 5000, h: 5000 }, VP, MIN);
+  assert.equal(r.w, 1280); assert.equal(r.h, 800); assert.deepEqual([r.x, r.y], [0, 0]);
+});
+test('clampRect: viewport lebih kecil dari minimum tidak menghasilkan ukuran negatif', () => {
+  const r = clampRect({ x: 0, y: 0, w: 400, h: 400 }, { w: 300, h: 300 }, MIN);
+  assert.ok(r.w > 0 && r.h > 0 && r.x >= 0 && r.y >= 0);
+});
+test('resizeRect: sisi kanan dan bawah menambah ukuran tanpa menggeser posisi', () => {
+  assert.deepEqual(resizeRect({ x: 100, y: 100, w: 400, h: 500 }, 'se', 60, 40, VP, MIN), { x: 100, y: 100, w: 460, h: 540 });
+});
+test('resizeRect: sisi kiri dan atas menggeser posisi dan menjaga sisi seberang tetap', () => {
+  const r = resizeRect({ x: 300, y: 200, w: 400, h: 500 }, 'nw', -50, -30, VP, MIN);
+  assert.deepEqual(r, { x: 250, y: 170, w: 450, h: 530 });
+  assert.equal(r.x + r.w, 700); assert.equal(r.y + r.h, 700);
+});
+test('resizeRect: tidak lebih kecil dari minimum, sisi seberang tetap diam', () => {
+  const r = resizeRect({ x: 300, y: 200, w: 400, h: 500 }, 'nw', 900, 900, VP, MIN);
+  assert.equal(r.w, 340); assert.equal(r.h, 420); assert.equal(r.x + r.w, 700); assert.equal(r.y + r.h, 700);
+});
+test('resizeRect: tidak keluar viewport', () => {
+  const r = resizeRect({ x: 800, y: 100, w: 400, h: 500 }, 'se', 999, 999, VP, MIN);
+  assert.ok(r.x + r.w <= 1280 && r.y + r.h <= 800);
+  const l = resizeRect({ x: 100, y: 100, w: 400, h: 500 }, 'nw', -999, -999, VP, MIN);
+  assert.ok(l.x >= 0 && l.y >= 0);
+});
+test('resizeRect: sisi tunggal hanya mengubah satu sumbu', () => {
+  assert.deepEqual(resizeRect({ x: 100, y: 100, w: 400, h: 500 }, 'e', 50, 999, VP, MIN), { x: 100, y: 100, w: 450, h: 500 });
+  assert.deepEqual(resizeRect({ x: 100, y: 100, w: 400, h: 500 }, 'n', 999, -20, VP, MIN), { x: 100, y: 80, w: 400, h: 520 });
+});
+
+
+const inl = t => parseMarkdown(t)[0].inline;
+test('md inline: italic dengan * dan _, tebal-italic, coret', () => {
+  assert.deepEqual(inl('a *miring* b'), [{ t: 'text', v: 'a ' }, { t: 'i', v: 'miring' }, { t: 'text', v: ' b' }]);
+  assert.deepEqual(inl('_miring_'), [{ t: 'i', v: 'miring' }]);
+  assert.deepEqual(inl('***keduanya***'), [{ t: 'bi', v: 'keduanya' }]);
+  assert.deepEqual(inl('~~salah~~'), [{ t: 's', v: 'salah' }]);
+});
+test('md inline: snake_case dan perkalian tidak menjadi italic', () => {
+  assert.deepEqual(inl('nama_variabel_ini'), [{ t: 'text', v: 'nama_variabel_ini' }]);
+  assert.ok(!inl('2 * 3 * 4').some(t => t.t === 'i'));
+});
+test('md inline: kode dengan backtick ganda memuat backtick tunggal', () => {
+  assert.deepEqual(inl('pakai ``a`b`` ya'), [{ t: 'text', v: 'pakai ' }, { t: 'code', v: 'a`b' }, { t: 'text', v: ' ya' }]);
+});
+test('md inline: tautan https menjadi token ext dengan host', () => {
+  assert.deepEqual(inl('[Docs](https://example.com/a?b=1)'), [{ t: 'ext', v: 'Docs', url: 'https://example.com/a?b=1', host: 'example.com' }]);
+});
+test('md inline: URL telanjang tanpa tanda baca di ujung', () => {
+  const t = inl('lihat https://example.com/x, lalu');
+  const e = t.find(x => x.t === 'ext');
+  assert.equal(e.url, 'https://example.com/x'); assert.equal(e.bare, true);
+  assert.equal(t.at(-1).v, ', lalu');
+});
+test('md inline: javascript:, data:, dan skema lain tidak pernah menjadi tautan', () => {
+  for (const u of ['javascript:alert(1)', 'JaVaScRiPt:alert(1)', 'data:text/html,x', 'vbscript:x', 'file:///etc/passwd', '//evil.example']) {
+    assert.ok(!inl(`[x](${u})`).some(t => t.t === 'ext' || t.t === 'link'), u);
+  }
+});
+test('md inline: baris baru tunggal dalam paragraf menjadi br', () => {
+  assert.deepEqual(inl('a\nb'), [{ t: 'text', v: 'a' }, { t: 'br' }, { t: 'text', v: 'b' }]);
+});
+test('md blok: tabel dengan header, perataan, dan baris', () => {
+  const b = parseMarkdown('| Nama | Nilai |\n|:--|--:|\n| A | 1 |\n| B | 2 |')[0];
+  assert.equal(b.type, 'table');
+  assert.deepEqual(b.align, ['left', 'right']);
+  assert.equal(b.head.length, 2); assert.equal(b.rows.length, 2); assert.equal(b.rows[1][1][0].v, '2');
+});
+test('md blok: tabel tidak lengkap atau baris kurang kolom tidak melempar galat', () => {
+  const b = parseMarkdown('| a | b |\n|---|---|\n| 1 |')[0];
+  assert.equal(b.rows[0].length, 2);
+  assert.equal(parseMarkdown('| a | b |')[0].type, 'p');
+});
+test('md blok: kutipan, garis pemisah', () => {
+  const q = parseMarkdown('> satu\n> dua')[0];
+  assert.equal(q.type, 'quote'); assert.equal(q.blocks[0].type, 'p');
+  assert.equal(parseMarkdown('teks\n\n---\n\nlagi')[1].type, 'hr');
+  assert.equal(parseMarkdown('* * *')[0].type, 'hr');
+});
+test('md blok: daftar bersarang dan angka awal', () => {
+  const l = parseMarkdown('- a\n  - a1\n  - a2\n- b')[0];
+  assert.equal(l.items.length, 2); assert.equal(l.items[0].sub[0].items.length, 2);
+  assert.equal(parseMarkdown('3. x\n4. y')[0].start, 3);
+  assert.equal(parseMarkdown('1. x')[0].start, undefined);
+});
+test('md blok: daftar longgar (baris kosong di antara butir) tetap satu daftar', () => {
+  const b = parseMarkdown('1. satu\n\n2. dua\n\n3. tiga');
+  assert.equal(b.length, 1); assert.equal(b[0].items.length, 3);
+});
+test('md blok: daftar tugas', () => {
+  const l = parseMarkdown('- [x] selesai\n- [ ] belum')[0];
+  assert.deepEqual(l.items.map(i => i.checked), [true, false]);
+  assert.equal(l.items[0].inline[0].v, 'selesai');
+});
+test('md blok: pagar ~~~ dan butir dengan baris lanjutan', () => {
+  assert.deepEqual(parseMarkdown('~~~js\nx\n~~~')[0], { type: 'code', lang: 'js', text: 'x' });
+  const l = parseMarkdown('1. judul\n   rincian')[0];
+  assert.ok(l.items[0].inline.some(t => t.t === 'br'));
+});
+test('md ketahanan: masukan sangat panjang atau patologis selesai cepat dan tidak melempar', () => {
+  const t0 = Date.now();
+  for (const s of ['*a '.repeat(60000), '[x]('.repeat(30000), '| a '.repeat(40000), '_ '.repeat(80000), '> '.repeat(300) + 'x', '- '.repeat(5000) + 'x'])
+    assert.doesNotThrow(() => parseMarkdown(s));
+  assert.ok(Date.now() - t0 < 4000, 'terlalu lambat: ' + (Date.now() - t0));
 });

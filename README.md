@@ -44,8 +44,10 @@ Lewat aplikasi: buka menu **Users**, isi email Google, pilih peran, klik Add. Ko
 
 ## Asisten AI (hanya Owner dan Admin)
 
-Tombol "Asisten" di pojok kanan bawah membuka panel melayang yang bisa digeser. Panel ini menjawab pertanyaan tentang aplikasi, membukakan halaman, menarik data agregat, menggambar diagram (SVG), dan membaca kode aplikasi bila ditanya. Respondent tidak melihat tombolnya dan tidak mengunduh modulnya.
+Tombol "Asisten" di pojok kanan bawah membuka panel melayang yang bisa digeser dan diubah ukurannya. Panel ini menjawab pertanyaan tentang aplikasi, membukakan halaman, menarik data agregat, menggambar diagram (SVG), dan membaca kode aplikasi bila ditanya. Respondent tidak melihat tombolnya dan tidak mengunduh modulnya.
 
+- **Jendela:** Kecilkan (atau tombol Esc) mengembalikan panel ke tombol Asisten tanpa kehilangan percakapan; titik kuning di tombol menandakan asisten sedang menjawab atau menunggu persetujuan Anda. Perbesar memenuhi layar dan Pulihkan mengembalikan ukuran sebelumnya (klik dua kali pada header juga bergantian). Ukuran diubah dengan menyeret tepi atau sudut; ukuran dan posisi diingat, tombol Pulihkan ukuran (atau klik dua kali pada sudut) mengembalikan ke 400x640 di kanan bawah. Tutup (X) menutup dan memulai percakapan baru; riwayat tetap ada. Di ponsel panel berupa lembar bawah.
+- **Markdown di jawaban:** tebal, miring, coret, kode (sebaris dan blok dengan tombol Salin), judul, daftar (bersarang, bernomor, daftar tugas), tabel (dengan perataan kolom), kutipan, garis pemisah, rujukan halaman `[nama](#rute)`, dan tautan `https://`. Tautan luar terbuka di tab baru (`noopener`, `nofollow`) dan menampilkan host tujuannya; skema selain http/https dan HTML mentah tidak pernah dijalankan.
 - **Alur:** browser (`asisten/panel.js`) -> Worker Cloudflare `redco-asisten` di `https://asisten.redco.biz.id` -> model OpenAI-compatible. Worker memverifikasi ID token Firebase, memeriksa `admins/{email}`, lalu menghitung kuota global 150 pesan per hari (hari WIB) di Durable Object.
 - **Riwayat:** disimpan di Firestore `asisten/{uid}/percakapan/{id}/pesan/{n}`, hanya terbaca oleh pemiliknya (aturan di `firestore.rules`).
 - **Data:** alat `ambil_data` hanya membaca `agregat/{tahun}`; sel dengan kurang dari 5 responden disembunyikan. Jawaban per orang tidak pernah dikirim ke model.

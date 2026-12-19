@@ -91,40 +91,151 @@ export function toMarkdown(thread) {
   return out.join('\n');
 }
 
-// Markdown sederhana menjadi blok data; peramban membangun node DOM darinya (tanpa innerHTML).
+// Markdown menjadi blok data; peramban membangun node DOM darinya (tanpa innerHTML).
+// Semua regex dibatasi panjangnya agar masukan patologis tidak membuatnya macet.
+const INLINE_RE = new RegExp([
+  '``((?:(?!``).){1,2000}?)``',                         // 1 kode (backtick ganda)
+  '`([^`\\n]{1,2000})`',                            // 2 kode
+  '\\[([^\\]\\n]{1,300})\\]\\(([^)\\s]{1,2000})\\)', // 3,4 tautan
+  '\\*\\*\\*([^*\\n]{1,1000})\\*\\*\\*',            // 5 tebal-miring
+  '\\*\\*([^*\\n]{1,1000})\\*\\*',                  // 6 tebal
+  '~~([^~\\n]{1,1000})~~',                          // 7 coret
+  '\\*(?![\\s*])([^*\\n]{1,500}?)(?<![\\s*])\\*',   // 8 miring *
+  '(?<![\\w_])_(?![\\s_])([^_\\n]{1,500}?)(?<![\\s_])_(?![\\w_])', // 9 miring _
+  '(https?:\\/\\/[^\\s<>()\\[\\]]{1,2000}[^\\s<>()\\[\\].,;:!?\'"])' // 10 URL telanjang
+].join('|'), 'g');
+
+function tautan(label, url) {
+  if (url.startsWith('#')) return isAllowedRoute(url.slice(1)) ? { t: 'link', v: label, rute: url.slice(1) } : null;
+  if (!/^https?:\/\//i.test(url)) return null;
+  try { const u = new URL(url); if (u.protocol !== 'http:' && u.protocol !== 'https:') return null; return { t: 'ext', v: label, url: u.href, host: u.hostname }; }
+  catch { return null; }
+}
+function pecahBaris(tok) {
+  if (tok.t !== 'text' || !tok.v.includes('\n')) return [tok];
+  const out = [];
+  tok.v.split('\n').forEach((x, k) => { if (k) out.push({ t: 'br' }); if (x) out.push({ t: 'text', v: x }); });
+  return out;
+}
 function inline(s) {
-  const out = []; const re = /\*\*([^*]+)\*\*|`([^`]+)`|\[([^\]]+)\]\(#([a-z]+)\)/g; let i = 0, m;
-  while ((m = re.exec(s))) {
+  const out = []; let i = 0, m;
+  INLINE_RE.lastIndex = 0;
+  while ((m = INLINE_RE.exec(s))) {
     if (m.index > i) out.push({ t: 'text', v: s.slice(i, m.index) });
-    if (m[1] !== undefined) out.push({ t: 'b', v: m[1] });
-    else if (m[2] !== undefined) out.push({ t: 'code', v: m[2] });
-    else if (isAllowedRoute(m[4])) out.push({ t: 'link', v: m[3], rute: m[4] });
-    else out.push({ t: 'text', v: m[0] });
+    let tok;
+    if (m[1] !== undefined) tok = { t: 'code', v: m[1].trim() };
+    else if (m[2] !== undefined) tok = { t: 'code', v: m[2] };
+    else if (m[3] !== undefined) tok = tautan(m[3], m[4]) || { t: 'text', v: m[0] };
+    else if (m[5] !== undefined) tok = { t: 'bi', v: m[5] };
+    else if (m[6] !== undefined) tok = { t: 'b', v: m[6] };
+    else if (m[7] !== undefined) tok = { t: 's', v: m[7] };
+    else if (m[8] !== undefined) tok = { t: 'i', v: m[8] };
+    else if (m[9] !== undefined) tok = { t: 'i', v: m[9] };
+    else { const t = tautan(m[10], m[10]); tok = t ? { ...t, bare: true } : { t: 'text', v: m[0] }; }
+    out.push(tok);
     i = m.index + m[0].length;
   }
   if (i < s.length) out.push({ t: 'text', v: s.slice(i) });
-  return out;
+  return out.flatMap(pecahBaris);
 }
-export function parseMarkdown(text) {
+
+const LI = /^(\s*)([-*+]|\d{1,9}[.)])\s+(.*)$/;
+const HR = /^\s{0,3}([-*_])(?:\s*\1){2,}\s*$/;
+const FENCE = /^\s*(```|~~~)\s*([A-Za-z0-9_+-]*)\s*$/;
+const TSEP = /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/;
+const indentOf = x => x.replace(/\t/g, '    ').length;
+
+function sel(row) {
+  let r = row.trim(); if (r.startsWith('|')) r = r.slice(1); if (r.endsWith('|') && !r.endsWith('\\|')) r = r.slice(0, -1);
+  return r.split(/(?<!\\)\|/).map(c => c.trim().replace(/\\\|/g, '|'));
+}
+
+function bacaDaftar(lines, i, indent) {
+  const first = LI.exec(lines[i]), ordered = /\d/.test(first[2]);
+  const list = { type: ordered ? 'ol' : 'ul', items: [] };
+  const awal = ordered ? parseInt(first[2], 10) : 1;
+  if (ordered && awal !== 1) list.start = awal;
+  while (i < lines.length) {
+    let l = lines[i];
+    if (!l.trim()) { // butir longgar: lanjut bila baris tak kosong berikutnya masih butir sejajar atau lebih dalam
+      let k = i; while (k < lines.length && !lines[k].trim()) k++;
+      const nx = k < lines.length ? LI.exec(lines[k]) : null;
+      if (nx && indentOf(nx[1]) >= indent) { i = k; l = lines[i]; } else break;
+    }
+    const m = LI.exec(l);
+    if (!m) {
+      const ind = indentOf(l.match(/^\s*/)[0]);
+      if (list.items.length && ind > indent) { list.items.at(-1).raw += '\n' + l.trim(); i++; continue; }
+      break;
+    }
+    const ind = indentOf(m[1]);
+    if (ind < indent) break;
+    if (ind > indent) { const [sub, ni] = bacaDaftar(lines, i, ind); list.items.at(-1).sub.push(sub); i = ni; continue; }
+    if (/\d/.test(m[2]) !== ordered) break;
+    let teks = m[3], checked = null; const t = /^\[( |x|X)\]\s+(.*)$/.exec(teks);
+    if (t) { checked = t[1] !== ' '; teks = t[2]; }
+    list.items.push({ raw: teks, sub: [], checked }); i++;
+  }
+  for (const it of list.items) { it.inline = inline(it.raw); delete it.raw; }
+  return [list, i];
+}
+
+export function parseMarkdown(text, depth = 0) {
   if (!text) return [];
-  const lines = String(text).replace(/\r\n/g, '\n').split('\n'), blocks = [];
+  const lines = String(text).replace(/\r\n?/g, '\n').split('\n'), blocks = [];
   let para = [];
-  const flush = () => { if (para.length) { blocks.push({ type: 'p', inline: inline(para.join(' ')) }); para = []; } };
+  const flush = () => { if (para.length) { blocks.push({ type: 'p', inline: inline(para.join('\n')) }); para = []; } };
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i];
-    const f = /^```\s*([A-Za-z0-9_-]*)\s*$/.exec(l);
-    if (f) { flush(); const buf = []; i++; while (i < lines.length && !/^```\s*$/.test(lines[i])) buf.push(lines[i++]); blocks.push({ type: 'code', lang: f[1], text: buf.join('\n') }); continue; }
+    const f = FENCE.exec(l);
+    if (f) {
+      flush(); const buf = []; i++;
+      while (i < lines.length && !new RegExp('^\\s*' + f[1] + '\\s*$').test(lines[i])) buf.push(lines[i++]);
+      blocks.push({ type: 'code', lang: f[2], text: buf.join('\n') }); continue;
+    }
     if (!l.trim()) { flush(); continue; }
+    if (HR.test(l)) { flush(); blocks.push({ type: 'hr' }); continue; }
     const h = /^(#{1,6})\s+(.*)$/.exec(l);
     if (h) { flush(); blocks.push({ type: 'h', level: h[1].length, inline: inline(h[2]) }); continue; }
-    const ul = /^\s*[-*]\s+(.*)$/.exec(l), ol = /^\s*\d+[.)]\s+(.*)$/.exec(l);
-    if (ul || ol) {
-      flush(); const tipe = ul ? 'ul' : 'ol', items = [];
-      for (; i < lines.length; i++) { const x = (ul ? /^\s*[-*]\s+(.*)$/ : /^\s*\d+[.)]\s+(.*)$/).exec(lines[i]); if (!x) { i--; break; } items.push(inline(x[1])); }
-      blocks.push({ type: tipe, items }); continue;
+    if (/^\s{0,3}>/.test(l) && depth < 4) {
+      flush(); const buf = [];
+      while (i < lines.length && /^\s{0,3}>/.test(lines[i])) buf.push(lines[i++].replace(/^\s{0,3}>\s?/, ''));
+      i--; blocks.push({ type: 'quote', blocks: parseMarkdown(buf.join('\n'), depth + 1) }); continue;
+    }
+    if (l.includes('|') && i + 1 < lines.length && TSEP.test(lines[i + 1]) && sel(l).length > 1 && sel(lines[i + 1]).length === sel(l).length) {
+      flush(); const head = sel(l), align = sel(lines[i + 1]).map(c => c.startsWith(':') && c.endsWith(':') ? 'center' : c.endsWith(':') ? 'right' : c.startsWith(':') ? 'left' : null);
+      const rows = []; i += 2;
+      while (i < lines.length && lines[i].trim() && lines[i].includes('|')) { const c = sel(lines[i]); rows.push(head.map((_, k) => inline(c[k] ?? ''))); i++; }
+      i--; blocks.push({ type: 'table', align: head.map((_, k) => align[k] ?? null), head: head.map(inline), rows }); continue;
+    }
+    if (LI.test(l)) {
+      flush(); const [list, ni] = bacaDaftar(lines, i, indentOf(LI.exec(l)[1]));
+      blocks.push(list); i = ni - 1; continue;
     }
     para.push(l.trim());
   }
   flush();
   return blocks;
+}
+
+// Geometri jendela panel (murni). rect = {x, y, w, h}; vp = {w, h}; min = {w, h}.
+export function defaultRect(vp) {
+  const w = Math.min(400, Math.max(1, vp.w - 24)), h = Math.min(640, Math.max(1, vp.h - 24));
+  return { x: Math.max(0, vp.w - w - 18), y: Math.max(0, vp.h - h - 18), w, h };
+}
+export function maximizeRect(vp, margin = 12) {
+  return { x: margin, y: margin, w: Math.max(1, vp.w - 2 * margin), h: Math.max(1, vp.h - 2 * margin) };
+}
+export function clampRect(rect, vp, min) {
+  const w = Math.min(vp.w, Math.max(min.w, rect.w)), h = Math.min(vp.h, Math.max(min.h, rect.h));
+  return { x: Math.max(0, Math.min(rect.x, vp.w - w)), y: Math.max(0, Math.min(rect.y, vp.h - h)), w, h };
+}
+export function resizeRect(rect, handle, dx, dy, vp, min) {
+  let { x, y, w, h } = rect;
+  const right = x + w, bottom = y + h;
+  if (handle.includes('e')) w = Math.min(vp.w - x, Math.max(min.w, w + dx));
+  if (handle.includes('s')) h = Math.min(vp.h - y, Math.max(min.h, h + dy));
+  if (handle.includes('w')) { x = Math.max(0, Math.min(x + dx, right - min.w)); w = right - x; }
+  if (handle.includes('n')) { y = Math.max(0, Math.min(y + dy, bottom - min.h)); h = bottom - y; }
+  return { x, y, w, h };
 }
