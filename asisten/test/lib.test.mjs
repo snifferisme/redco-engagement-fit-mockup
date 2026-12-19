@@ -265,3 +265,13 @@ test('stripReasoning: tidak mengubah teks biasa dan tidak peka huruf besar', () 
   assert.equal(stripReasoning(''), '');
   assert.equal(stripReasoning(null), '');
 });
+
+test('trimHistory: membuang pesan asisten kosong tanpa tool_calls, mempertahankan yang bertool_calls', () => {
+  const tc = { role: 'assistant', content: null, tool_calls: [{ id: 'c', type: 'function', function: { name: 'x', arguments: '{}' } }] };
+  const m = [{ role: 'user', content: 'a' }, { role: 'assistant', content: '' }, { role: 'user', content: 'b' }, tc, { role: 'tool', tool_call_id: 'c', content: 'ok' }, { role: 'assistant', content: null }, { role: 'assistant', content: 'Jawab' }];
+  assert.deepEqual(trimHistory(m).map(x => x.role + ':' + (x.content ?? '')), ['user:a', 'user:b', 'assistant:', 'tool:ok', 'assistant:Jawab']);
+});
+test('trimHistory: membersihkan penalaran yang bocor di riwayat lama dan membuang yang hanya penalaran', () => {
+  const m = [{ role: 'user', content: 'a' }, { role: 'assistant', content: 'pikir\n</think>\nIsi.' }, { role: 'user', content: 'b' }, { role: 'assistant', content: 'cuma pikir</think>' }];
+  assert.deepEqual(trimHistory(m).map(x => x.content), ['a', 'Isi.', 'b']);
+});

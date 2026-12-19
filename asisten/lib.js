@@ -6,8 +6,19 @@ export const MAX_SVG = 200 * 1024;
 
 export function isAllowedRoute(r) { return typeof r === 'string' && ROUTES.includes(r); }
 
+// Pesan asisten tanpa teks dan tanpa tool_calls (balasan kosong) dibuang, dan penalaran yang bocor
+// di riwayat lama dibersihkan, supaya percakapan yang sudah tercemar pulih.
 export function trimHistory(messages, max = 12) {
-  let t = messages.slice(-max);
+  const bersih = [];
+  for (const m of messages) {
+    if (m.role === 'assistant' && typeof m.content === 'string') {
+      const isi = stripReasoning(m.content);
+      if (!isi && !m.tool_calls?.length) continue;
+      bersih.push(isi === m.content ? m : { ...m, content: isi });
+    } else if (m.role === 'assistant' && m.content == null && !m.tool_calls?.length) continue;
+    else bersih.push(m);
+  }
+  let t = bersih.slice(-max);
   while (t.length && t[0].role !== 'user') t = t.slice(1);
   return t;
 }

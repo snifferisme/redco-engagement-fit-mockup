@@ -98,6 +98,7 @@ const CSS = `
 #askPanel .ask-tbl th,#askPanel .ask-tbl td{padding:6px 10px;border-bottom:1px solid var(--line,#E3E8F4);text-align:left;vertical-align:top}
 #askPanel .ask-tbl th{background:var(--pan2,#EAEEFB);font-weight:700;white-space:nowrap}
 #askPanel .ask-tbl tr:last-child td{border-bottom:0}
+#askPanel .ask-slow{font-size:12px;color:var(--mut,#4D5679)}
 #askPanel .ask-typing{display:inline-flex;gap:4px;padding:8px 0}
 #askPanel .ask-typing i{width:6px;height:6px;border-radius:50%;background:var(--mut,#4D5679);animation:asktype 1.2s infinite ease-in-out}
 #askPanel .ask-typing i:nth-child(2){animation-delay:.15s}
@@ -405,9 +406,16 @@ export function mountAssistant({ session, workerUrl, go, app, users, role }) {
     if (S.live) msgs.append(S.live);
     scroll();
   }
-  function showError(err, canRetry = true) {
+  function showError(err, canRetry = true, resume = false) {
     const box = el('div', { class: 'ask-err', role: 'alert' }, el('div', {}, el('b', {}, 'Gagal: '), err.message || err.code), el('div', { style: 'opacity:.75;font-size:12px' }, 'Kode: ' + err.code + (err.reset ? ' · reset ' + err.reset : '')));
-    if (canRetry) box.append(el('div', { class: 'ask-acts' }, el('button', { type: 'button', class: 'ask-btn', onclick: () => send('', { retry: true }) }, 'Coba lagi')));
+    if (canRetry) box.append(el('div', { class: 'ask-acts' }, el('button', { type: 'button', class: 'ask-btn', onclick: () => send('', resume ? { resume: true } : { retry: true }) }, resume ? 'Lanjutkan' : 'Coba lagi')));
+    if (canRetry && resume) box.append(el('div', { style: 'opacity:.75;font-size:12px;margin-top:6px' }, 'Langkah yang sudah dijalankan tidak diulang.'));
+    msgs.append(box); scroll(true);
+  }
+  function showKosong(adaTool) {
+    const box = el('div', { class: 'ask-err', role: 'alert' },
+      el('div', {}, el('b', {}, 'Asisten belum memberi jawaban teks. '), adaTool ? 'Langkah di atas sudah dijalankan; yang kurang hanya penjelasannya.' : 'Model hanya berpikir tanpa menulis jawaban.'),
+      el('div', { class: 'ask-acts' }, el('button', { type: 'button', class: 'ask-btn', onclick: () => send('', { resume: true }) }, 'Minta jawaban lagi')));
     msgs.append(box); scroll(true);
   }
   function setBusy(b) {
@@ -484,9 +492,15 @@ export function mountAssistant({ session, workerUrl, go, app, users, role }) {
     return 'Tool tidak dikenal: ' + e.name;
   }
 
-  async function send(raw, { retry = false } = {}) {
+  async function send(raw, opsi = {}) {
     if (S.busy) { S.abort?.abort(); return; }
-    if (!retry) {
+    try { await giliran(raw, opsi); }
+    catch (x) { S.live = null; setBusy(false); renderMsgs(); showError({ code: 'galat_klien', message: 'Terjadi kesalahan di browser: ' + (x?.message || x) }, false); }
+  }
+  async function giliran(raw, { retry = false, resume = false } = {}) {
+    if (resume) {
+      if (!S.threadId) return;
+    } else if (!retry) {
       const q = (raw || '').trim();
       if (!q && !S.attach) return;
       if (!S.threadId) { const judul = (q || S.attach.name).slice(0, 40); S.threadId = await store.create(judul, S.mode); title.textContent = judul; }
@@ -503,6 +517,8 @@ export function mountAssistant({ session, workerUrl, go, app, users, role }) {
     const tid = S.threadId;
     S.live = el('div', { class: 'ask-a' }, typing()); let teks = '';
     renderMsgs();
+    // Bila lama tanpa teks, beri tahu pengguna bahwa Hentikan tersedia (menghilang sendiri saat teks pertama tampil).
+    const lambat = setTimeout(() => { if (S.live && !teks) S.live.append(el('div', { class: 'ask-slow' }, 'Masih memproses… tekan Hentikan bila terlalu lama.')); }, 25000);
     const kirim = S.messages.map((m, i) => (S.override && i === S.override.index ? { ...m, content: S.override.content } : m));
     const hasil = await runTurn({
       mode: S.mode, messages: trimHistory(kirim),
@@ -511,19 +527,23 @@ export function mountAssistant({ session, workerUrl, go, app, users, role }) {
         try { return await handleClientTool(e); }
         catch (x) { const m = x?.message || String(x); msgs.append(el('div', {class: 'ask-err', role: 'alert'}, el('b', {}, 'Alat ' + e.name + ' gagal: '), m)); scroll(); throw x; }
       },
-      onEvent: e => { teks += e.delta; renderMarkdown(S.live, stripReasoning(teks)); scroll(); }
+      onEvent: e => {
+        if (e.type === 'reset') { teks = ''; if (S.live) { S.live.textContent = ''; S.live.append(typing()); } return; }
+        teks += e.delta; if (S.live) { renderMarkdown(S.live, stripReasoning(teks)); scroll(); }
+      }
     });
+    clearTimeout(lambat);
     const dihentikan = S.abort.signal.aborted;
     S.live = null; setBusy(false);
-    if (S.threadId !== tid) return; // panel ditutup atau percakapan diganti selagi menjawab
-    if (hasil.ok) {
-      for (const m of hasil.produced) { await store.append(S.threadId, m); S.messages.push(m); }
-      renderMsgs();
-    } else {
-      renderMsgs();
-      if (dihentikan) msgs.append(el('div', { class: 'ask-chip' }, 'Dihentikan.'));
-      else showError(hasil.error);
-    }
+    // Pesan sah yang sudah terkumpul (termasuk hasil aksi tulis yang sudah dijalankan) selalu disimpan, walau giliran gagal.
+    const sudah = hasil.produced || [], aktif = S.threadId === tid;
+    for (const m of sudah) { await store.append(tid, m); if (aktif) S.messages.push(m); }
+    if (!aktif) return; // panel ditutup atau percakapan diganti selagi menjawab
+    renderMsgs();
+    if (hasil.ok && !hasil.kosong) return;
+    if (hasil.ok) showKosong(sudah.some(m => m.role === 'tool'));
+    else if (dihentikan) msgs.append(el('div', { class: 'ask-chip' }, 'Dihentikan.'));
+    else showError(hasil.error, true, sudah.length > 0);
   }
 
   function drawAttach() {

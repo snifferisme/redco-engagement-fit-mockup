@@ -45,11 +45,12 @@ test('HTTP galat dengan badan bukan JSON tetap menjadi galat terbaca', async () 
   assert.equal(r.ok, false); assert.equal(r.error.code, 'http_502'); assert.match(r.error.message, /Bad gateway/);
 });
 
-test('acara error di aliran: galat, dan tidak ada produced yang bocor dari putaran sebelumnya', async () => {
+test('acara error di aliran setelah tool klien: galat membawa produced yang sudah terkumpul (aksi klien tidak hilang)', async () => {
   const tc = { role: 'assistant', content: null, tool_calls: [{ id: 'c1', type: 'function', function: { name: 'navigasi', arguments: '{}' } }] };
   const { post } = hasil(sse([{ type: 'tool_client', id: 'c1', name: 'navigasi', input: {} }, done([tc], true)]), sse([{ type: 'error', code: 'llm_http_401', message: 'ditolak' }]));
   const r = await runTurn({ mode: 'ringkas', messages: [{ role: 'user', content: 'x' }], post, handleClientTool: async () => 'ok', onEvent() {} });
-  assert.equal(r.ok, false); assert.equal(r.error.code, 'llm_http_401'); assert.equal(r.produced, undefined);
+  assert.equal(r.ok, false); assert.equal(r.error.code, 'llm_http_401');
+  assert.deepEqual(r.produced.map(m => m.role), ['assistant', 'tool']);
 });
 
 test('aliran berakhir tanpa done menjadi galat aliran_putus', async () => {
@@ -76,4 +77,62 @@ test('galat saat menjalankan tool klien menjadi isi pesan tool, bukan menghentik
   const { post, log } = hasil(sse([{ type: 'tool_client', id: 'c', name: 'buat_gambar', input: {} }, done([tc], true)]), sse([done([A('maaf')])]));
   const r = await runTurn({ mode: 'ringkas', messages: [{ role: 'user', content: 'x' }], post, handleClientTool: async () => { throw new Error('SVG ditolak'); }, onEvent() {} });
   assert.equal(r.ok, true); assert.match(log[1].msgs.at(-1).content, /SVG ditolak/);
+});
+
+const TC = { role: 'assistant', content: null, tool_calls: [{ id: 'c1', type: 'function', function: { name: 'kelola_user', arguments: '{}' } }] };
+const run = (post, extra = {}) => runTurn({ mode: 'ringkas', messages: [{ role: 'user', content: 'x' }], post, handleClientTool: async () => 'Berhasil', onEvent() {}, ...extra });
+
+test('balasan kosong diulang diam-diam dengan riwayat yang sama, lalu jawaban normal dipakai', async () => {
+  const { post, log } = hasil(sse([done([A('')])]), sse([done([A('Halo!')])]));
+  const r = await run(post);
+  assert.equal(log.length, 2);
+  assert.deepEqual(log[0].msgs, log[1].msgs);
+  assert.deepEqual(r, { ok: true, produced: [A('Halo!')] });
+});
+
+test('balasan hanya penalaran (</think> tanpa isi) dianggap kosong', async () => {
+  const { post, log } = hasil(sse([done([A('The user greets. Keep short.\n</think>')])]), sse([done([A('Hai.')])]));
+  const r = await run(post);
+  assert.equal(log.length, 2); assert.deepEqual(r.produced, [A('Hai.')]);
+});
+
+test('tetap kosong setelah 2 ulangan: ok dengan kosong:true dan tanpa pesan asisten kosong', async () => {
+  const { post, log } = hasil(sse([done([A('')])]), sse([done([A('')])]), sse([done([A('')])]));
+  const r = await run(post);
+  assert.equal(log.length, 3);
+  assert.equal(r.ok, true); assert.equal(r.kosong, true); assert.deepEqual(r.produced, []);
+});
+
+test('kosong setelah tool klien: pesan tool tetap tersimpan, jawaban akhir kosong dibuang, tool tidak dijalankan ulang', async () => {
+  const dipanggil = [];
+  const { post, log } = hasil(
+    sse([{ type: 'tool_client', id: 'c1', name: 'kelola_user', input: {} }, done([TC], true)]),
+    sse([done([A('')])]), sse([done([A('')])]), sse([done([A('')])]));
+  const r = await run(post, { handleClientTool: async e => { dipanggil.push(e.name); return 'Berhasil'; } });
+  assert.deepEqual(dipanggil, ['kelola_user']);
+  assert.equal(r.ok, true); assert.equal(r.kosong, true);
+  assert.deepEqual(r.produced.map(m => m.role), ['assistant', 'tool']);
+  assert.deepEqual(log[3].msgs.slice(-2).map(m => m.role), ['assistant', 'tool']);
+});
+
+test('kosong setelah tool klien lalu pulih pada ulangan: ketiga pesan tersimpan berurutan', async () => {
+  const { post } = hasil(
+    sse([{ type: 'tool_client', id: 'c1', name: 'kelola_user', input: {} }, done([TC], true)]),
+    sse([done([A('')])]), sse([done([A('Beres.')])]));
+  const r = await run(post);
+  assert.deepEqual(r.produced.map(m => m.role + ':' + (m.content ?? '')), ['assistant:', 'tool:Berhasil', 'assistant:Beres.']);
+});
+
+test('pesan asisten dengan tool_calls dan isi kosong bukan balasan kosong', async () => {
+  const { post, log } = hasil(sse([{ type: 'tool_client', id: 'c1', name: 'kelola_user', input: {} }, done([TC], true)]), sse([done([A('Ok')])]));
+  const r = await run(post);
+  assert.equal(log.length, 2); assert.equal(r.kosong, undefined);
+});
+
+test('ulangan kosong tidak memakan jatah putaran tool klien', async () => {
+  const { post } = hasil(
+    sse([{ type: 'tool_client', id: 'c1', name: 'kelola_user', input: {} }, done([TC], true)]),
+    sse([done([A('')])]), sse([done([A('')])]), sse([done([A('Akhirnya.')])]));
+  const r = await run(post, { maxLanjut: 2 });
+  assert.equal(r.ok, true); assert.equal(r.produced.at(-1).content, 'Akhirnya.');
 });

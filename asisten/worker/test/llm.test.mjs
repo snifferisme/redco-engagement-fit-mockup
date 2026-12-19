@@ -136,3 +136,47 @@ test('system prompt mewajibkan memanggil tool akun, bukan hanya menjelaskan lang
   assert.match(s, /panggil tool/i);
   assert.match(s, /jangan hanya menjelaskan langkah/i);
 });
+
+const hanyaPikir = (selesai = 'stop') => sse([d({ reasoning_content: 'The user greets. Keep it short.' }), d({}, selesai)]);
+
+test('balasan kosong (hanya penalaran) diulang sekali dengan petunjuk yang tidak ikut ke produced', async () => {
+  const { f, dipakai } = antre([hanyaPikir('length'), sse(teks('Jawab'))]);
+  const ev = await kumpul(streamChat(base({ fetchFn: f })));
+  assert.equal(dipakai.length, 2);
+  const m2 = dipakai[1].body.messages;
+  assert.equal(m2.at(-1).role, 'user'); assert.match(m2.at(-1).content, /jawaban akhir/i);
+  assert.equal(dipakai[0].body.messages.at(-1).content, 'Halo');
+  assert.deepEqual(ev.filter(e => e.type === 'text').map(e => e.delta), ['Jawab']);
+  const done = ev.at(-1);
+  assert.equal(done.type, 'done'); assert.deepEqual(done.produced, [{ role: 'assistant', content: 'Jawab' }]);
+});
+
+test('teks yang sudah terlanjur dialirkan sebelum ulangan didahului acara reset', async () => {
+  const { f } = antre([sse(teks('pikir sebentar</think>')), sse(teks('Jawab'))]);
+  const ev = await kumpul(streamChat(base({ fetchFn: f })));
+  const tipe = ev.map(e => e.type);
+  assert.deepEqual(tipe, ['text', 'reset', 'text', 'done']);
+});
+
+test('tetap kosong setelah ulangan: error jawaban_kosong, tanpa done dan tanpa pesan asisten kosong', async () => {
+  const { f, dipakai } = antre([hanyaPikir('length'), hanyaPikir('length')]);
+  const ev = await kumpul(streamChat(base({ fetchFn: f })));
+  assert.equal(dipakai.length, 2);
+  assert.equal(ev.length, 1); assert.equal(ev[0].type, 'error'); assert.equal(ev[0].code, 'jawaban_kosong');
+  assert.match(ev[0].message, /batas token/i);
+});
+
+test('kosong bukan karena batas token: pesan galat tidak menyebut batas token', async () => {
+  const { f } = antre([hanyaPikir('stop'), hanyaPikir('stop')]);
+  const ev = await kumpul(streamChat(base({ fetchFn: f })));
+  assert.equal(ev[0].code, 'jawaban_kosong'); assert.doesNotMatch(ev[0].message, /batas token/i);
+});
+
+test('kosong setelah putaran tool server: tool dijalankan sekali saja dan jawaban dari ulangan dipakai', async () => {
+  const { f, dipakai } = antre([sse(panggilan('c1', 'baca_kode', '{"path":"a"}')), hanyaPikir('length'), sse(teks('Akhir'))]);
+  const ev = await kumpul(streamChat(base({ fetchFn: f, runTool: async () => ({ content: 'isi', cost: 0 }) })));
+  assert.equal(dipakai.length, 3);
+  const done = ev.at(-1);
+  assert.equal(done.type, 'done'); assert.deepEqual(done.produced.map(m => m.role), ['assistant', 'tool', 'assistant']);
+  assert.equal(done.produced.at(-1).content, 'Akhir');
+});
