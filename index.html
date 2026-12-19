@@ -745,7 +745,7 @@ nav.tabs a[aria-current=page],nav.tabs a[aria-current=page]:hover{background:rad
    Hanya tampilan. Logika data, Firebase, Worker, dan ambang tidak berubah.
    ===================================================================== */
 :root{
- --ink:#0F1433;--mut:#575F80;--mut2:#7A82A0;
+ --ink:#0F1433;--mut:#575F80;--mut2:#666E8E;
  --nila:#25317A;--nila2:#3A4AA6;--nilaD:#1C2563;--nilaL:#3B4CB0;
  --kunyit:#E8962A;--or:#E58A1F;--soga:#A4570F;
  --embun:#F5F6FA;
@@ -790,7 +790,8 @@ body{background:var(--embun);font-family:var(--body);letter-spacing:-.003em}
 #app h3{font-size:19px;letter-spacing:-.02em}
 #app .lead{color:var(--mut);font-size:16.5px;line-height:1.65}
 #app .small{color:var(--mut)}
-#app .eyebrow,#app .tile .lbl{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+#app .eyebrow{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+#app .tile .lbl{font-family:var(--body);font-size:13px;font-weight:600;line-height:1.35}
 #app .eyebrow{color:var(--soga)}
 #app .tile .lbl{color:var(--mut2)}
 /* angka dan teks SVG ikut huruf baru */
@@ -823,7 +824,7 @@ body:not([data-view=survei]) #app .hero{display:none}
 #app .hero .kick{display:inline-flex;align-items:center;gap:8px;margin:0 0 26px;padding:6px 12px 6px 10px;border-radius:999px;background:#FFF5EA;border:1px solid rgba(232,150,42,.28);font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--soga)}
 #app .hero .kick i{width:7px;height:7px;border-radius:50%;background:var(--kunyit);box-shadow:0 0 0 4px rgba(232,150,42,.18)}
 #app .hero h1{font-size:clamp(44px,5.2vw,80px);line-height:1;letter-spacing:-.05em;font-weight:600;max-width:12ch;color:var(--ink)}
-#app .hero h1 .hl,#gate h1 span{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.12em;letter-spacing:-.015em;line-height:.9;padding-right:.06em;background:linear-gradient(100deg,#B5600C 0%,#E2861A 50%,#F2A845 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#app .hero h1 .hl,#gate h1 span{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.12em;letter-spacing:-.015em;line-height:.9;padding-right:.06em;background:linear-gradient(100deg,#9A4F0C 0%,#BF6911 55%,#CC7414 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 #app .hero .lead2{font-size:18px;line-height:1.6;color:var(--mut);max-width:48ch;margin-top:24px}
 #app .heroActs{margin-top:32px;gap:10px}
 #app .heroActs .btn{min-height:50px;padding:12px 22px;border-radius:12px;font-size:15.5px;font-weight:600}
@@ -860,8 +861,8 @@ body:not([data-view=survei]) #app .hero{display:none}
 /* ---------- tombol ---------- */
 #app button,#app .btn{border-radius:12px;font-weight:600}
 #app .btn,#app .acts button,#app .heroActs .btn{transition:background .2s,border-color .2s,box-shadow .25s var(--ease),transform .2s var(--ease)}
-#app .btn.ghost,#app .acts button:not(.pri){background:#fff;border-color:var(--line2)}
-#app .btn.ghost:hover,#app .acts button:not(.pri):hover{background:#fff;border-color:rgba(37,49,122,.35);box-shadow:0 8px 18px -12px rgba(28,37,99,.4)}
+#app .btn.ghost,#app .acts button:not(.pri):not(.dk):not([aria-pressed]){background:#fff;border-color:var(--line2)}
+#app .btn.ghost:hover,#app .acts button:not(.pri):not(.dk):not([aria-pressed]):hover{background:#fff;border-color:rgba(37,49,122,.35);box-shadow:0 8px 18px -12px rgba(28,37,99,.4)}
 #app button.pri,#app .btn.pri,#app button.dk{background:var(--nilaGrad);border-color:transparent;color:#fff;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 22px -12px rgba(28,37,99,.8)}
 #app button.pri:hover,#app .btn.pri:hover,#app button.dk:hover{background:radial-gradient(120% 140% at 28% 18%,#5A6DEA 0%,#3243A8 52%,#1F296E 100%);border-color:transparent;transform:translateY(-1px)}
 #app button:disabled:hover{transform:none;box-shadow:none}
@@ -950,6 +951,123 @@ body:not([data-view=survei]) #app .hero{display:none}
  #app .panel{padding:18px 16px}
 }
 @media (prefers-reduced-motion:reduce){#app .wheel svg>g{animation:none!important}#app nav.tabs .ind{transition:none}#app .howto li:hover{transform:none}}
+
+/* =====================================================================
+   Penyempurnaan: login bento, hierarki dasbor, hasil uji, label, Pengguna, REFA
+   ===================================================================== */
+/* ---------- label kecil: satu sistem ---------- */
+#app .gauge>div:first-child{font-family:var(--mono);font-size:11.5px!important;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mut2)}
+#app .small{font-size:14px}
+#app .hm td small{font-size:12px}
+#app .chip{font-size:12px;font-weight:600}
+
+/* ---------- halaman masuk: bento selaras beranda ---------- */
+body[data-state=login] #gate,body[data-state=noaccess] #gate{background:
+ radial-gradient(50% 40% at 85% 0%,rgba(190,202,255,.55) 0%,transparent 70%),
+ radial-gradient(40% 34% at 6% 8%,rgba(255,222,184,.55) 0%,transparent 70%),var(--embun);position:relative}
+#gate::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(37,49,122,.13) 1px,transparent 1.3px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.4) 60%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.4) 60%,transparent 100%)}
+#gate .gscreen{position:relative;z-index:1}
+#gate .gwrap:not(.narrow){max-width:1240px;padding:32px 24px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch}
+#gate .gwrap:not(.narrow) .gtxt{grid-column:1/8;max-width:none;background:#fff;border:1px solid var(--line);border-radius:var(--rXL);box-shadow:var(--cardSh);padding:48px 52px 40px;gap:18px;position:relative;overflow:hidden}
+#gate .gwrap:not(.narrow) .gtxt::after{content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,206,140,.38) 0%,transparent 68%);pointer-events:none}
+#gate .gtxt>*{position:relative;z-index:1}
+#gate .glogo{width:168px;margin-bottom:10px}
+#gate .gover{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 10px;border-radius:999px;background:#FFF5EA;border:1px solid rgba(232,150,42,.28);font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--soga)}
+#gate .gover::before{width:7px;height:7px;border-radius:50%;background:var(--kunyit);box-shadow:0 0 0 4px rgba(232,150,42,.18)}
+#gate .gtxt h1{font-size:clamp(40px,4.4vw,66px);line-height:1;letter-spacing:-.05em;font-weight:600;max-width:12ch;color:var(--ink)}
+#gate .gtxt p{font-size:17.5px;line-height:1.6;max-width:46ch}
+#gate .gtxt p.gfn{font-size:13.5px;margin-top:-6px;color:var(--mut2)}
+#gate .gbtn{max-width:340px;margin-top:8px;font-family:var(--body);font-size:15.5px}
+#gate .gtxt .by{border-top:1px solid var(--line);padding-top:14px;margin-top:10px;color:var(--mut2)}
+#gate .gwrap:not(.narrow) .wheel{grid-column:8/13;max-width:none;flex:none;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:44px 28px 24px;border-radius:var(--rXL);border:1px solid rgba(59,76,176,.14);box-shadow:var(--cardSh);position:relative;overflow:hidden;background:
+ radial-gradient(60% 55% at 50% 46%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 72%),
+ linear-gradient(rgba(37,49,122,.055) 1px,transparent 1px) 0 0/28px 28px,
+ linear-gradient(90deg,rgba(37,49,122,.055) 1px,transparent 1px) 0 0/28px 28px,
+ linear-gradient(160deg,#EEF1FD 0%,#F7F8FE 55%,#FFF6EC 100%)}
+#gate .gwrap:not(.narrow) .wheel::before{content:"Model REDCO · enam pilar";position:absolute;top:18px;left:22px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut2)}
+#gate .wheel svg{max-width:400px;filter:drop-shadow(0 22px 36px rgba(28,37,99,.14))}
+#gate .wheel .wl{font-size:12px;margin-top:14px}
+#gate .ghow{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#gate .ghow li{background:#fff;border:1px solid var(--line);border-radius:var(--rM);box-shadow:var(--cardSh);padding:20px 22px;display:flex;flex-direction:column;gap:4px}
+#gate .ghow b{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--nila);margin-bottom:8px}
+#gate .ghow li:nth-child(3) b{color:var(--soga)}
+#gate .ghow strong{font-family:var(--disp);font-size:17px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+#gate .ghow span{font-size:14px;color:var(--mut)}
+#gate .gwrap.narrow .gtxt{background:#fff;border:1px solid var(--line);border-radius:var(--rXL);box-shadow:var(--cardSh);padding:40px 36px}
+#gate .gwrap.narrow h1{font-size:clamp(30px,4vw,40px)}
+@media (max-width:980px){#gate .gwrap:not(.narrow) .gtxt,#gate .gwrap:not(.narrow) .wheel{grid-column:1/-1}}
+@media (max-width:820px){#gate .ghow{grid-template-columns:1fr}}
+@media (max-width:640px){
+ #gate .gwrap:not(.narrow){padding:16px 14px 28px;gap:12px}
+ #gate .gwrap:not(.narrow) .gtxt{padding:28px 22px 24px;border-radius:24px;gap:14px}
+ #gate .glogo{width:148px}
+ #gate .gtxt h1{font-size:clamp(34px,10vw,44px)}
+ #gate .gtxt p{font-size:15.5px}
+ #gate .gwrap:not(.narrow) .wheel{border-radius:24px;padding:42px 14px 18px}
+ #gate .ghow li{padding:16px 18px}
+}
+
+/* ---------- lompat ke bagian (dasbor dan hasil uji) ---------- */
+#app .jump{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0}
+#app .jump>span{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut2);margin-right:4px}
+#app .jump button{min-height:36px;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid var(--line2);font-size:13.5px;font-weight:500;color:var(--ink);box-shadow:0 1px 2px rgba(15,20,51,.04)}
+#app .jump button:hover{border-color:var(--nila2);color:var(--nila);background:#fff}
+#app .jump button i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--mut2);margin-right:6px}
+
+/* ---------- dasbor: bagian bernomor, jarak lega ---------- */
+#app #dash{counter-reset:sek}
+#app #dash>section.panel,#app #dash>.dG>section.panel{margin-top:28px!important;padding:28px 30px;scroll-margin-top:96px}
+#app #dash>.dG{gap:16px;margin-top:0}
+#app #dash section.panel>.acts:first-child h3{font-size:22px;letter-spacing:-.025em}
+#app #dash section.panel>.acts:first-child h3::before{counter-increment:sek;content:counter(sek,decimal-leading-zero);display:block;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.06em;color:var(--soga);margin-bottom:6px}
+#app #dash section.panel.spot:first-of-type{background:linear-gradient(180deg,#F3F5FF 0%,#fff 140px)!important;border-color:rgba(59,76,176,.16)}
+#app .pe{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px dashed var(--line2);border-radius:var(--rM)}
+#app .pe:not([open]){padding:10px 18px}
+#app .pe summary{font-weight:500;color:var(--mut)}
+#app #pfTema{margin-top:28px!important}
+#app #v-profil .flow{margin-top:28px}
+#app #v-profil .flow>div{padding:18px 20px;box-shadow:none}
+#app #v-profil .flow b{width:32px;height:32px;border-radius:10px;font-size:13px;margin-bottom:10px}
+#app #v-profil .flow h3{font-size:16px}
+
+/* ---------- hasil uji ---------- */
+#app #out .outHead{padding:32px 34px;background:linear-gradient(180deg,#F3F5FF 0%,#fff 160px)!important;border-color:rgba(59,76,176,.16)}
+#app #oHead{font-size:clamp(26px,2.6vw,38px);letter-spacing:-.035em;line-height:1.12}
+#app #oG,#app #oPil,#app #oGap,#app #sarH,#app #oPilot,#app #oGen{scroll-margin-top:96px}
+#app .gap{background:#fff;box-shadow:none}
+#app .sar{background:#fff;box-shadow:none;padding:20px 22px 18px 26px}
+#app .sar::after{width:3px}
+#app .rumd{margin-top:12px;border-radius:12px;border:1px solid rgba(232,150,42,.25);background:#FFFAF3;overflow:hidden}
+#app .rumd summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:10px 14px;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--soga)}
+#app .rumd summary::-webkit-details-marker{display:none}
+#app .rumd summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s var(--ease)}
+#app .rumd[open] summary::before{transform:rotate(45deg) translate(-2px,-2px)}
+#app .rumd .rum{margin:0;border:0;border-top:1px solid rgba(232,150,42,.2);border-radius:0;background:transparent;color:#5A3A10;font-size:15px;line-height:1.6;padding:12px 14px 14px}
+#app .sar .rum{background:#FFFAF3;border-color:rgba(232,150,42,.25);color:#5A3A10}
+
+/* ---------- Pengguna ---------- */
+#app #v-users .uhead{margin:0 0 16px}
+#app #v-users .uhead h2{font-size:clamp(28px,2.6vw,36px)}
+#app #v-users .ucard{padding:20px 22px;border-radius:var(--rXL)}
+#app #v-users .uform input,#app #v-users .uform select,#app #v-users .uform button{min-height:46px;height:46px;border-radius:12px}
+#app #v-users .uchip{border-radius:999px;font-weight:500;font-family:var(--body)}
+#app #v-users .uchip[aria-pressed=true]{background:var(--nilaGrad);color:#fff;border-color:transparent}
+#app #v-users .urow{padding:10px 6px}
+
+/* ---------- tombol REFA di ponsel: lebih kecil, di atas dok ---------- */
+@media (max-width:820px){body #askBtn{width:50px;height:50px;right:14px;bottom:calc(92px + env(safe-area-inset-bottom))}}
+
+/* ---------- ponsel: label kecil jadi kalimat biasa agar terbaca ---------- */
+@media (max-width:640px){
+ #app .eyebrow,#app .tile .lbl,#app .gauge>div:first-child,#app .jump>span,#app #stepLbl{font-family:var(--body);text-transform:none;letter-spacing:0;font-size:13px!important;font-weight:600}
+ #app .hero .kick,#gate .gover{font-family:var(--body);text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:600}
+ #app .jump{gap:6px}
+ #app .jump button{min-height:36px;padding:6px 12px;font-size:13px}
+ #app #dash>section.panel,#app #dash>.dG>section.panel{padding:20px 16px;margin-top:20px!important}
+ #app #dash section.panel>.acts:first-child h3{font-size:19px}
+ #app #out .outHead{padding:22px 18px}
+ #app .sar{padding:16px 16px 16px 20px}
+}
 </style>
 </head>
 <body data-state="splash">
@@ -968,6 +1086,7 @@ body:not([data-view=survei]) #app .hero{display:none}
 <div class="by">Prakarsa: <b>Iqbal Saffariz Santosa</b>, Program Doktor Kepemimpinan dan Inovasi Kebijakan, Sekolah Pascasarjana UGM, Versi: 1.0</div>
 </div>
 <div class="wheel" id="wheel2" aria-hidden="true"></div>
+<ol class="ghow" aria-label="Cara kerja"><li><b>01</b><strong>Pegawai mengisi survei</strong><span>Sekitar 5 menit, sekali setahun.</span></li><li><b>02</b><strong>Profil kebutuhan terbentuk</strong><span>Selisih harapan dan kondisi pada enam pilar.</span></li><li><b>03</b><strong>Naskah kebijakan diuji</strong><span>Indeks fit per pilar dan generasi.</span></li></ol>
 </div>
 </section>
 <section id="noaccess" class="gscreen" aria-labelledby="naH">
@@ -1219,23 +1338,23 @@ body:not([data-view=survei]) #app .hero{display:none}
 </div>
 </section>
 <section id="v-users" hidden>
-<div class="uhead"><h2>Users</h2><span class="small" id="uCount" aria-live="polite"></span></div>
+<div class="uhead"><h2>Pengguna</h2><span class="small" id="uCount" aria-live="polite"></span></div>
 <div class="card ucard">
 <form id="uAdd" class="uform" novalidate>
-<input id="uEmail" type="text" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Add by email (paste several at once)" aria-label="Email address, several allowed, separated by comma or space" aria-describedby="uHint">
-<select id="uRole" aria-label="Role"></select>
-<button type="submit" class="pri" id="uBtn">Add</button>
+<input id="uEmail" type="text" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tambah email (boleh beberapa)" aria-label="Alamat email, boleh beberapa, dipisah koma atau spasi" aria-describedby="uHint">
+<select id="uRole" aria-label="Peran"></select>
+<button type="submit" class="pri" id="uBtn">Tambah</button>
 <span id="uHint" class="vh"></span>
 </form>
 <div class="utool">
-<input id="uFilter" type="search" placeholder="Search name or email   ( / )" aria-label="Search by name or email" autocomplete="off">
-<div id="uChips" class="uchips" role="group" aria-label="Filter by role"></div>
+<input id="uFilter" type="search" placeholder="Cari nama atau email   ( / )" aria-label="Cari nama atau email" autocomplete="off">
+<div id="uChips" class="uchips" role="group" aria-label="Saring menurut peran"></div>
 </div>
 <div id="uList"></div>
-<nav id="uPager" class="upager" aria-label="User list pages" hidden></nav>
+<nav id="uPager" class="upager" aria-label="Halaman daftar pengguna" hidden></nav>
 </div>
-<div class="utoast" id="uToast" hidden role="status"><span id="uToastT"></span><button type="button" id="uUndo" hidden>Undo</button></div>
-<dialog id="uDlg" aria-labelledby="uDlgT"><form method="dialog"><h3 id="uDlgT"></h3><div id="uDlgB" style="margin:12px 0 18px"></div><div class="acts" style="justify-content:flex-end"><button type="button" id="uDlgNo">Cancel</button><button type="button" class="pri" id="uDlgOk">Confirm</button></div></form></dialog>
+<div class="utoast" id="uToast" hidden role="status"><span id="uToastT"></span><button type="button" id="uUndo" hidden>Batalkan</button></div>
+<dialog id="uDlg" aria-labelledby="uDlgT"><form method="dialog"><h3 id="uDlgT"></h3><div id="uDlgB" style="margin:12px 0 18px"></div><div class="acts" style="justify-content:flex-end"><button type="button" id="uDlgNo">Batal</button><button type="button" class="pri" id="uDlgOk">Konfirmasi</button></div></form></dialog>
 </section>
 </main>
 <footer><div class="fbar"><span>REDCO Engagement Fit, versi ujicoba untuk riset disertasi Iqbal Saffariz Santosa. Bukan layanan resmi pemerintah.</span><a href="#metode">Tentang metode</a></div></footer>
@@ -1418,7 +1537,7 @@ body:not([data-view=survei]) #app .hero{display:none}
     const u = fb.auth.currentUser, name = u.displayName || u.email, box = $$('acct');
     box.innerHTML = `<button type="button" class="acctbtn" id="acctBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="acctMenu" title="${esc(name)}"><span id="acctAv"></span><span class="aname">${esc(name.split(' ')[0])}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 <div class="acctmenu" id="acctMenu" role="menu" aria-labelledby="acctBtn" hidden><div class="ainfo"><span id="acctAv2"></span><div><b title="${esc(name)}">${esc(name)}</b><small title="${esc(u.email)}">${mailHtml(u.email)}</small><span class="arole">${esc(ROLE_LABEL[role] || '')}</span></div></div>
-${role === 'owner' || role === 'admin' ? '<a role="menuitem" href="#users" class="ph-only"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Users</a>' : ''}
+${role === 'owner' || role === 'admin' ? '<a role="menuitem" href="#users" class="ph-only"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Pengguna</a>' : ''}
 <button type="button" role="menuitem" class="aout" id="authOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Logout</span></button></div>`;
     $$('acctAv').replaceWith(avatar(u)); $$('acctAv2').replaceWith(avatar(u, true));
     const btn = $$('acctBtn'), menu = $$('acctMenu'), out = $$('authOut');
@@ -1523,7 +1642,7 @@ const WL = [['Sumber daya','kerja'],['Sumber daya','personal'],['Tata kelola','t
 document.querySelectorAll('.wheel').forEach(w => { const k = w.id === 'wheel2' ? '' : 'g'; w.innerHTML = WHEELSVG.replace(/id="(\w+)"/g, 'id="$1' + k + '"').replace(/url\(#(\w+)\)/g, 'url(#$1' + k + ')'); });
 })();
 
-const VIEWS = [['survei','Isi survei','Survei'],['profil','Profil pegawai','Profil'],['uji','Uji kebijakan','Uji'],['metode','Tentang metode','Metode'],['users','Users','Users']];
+const VIEWS = [['survei','Isi survei','Survei'],['profil','Profil pegawai','Profil'],['uji','Uji kebijakan','Uji'],['metode','Tentang metode','Metode'],['users','Pengguna','Pengguna']];
 let canUsers = false, ROLE = null;
 // Asisten AI: hanya Owner/Admin. Modul dimuat sesuai kebutuhan; Respondent tidak pernah mengunduhnya.
 const ASISTEN_URL = 'https://asisten.redco.biz.id';
@@ -2098,7 +2217,7 @@ function render(){
 <div style="display:flex;gap:14px;align-items:center;margin-top:12px"><span style="width:92px;font-size:13px">Sekarang</span>${bar(now, stat(now).k === 'G' ? 'var(--g)' : stat(now).k === 'Y' ? '#D9A21B' : 'var(--r)')}<b style="width:40px;text-align:right">${now}</b></div>
 <div style="display:flex;gap:14px;align-items:center;margin-top:8px"><span style="width:92px;font-size:13px">Setelah revisi</span>${bar(pj[gen] ?? 0, pst.k === 'G' ? 'var(--g)' : pst.k === 'Y' ? '#D9A21B' : 'var(--r)')}<b style="width:40px;text-align:right">${pj[gen] ?? '–'}</b></div>
 <p class="small" style="margin:10px 0 0">${already ? '' : `Target dihitung aplikasi: kenaikan cakupan paling kecil yang membuat indeks semua generasi mencapai ${TG}, dimulai dari pilar berbobot terbesar. `}Hasil per generasi setelah revisi: ${G.map(g => `Gen ${g} ${pj[g] ?? '–'}`).join(' · ')}. Ini proyeksi dengan rumus indeks yang sama; pastikan dengan menguji ulang naskah yang sudah direvisi.</p></div>`;
-  $('oSar').innerHTML = sar.map((c, k) => `<article class="sar" style="${c.wajib ? '' : 'border-left-color:var(--sky)'}"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px"><div style="font-weight:700;flex:1">${k + 1}. ${esc(c.langkah)}</div><span class="chip ${c.wajib ? 'cR' : 'cN'}" style="white-space:nowrap;flex:none">${c.wajib ? 'Wajib untuk hijau' : 'Opsional'}</span></div><div class="small" style="margin-top:6px">Pilar ${esc(c.pilar)} ${esc(P.find(p => p.no === c.pilar).s || '')} · cakupan <b>${c.dari} → ${c.wajib ? 'minimal ' : ''}${c.ke}</b> · +${c.naik} poin indeks · sasaran ${esc((c.generasi || []).join(', ') || 'semua')}</div>${c.rumusan ? `<div class="rum"><b style="font-size:13px;letter-spacing:.04em">USULAN RUMUSAN</b><br>${esc(c.rumusan)}</div>` : c.generik ? `<div class="rum">Portal belum memberi rumusan untuk pilar ini. Uji ulang atau susun pasal yang menjawab: ${esc(P.find(p => p.no === c.pilar).d)}</div>` : ''}</article>`).join('');
+  $('oSar').innerHTML = sar.map((c, k) => `<article class="sar" style="${c.wajib ? '' : 'border-left-color:var(--sky)'}"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px"><div style="font-weight:700;flex:1">${k + 1}. ${esc(c.langkah)}</div><span class="chip ${c.wajib ? 'cR' : 'cN'}" style="white-space:nowrap;flex:none">${c.wajib ? 'Wajib untuk hijau' : 'Opsional'}</span></div><div class="small" style="margin-top:6px">Pilar ${esc(c.pilar)} ${esc(P.find(p => p.no === c.pilar).s || '')} · cakupan <b>${c.dari} → ${c.wajib ? 'minimal ' : ''}${c.ke}</b> · +${c.naik} poin indeks · sasaran ${esc((c.generasi || []).join(', ') || 'semua')}</div>${c.rumusan ? `<details class="rumd"${k === 0 ? ' open' : ''}><summary>Usulan rumusan pasal</summary><div class="rum">${esc(c.rumusan)}</div></details>` : c.generik ? `<div class="rum">Portal belum memberi rumusan untuk pilar ini. Uji ulang atau susun pasal yang menjawab: ${esc(P.find(p => p.no === c.pilar).d)}</div>` : ''}</article>`).join('');
   const pl = R.pilot;
   $('oPilot').innerHTML = pl && pl.ciri?.length ? `<h3 style="margin-top:30px">Karakteristik instansi pilot yang disarankan</h3><p class="small" style="margin:4px 0 0">Instansi yang memenuhi ciri berikut paling layak menjadi lokasi uji coba kebijakan ini. Ukuran adalah usulan untuk dicek tim, bukan ambang baku.</p><div class="pilot">${pl.ringkas ? `<p style="margin:0;font-size:17px;font-weight:500">${esc(pl.ringkas)}</p>` : ''}<div class="crit">${pl.ciri.map((c, k) => `<div><div style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:13px">${String.fromCharCode(65 + k)}</span><b>${esc(c.ciri)}</b></div><div class="small" style="margin-top:8px">${esc(c.alasan)}</div>${c.ukuran ? `<div style="margin-top:10px;font-size:13px;background:rgba(236,240,255,.8);border-radius:10px;padding:7px 10px"><b style="font-weight:500">Ukuran:</b> ${esc(c.ukuran)}</div>` : ''}</div>`).join('')}</div>${pl.hindari?.length ? `<p style="margin:16px 0 0;font-weight:700">Kurang cocok sebagai lokasi pilot</p><div class="crit">${pl.hindari.map(c => `<div class="no"><b>${esc(c.ciri)}</b><div class="small" style="margin-top:6px">${esc(c.alasan)}</div></div>`).join('')}</div>` : ''}</div>` : '';
   $('oGen').innerHTML = G.map(k => { const v = I[k]; if (v == null) return `<div class="gc"><span>Gen ${k}</span><span class="chip cN">data kurang</span></div>`; const s = stat(v); return `<div class="gc"><span style="font-weight:500">Gen ${k}</span><span style="display:flex;gap:10px;align-items:center"><b style="font-size:22px">${v}</b><span class="chip c${s.k}">${s.s}</span></span></div>`; }).join('');
@@ -2224,12 +2343,12 @@ $('mtBody').innerHTML = P.map(p => { const m = MAP[p.no]; return `<tr><td><b>${p
 
 // ---------- users (UI Inggris; hanya Owner dan Admin) ----------
 {
-const RL = {owner: 'Owner', admin: 'Admin', respondent: 'Respondent'};
+const RL = {owner: 'Owner', admin: 'Admin', respondent: 'Responden'};
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const UPAGE = 10, UCOL = ['#25317A', '#B9701A', '#1F7A5C', '#7A2E6E', '#2F6DA8'], ORD = {owner: 0, admin: 1, respondent: 2};
 let U = null, UL = null, ustop = null, meMail = '', uPage = 1, uRole = '', uFlash = new Set(), uNoteT = 0, uUndoFn = null;
-const fmtD = d => d ? d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}) : '';
-const uErr = e => e?.code === 'permission-denied' ? 'You do not have permission for this action.' : (e?.message || 'Something went wrong. Try again.');
+const fmtD = d => d ? d.toLocaleDateString('id-ID', {day: 'numeric', month: 'short', year: 'numeric'}) : '';
+const uErr = e => e?.code === 'permission-denied' ? 'Anda tidak punya izin untuk tindakan ini.' : (e?.message || 'Terjadi kesalahan. Coba lagi.');
 const grantable = () => ROLE === 'owner' ? ['respondent', 'admin', 'owner'] : ['respondent'];
 const canDelete = r => r.email !== meMail && (ROLE === 'owner' || (ROLE === 'admin' && r.role === 'respondent'));
 const canChange = r => ROLE === 'owner' && r.email !== meMail;
@@ -2252,7 +2371,7 @@ function uNote(msg, kind, undo) {
 }
 $('uUndo').addEventListener('click', async () => {
   const fn = uUndoFn; $('uToast').hidden = true; uUndoFn = null; if (!fn) return;
-  try { await fn(); uNote('Restored.'); } catch (x) { uNote(uErr(x), 'err'); }
+  try { await fn(); uNote('Dipulihkan.'); } catch (x) { uNote(uErr(x), 'err'); }
 });
 
 const store = () => { try { sessionStorage.setItem('redco.uf', JSON.stringify({q: $('uFilter').value, r: uRole})); } catch (e) {} };
@@ -2265,26 +2384,26 @@ function uRows() {
 }
 function uRowHtml(r) {
   const short = r.addedBy ? r.addedBy.split('@')[0] : '';
-  const meta = [r.addedAt ? esc(fmtD(r.addedAt)) : '', short ? `by <span title="${esc(r.addedBy)}">${esc(short)}</span>` : ''].filter(Boolean).join(' · ');
+  const meta = [r.addedAt ? esc(fmtD(r.addedAt)) : '', short ? `oleh <span title="${esc(r.addedBy)}">${esc(short)}</span>` : ''].filter(Boolean).join(' · ');
   const you = r.email === meMail ? ' <span class="small">(you)</span>' : '';
   const line2 = (r.nama ? uMail(r.email) : '') + (meta ? `<span class="umeta">${r.nama ? ' · ' : ''}${meta}</span>` : '');
   const role = canChange(r)
-    ? `<span class="rwrap rp-${r.role}"><select data-a="role" data-e="${esc(r.email)}" aria-label="Role of ${esc(r.email)}">${grantable().map(x => `<option value="${x}"${x === r.role ? ' selected' : ''}>${RL[x]}</option>`).join('')}</select></span>`
+    ? `<span class="rwrap rp-${r.role}"><select data-a="role" data-e="${esc(r.email)}" aria-label="Peran ${esc(r.email)}">${grantable().map(x => `<option value="${x}"${x === r.role ? ' selected' : ''}>${RL[x]}</option>`).join('')}</select></span>`
     : `<span class="rpill rp-${r.role}">${RL[r.role]}</span>`;
   const act = canDelete(r)
-    ? `<button type="button" class="uico dng" data-a="del" data-e="${esc(r.email)}" aria-label="Delete ${esc(r.email)}" title="Delete">${TRASH}</button>`
-    : `<button type="button" class="uico" disabled aria-label="${r.email === meMail ? 'You cannot change your own account' : 'You cannot delete this user'}" title="${r.email === meMail ? 'Your own account is locked' : 'Not allowed for your role'}">${LOCK}</button>`;
+    ? `<button type="button" class="uico dng" data-a="del" data-e="${esc(r.email)}" aria-label="Hapus ${esc(r.email)}" title="Hapus">${TRASH}</button>`
+    : `<button type="button" class="uico" disabled aria-label="${r.email === meMail ? 'Akun Anda sendiri tidak dapat diubah' : 'Pengguna ini tidak dapat Anda hapus'}" title="${r.email === meMail ? 'Akun Anda sendiri terkunci' : 'Tidak diizinkan untuk peran Anda'}">${LOCK}</button>`;
   return `<div class="urow" data-e="${esc(r.email)}">${uAv(r)}<div class="em">${r.nama ? esc(r.nama) : uMail(r.email)}${you}${line2 ? `<small>${line2}</small>` : ''}</div>${role}${act}</div>`;
 }
 function uChips() {
   const n = {'': UL.length, owner: 0, admin: 0, respondent: 0}; UL.forEach(r => n[r.role]++);
-  $('uChips').innerHTML = [['', 'All'], ['owner', 'Owner'], ['admin', 'Admin'], ['respondent', 'Respondent']].map(([k, l]) => `<button type="button" class="uchip" data-r="${k}" aria-pressed="${uRole === k}">${l}<i>${n[k]}</i></button>`).join('');
+  $('uChips').innerHTML = [['', 'Semua'], ['owner', 'Owner'], ['admin', 'Admin'], ['respondent', 'Responden']].map(([k, l]) => `<button type="button" class="uchip" data-r="${k}" aria-pressed="${uRole === k}">${l}<i>${n[k]}</i></button>`).join('');
 }
 function uPagerHtml(rows, from, shown, pages) {
   const set = [...new Set([1, uPage - 1, uPage, uPage + 1, pages])].filter(n => n >= 1 && n <= pages).sort((a, b) => a - b);
   let nums = '', last = 0;
-  for (const n of set) { if (n - last > 1) nums += '<span class="gap" aria-hidden="true">…</span>'; nums += `<button type="button" data-p="${n}"${n === uPage ? ' aria-current="page"' : ''} aria-label="Page ${n}">${n}</button>`; last = n; }
-  return `<span>Showing <b>${from + 1}–${from + shown}</b> of <b>${rows}</b></span>` + (pages > 1 ? `<span class="pg"><button type="button" data-p="${uPage - 1}" aria-label="Previous page"${uPage <= 1 ? ' disabled' : ''}>‹</button>${nums}<button type="button" data-p="${uPage + 1}" aria-label="Next page"${uPage >= pages ? ' disabled' : ''}>›</button></span>` : '');
+  for (const n of set) { if (n - last > 1) nums += '<span class="gap" aria-hidden="true">…</span>'; nums += `<button type="button" data-p="${n}"${n === uPage ? ' aria-current="page"' : ''} aria-label="Halaman ${n}">${n}</button>`; last = n; }
+  return `<span>Menampilkan <b>${from + 1}–${from + shown}</b> dari <b>${rows}</b></span>` + (pages > 1 ? `<span class="pg"><button type="button" data-p="${uPage - 1}" aria-label="Halaman sebelumnya"${uPage <= 1 ? ' disabled' : ''}>‹</button>${nums}<button type="button" data-p="${uPage + 1}" aria-label="Halaman berikutnya"${uPage >= pages ? ' disabled' : ''}>›</button></span>` : '');
 }
 function drawUsers() {
   if (!UL) { $('uList').innerHTML = Array.from({length: 5}, () => '<div class="urow sk" aria-hidden="true"><span class="avatar"></span><div class="em"><i></i><i></i></div></div>').join(''); $('uCount').textContent = ''; return; }
@@ -2296,8 +2415,8 @@ function drawUsers() {
   const pages = Math.max(1, Math.ceil(rows.length / UPAGE));
   uPage = Math.min(Math.max(1, uPage), pages);
   const from = (uPage - 1) * UPAGE, show = rows.slice(from, from + UPAGE);
-  $('uCount').textContent = rows.length === UL.length ? `${UL.length} user${UL.length === 1 ? '' : 's'}` : `${rows.length} of ${UL.length} users`;
-  $('uList').innerHTML = show.length ? show.map(uRowHtml).join('') : `<div class="uempty">${UL.length ? 'No users match your search or filter.<br><button type="button" id="uClear">Clear filters</button>' : 'No users yet. Add the first one above.'}</div>`;
+  $('uCount').textContent = rows.length === UL.length ? `${UL.length} pengguna` : `${rows.length} dari ${UL.length} pengguna`;
+  $('uList').innerHTML = show.length ? show.map(uRowHtml).join('') : `<div class="uempty">${UL.length ? 'Tidak ada pengguna yang cocok dengan pencarian atau saringan.<br><button type="button" id="uClear">Hapus saringan</button>' : 'Belum ada pengguna. Tambahkan yang pertama di atas.'}</div>`;
   const pg = $('uPager'); pg.hidden = !rows.length;
   if (rows.length) pg.innerHTML = uPagerHtml(rows.length, from, show.length, pages);
   if (flashE.length) {
@@ -2316,7 +2435,7 @@ window.renderUsers = async function () {
     meMail = U.me(); restore();
     $('uRole').innerHTML = grantable().map(r => `<option value="${r}">${RL[r]}</option>`).join('');
     $('uRole').hidden = grantable().length === 1;
-    $('uHint').textContent = ROLE === 'owner' ? 'Must be Google accounts. Owners can grant any role.' : 'Must be Google accounts. Admins can add Respondents; only an Owner can grant Admin or Owner.';
+    $('uHint').textContent = ROLE === 'owner' ? 'Harus akun Google. Owner dapat memberi peran apa pun.' : 'Harus akun Google. Admin dapat menambah Responden; hanya Owner yang dapat memberi peran Admin atau Owner.';
     $('uEmail').title = $('uHint').textContent;
     drawUsers();
     ustop = U.watch(list => { UL = list; drawUsers(); }, e => { $('uList').innerHTML = `<div class="err">${esc(uErr(e))}</div>`; });
@@ -2345,7 +2464,7 @@ $('uEmail').addEventListener('paste', e => {
 $('uAdd').addEventListener('submit', async e => {
   e.preventDefault();
   const raw = $('uEmail').value.split(/[\s,;]+/).map(x => x.trim().toLowerCase()).filter(Boolean);
-  if (!raw.length) { uNote('Enter an email address.', 'err'); $('uEmail').focus(); return; }
+  if (!raw.length) { uNote('Masukkan alamat email.', 'err'); $('uEmail').focus(); return; }
   const role = $('uRole').value, seen = new Set(), ok = [], dup = [], bad = [];
   for (const em of raw) { if (!EMAIL_RE.test(em)) bad.push(em); else if (seen.has(em) || UL?.some(r => r.email === em)) dup.push(em); else { seen.add(em); ok.push(em); } }
   const b = $('uBtn'); b.disabled = true;
@@ -2355,8 +2474,8 @@ $('uAdd').addEventListener('submit', async e => {
   added.forEach(x => uFlash.add(x));
   if (added.length) { $('uFilter').value = ''; uRole = ''; store(); setTimeout(() => uFlash.clear(), 6000); if (UL) drawUsers(); }
   $('uEmail').value = bad.join(' '); $('uEmail').focus();
-  const parts = [added.length && `${added.length} added as ${RL[role]}`, dup.length && `${dup.length} already in the list`, bad.length && `${bad.length} not a valid email`, failed.length && uErr(failed[0].reason)].filter(Boolean);
-  uNote(parts.join(' · ') || 'Nothing to add.', added.length && !bad.length && !failed.length ? '' : 'err');
+  const parts = [added.length && `${added.length} ditambahkan sebagai ${RL[role]}`, dup.length && `${dup.length} sudah ada di daftar`, bad.length && `${bad.length} bukan email yang valid`, failed.length && uErr(failed[0].reason)].filter(Boolean);
+  uNote(parts.join(' · ') || 'Tidak ada yang ditambahkan.', added.length && !bad.length && !failed.length ? '' : 'err');
 });
 
 // Ubah peran lewat pill (Undo untuk yang aman, dialog untuk yang berisiko).
@@ -2365,16 +2484,16 @@ $('uList').addEventListener('change', e => {
   const r = UL?.find(x => x.email === sel.dataset.e); const to = sel.value; if (!r || to === r.role) return;
   const from = r.role, doIt = () => U.setRole(r.email, from, to);
   const risky = to === 'owner' || from === 'owner' || (from === 'admin' && to === 'respondent');
-  if (!risky) { U.setRole(r.email, from, to).then(() => uNote(`${r.email} is now ${RL[to]}.`, '', () => U.setRole(r.email, to, from)), x => { uNote(uErr(x), 'err'); drawUsers(); }); return; }
-  const warn = to === 'owner' ? 'An Owner can manage all users and roles.' : from === 'owner' ? 'They will lose Owner rights.' : 'They will lose access to manage the survey.';
-  uDialog('Change role?', `<p style="margin:0"><b>${esc(r.email)}</b> will change from ${RL[from]} to <b>${RL[to]}</b>. ${warn}</p>`, 'Change role', doIt, () => drawUsers());
+  if (!risky) { U.setRole(r.email, from, to).then(() => uNote(`${r.email} kini ${RL[to]}.`, '', () => U.setRole(r.email, to, from)), x => { uNote(uErr(x), 'err'); drawUsers(); }); return; }
+  const warn = to === 'owner' ? 'Owner dapat mengelola semua pengguna dan peran.' : from === 'owner' ? 'Hak Owner akan dicabut.' : 'Akses untuk mengelola survei akan dicabut.';
+  uDialog('Ubah peran?', `<p style="margin:0"><b>${esc(r.email)}</b> akan berubah dari ${RL[from]} menjadi <b>${RL[to]}</b>. ${warn}</p>`, 'Ubah peran', doIt, () => drawUsers());
 });
 // Hapus: respondent langsung (Undo); Owner/Admin lewat konfirmasi.
 $('uList').addEventListener('click', e => {
   const b = e.target.closest('button[data-a=del]'); if (!b) return;
   const r = UL?.find(x => x.email === b.dataset.e); if (!r) return;
-  if (r.role !== 'respondent') { uDialog('Delete user?', `<p style="margin:0"><b>${esc(r.email)}</b> (${RL[r.role]}) will lose access immediately.</p>`, 'Delete', () => U.remove(r.email, r.role)); return; }
-  U.remove(r.email, r.role).then(() => uNote(`${r.email} was deleted. Submitted answers are kept.`, '', () => U.restore(r)), x => uNote(uErr(x), 'err'));
+  if (r.role !== 'respondent') { uDialog('Hapus pengguna?', `<p style="margin:0"><b>${esc(r.email)}</b> (${RL[r.role]}) langsung kehilangan akses.</p>`, 'Hapus', () => U.remove(r.email, r.role)); return; }
+  U.remove(r.email, r.role).then(() => uNote(`${r.email} dihapus. Jawaban yang sudah dikirim tetap tersimpan.`, '', () => U.restore(r)), x => uNote(uErr(x), 'err'));
 });
 
 function uDialog(title, bodyHtml, okText, onOk, onCancel) {
@@ -2442,6 +2561,24 @@ function refresh(){ const v = location.hash.slice(1); if (v === 'profil') render
   addEventListener('resize', () => place(false));
   if (document.fonts) document.fonts.ready.then(() => place(false));
   place(false);
+})();
+// Tampilan saja: baris "lompat ke bagian" untuk halaman panjang (dasbor dan hasil uji).
+(() => {
+  const mk = (after, items) => {
+    if (!after) return;
+    const n = document.createElement('nav'); n.className = 'jump'; n.setAttribute('aria-label', 'Lompat ke bagian');
+    n.innerHTML = '<span>Lompat ke</span>' + items.map(([id, t], i) => `<button type="button" data-to="${id}"><i>${String(i + 1).padStart(2, '0')}</i>${t}</button>`).join('');
+    n.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      let el = document.getElementById(b.dataset.to); if (!el) return;
+      el = el.closest('section.panel,.card,.gauge') || el;
+      const y = el.getBoundingClientRect().top + scrollY - (innerWidth <= 820 ? 84 : 96);
+      scrollTo({top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    });
+    after.after(n);
+  };
+  mk(document.getElementById('pfKpi'), [['acH', 'Prioritas tindakan'], ['rdH', 'Peta kebutuhan'], ['cmH', 'Unit kerja'], ['dbH', 'Harapan vs kondisi'], ['trH', 'Tren']]);
+  mk(document.querySelector('#out .outHead'), [['oG', 'Skor'], ['oPil', 'Cakupan pilar'], ['oGap', 'Celah naskah'], ['sarH', 'Saran penguatan'], ['oGen', 'Fit per generasi']]);
 })();
 </script>
 </body>
