@@ -1068,6 +1068,16 @@ body[data-state=login] #gate,body[data-state=noaccess] #gate{background:
  #app #out .outHead{padding:22px 18px}
  #app .sar{padding:16px 16px 16px 20px}
 }
+
+/* ---------- REFA di ponsel: lembar bawah, tidak menutupi seluruh layar ---------- */
+@media (max-width:640px){
+ body #askPanel:not(.max){top:auto!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;height:min(76dvh,640px)!important;border-radius:24px 24px 0 0;border:0;box-shadow:0 -18px 48px -12px rgba(15,20,51,.38);padding-bottom:env(safe-area-inset-bottom)}
+ body #askPanel.max{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+ body #askPanel:not(.max) .ask-head{position:relative;height:54px;padding-top:6px;border-radius:24px 24px 0 0}
+ body #askPanel:not(.max) .ask-head::before{content:"";position:absolute;top:6px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:rgba(255,255,255,.35)}
+ body #askPanel .ask-head button{min-width:40px;min-height:40px}
+ body #askPanel .ask-hero{height:clamp(150px,40cqh,260px)}
+}
 </style>
 </head>
 <body data-state="splash">
@@ -2580,6 +2590,15 @@ function refresh(){ const v = location.hash.slice(1); if (v === 'profil') render
   mk(document.getElementById('pfKpi'), [['acH', 'Prioritas tindakan'], ['rdH', 'Peta kebutuhan'], ['cmH', 'Unit kerja'], ['dbH', 'Harapan vs kondisi'], ['trH', 'Tren']]);
   mk(document.querySelector('#out .outHead'), [['oG', 'Skor'], ['oPil', 'Cakupan pilar'], ['oGap', 'Celah naskah'], ['sarH', 'Saran penguatan'], ['oGen', 'Fit per generasi']]);
 })();
+// Tampilan saja: di ponsel, ketuk di luar lembar REFA untuk mengecilkannya (percakapan tetap tersimpan).
+document.addEventListener('pointerdown', e => {
+  if (innerWidth > 640) return;
+  const p = document.getElementById('askPanel');
+  if (!p || p.hidden || p.classList.contains('max') || p.contains(e.target)) return;
+  const fab = document.getElementById('askBtn'); if (fab && fab.contains(e.target)) return;
+  const min = p.querySelector('button[aria-label="Kecilkan ke tombol REFA"]');
+  if (min) { e.preventDefault(); min.click(); }
+}, true);
 </script>
 </body>
 </html>
