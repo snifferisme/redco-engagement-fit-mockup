@@ -1,7 +1,7 @@
 # REDCO Engagement Fit: PWA, login gate, logout, and Users management
 
 Status: draft for approval. Date: 2026-12-19.
-Mockup reference: `alur-dan-menu-pengguna-v2.html` (in the brainstorm session folder; screens: splash, login, account menu with Logout, Users table desktop and phone).
+Mockup references (in `docs/superpowers/specs/mockups/`): `pwa-login-users-mockup.html` (splash, login, account menu, Users) and `workspace-layout-mockup.html` (final laptop and phone layout, with Google photo).
 
 ## 1. Intent and why
 
@@ -16,6 +16,7 @@ Today the page is a single `index.html` on GitHub Pages (`redco.biz.id`) with Fi
 3. **Login gate (decided: option A):** a signed-out visitor sees only the splash, then a login page (logo, one sentence about the research, "Masuk dengan Google"). No survey or dashboard content is shown before login.
 4. **Splash screen:** an in-app splash (brand symbol on nila background) shown while the Firebase session resolves, about 1 second minimum so it does not flash. On Android the install splash comes from the manifest icon and colors.
 5. **Logout:** an account menu (avatar, name, email, role) with a **Logout** item. Logout signs out and returns to the login page.
+5b. **Google profile photo:** the account button (top right) and the top of the account menu show the signed-in user's Google photo (`user.photoURL` from Firebase Auth), round, with name, email and role. If the account has no photo or the image fails to load, show the initials on a nila circle instead. Load the image with `referrerpolicy="no-referrer"` and a small size suffix so Google's image host does not block or oversize it. The photo is only ever the current user's own. The Users table shows no photos, because other users' photos are not available without them signing in, and nothing is stored in Firestore for this.
 6. **Users management (new tab "Users", English UI):** visible only to Owner and Admin. Add, list, change role, and delete emails.
    - Roles: **Owner** (stored as `admins/{email}` with `role: "owner"`), **Admin** (`admins/{email}` with `role: "admin"`), **Respondent** (`invited/{email}`).
    - Owner manages everyone. Admin manages Respondents only.
@@ -62,7 +63,9 @@ Trade-off: the file grows and stays one large file, but the survey and dashboard
 
 **C. Users management through Cloud Functions with custom claims.** Stronger server-side control, but it needs the paid Blaze plan and a separate deploy flow.
 
-**Decision:** A for the app. For Users management, rules-based client writes (not C) because Firestore rules can already enforce every permission needed here on the Spark plan.
+**Also considered later: rewrite in React + TypeScript + Vite + Tailwind + shadcn/ui + Workbox** (proposed by a third party). Rejected by the user: the app stays one `index.html`. A rewrite means re-implementing the survey, dashboard and policy analysis and adding a build and deploy pipeline.
+
+**Decision (confirmed by the user):** A for the app. For Users management, rules-based client writes (not C) because Firestore rules can already enforce every permission needed here on the Spark plan.
 
 ## 7. Design
 
@@ -147,7 +150,14 @@ Effects: a Respondent can read only their own `invited` document (needed for the
 
 ### 7.6 Look
 
-Replace the CSS color variables (`--navy`, `--or`, `--sky`, `--s1..`, `--t1`, `--t2` etc.) with brand values, load Bricolage Grotesque and Plus Jakarta Sans instead of Ubuntu, and use the kit logos. The state colors for the dashboard (green, yellow, red for gap levels) keep their meaning. Check contrast after the swap.
+Layout reference: `docs/superpowers/specs/mockups/workspace-layout-mockup.html` (laptop and phone). Style name: research workspace, light and calm, with soft glass used only as an accent. This is the approved direction. A European-dissertation style (serif, paper background) was mocked up and dropped; do not use it.
+
+- **Palette:** primary nila `#25317A` (hover `#34439C`), accent kunyit `#EE9B25`, background `#F5F7FC`, text `#151C40`, secondary text `#4D5679`, success `#1E7A55`, warning `#A4570F`, danger `#B3261E`. Replace the current CSS variables (`--navy`, `--or`, `--sky`, `--s1..`, `--t1`, `--t2` and similar) with these. Dashboard state colors keep their meaning (green, yellow/amber, red for gap levels). Check text contrast after the swap.
+- **Type:** Bricolage Grotesque for headings and numbers, Plus Jakarta Sans for body, instead of Ubuntu. Use the kit logos.
+- **Cards and shape:** white cards with a thin border, radius about 14 to 20 px, light shadow. Glass (blur) only on the header and the bottom navigation. Few gradients, little motion; honor `prefers-reduced-motion`.
+- **Laptop (from about 900 px):** left sidebar (logo, Survey, Profile, Policy test, Method, and an "Admin" group with Users for Owner and Admin), header (page title, year and group chips, account button with Google photo), main content, and a right insight panel.
+- **Phone:** compact header with logo and account button, bottom navigation with four items (Survey, Profile, Policy test, Method), stacked cards, the survey as one question per screen with progress and a sticky Back/Next bar. Users is opened from the account menu so the bottom bar stays at four.
+- **Existing content:** the survey questions, the charts and the policy-test screen keep their logic. Only their container, colors and fonts follow this style. Where an existing screen does not fit the new layout cleanly, the builder adapts it and notes the call.
 
 ## 8. Acceptance (test with three accounts, as in the earlier login test)
 

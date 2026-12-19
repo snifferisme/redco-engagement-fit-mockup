@@ -1,0 +1,158 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+.ws{--p:#25317A;--ph:#34439C;--a:#EE9B25;--bg:#F5F7FC;--tx:#151C40;--t2:#4D5679;--ok:#1E7A55;--wn:#A4570F;--dg:#B3261E;--bd:#E3E8F4;font-family:'Plus Jakarta Sans',sans-serif;color:var(--tx)}
+.ws .t{font-family:'Bricolage Grotesque',sans-serif;font-weight:700}
+.ws .cap{font-size:13px;font-weight:600;color:#555;margin:0 0 8px}
+.ws .row{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start;margin:14px 0 34px}
+/* laptop */
+.lap{width:980px;border-radius:14px;border:1px solid #cfd5e6;overflow:hidden;background:var(--bg);display:flex;height:560px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.side{width:196px;background:var(--p);color:#fff;padding:16px 12px;display:flex;flex-direction:column;gap:4px;flex-shrink:0}
+.side img{height:26px;margin:2px 6px 16px;align-self:flex-start}
+.nv{padding:10px 12px;border-radius:12px;font-size:13px;font-weight:500;color:#dfe3fb;display:flex;gap:10px;align-items:center}
+.nv i{width:14px;height:14px;border-radius:4px;border:2px solid currentColor;display:inline-block;opacity:.85}
+.nv.on{background:rgba(255,255,255,.16);color:#fff;font-weight:700}
+.nv.on i{background:var(--a);border-color:var(--a)}
+.sep{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#aab2ea;padding:14px 12px 4px}
+.badge{margin-left:auto;font-size:9px;background:var(--a);color:#2b1a00;border-radius:8px;padding:2px 6px;font-weight:700}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.hdr{background:rgba(255,255,255,.75);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd);padding:11px 20px;display:flex;align-items:center;justify-content:space-between}
+.hdr h1{font-size:18px;margin:0}
+.chip{font-size:11px;background:#fff;border:1px solid var(--bd);border-radius:20px;padding:4px 10px;color:var(--t2);margin-right:8px}
+.acct{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;background:#fff;border:1px solid var(--bd);border-radius:22px;padding:4px 10px 4px 4px;position:relative}
+.acct i{width:24px;height:24px;border-radius:50%;background:var(--p);color:#fff;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:11px}
+.menu{position:absolute;right:0;top:36px;background:#fff;border:1px solid var(--bd);border-radius:14px;box-shadow:0 10px 26px rgba(21,28,64,.18);width:190px;font-size:12px;font-weight:500;z-index:3;text-align:left}
+.menu div{padding:10px 14px;border-bottom:1px solid #eef0f7}.menu div:last-child{border:0;color:var(--dg);font-weight:700}
+.menu small{display:block;color:var(--t2);font-weight:400}
+.content{flex:1;display:flex;gap:16px;padding:16px 20px;overflow:hidden}
+.col{flex:1;display:flex;flex-direction:column;gap:12px;min-width:0}
+.insight{width:210px;display:flex;flex-direction:column;gap:12px;flex-shrink:0}
+.card{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:14px;box-shadow:0 1px 3px rgba(21,28,64,.06)}
+.card h3{margin:0 0 8px;font-size:13px;font-family:'Bricolage Grotesque',sans-serif}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi small{font-size:11px;color:var(--t2);display:block}.kpi b{font-size:24px;font-family:'Bricolage Grotesque',sans-serif;color:var(--p)}
+.bar{display:flex;align-items:center;gap:8px;font-size:11px;margin:7px 0;color:var(--t2)}
+.bar span.l{width:120px;flex-shrink:0}.bar .tr{flex:1;height:9px;background:#edf0f9;border-radius:6px;overflow:hidden}.bar .tr i{display:block;height:100%;border-radius:6px}
+.bar em{font-style:normal;width:30px;text-align:right;font-weight:700;color:var(--tx)}
+.ins{border-left:4px solid var(--a);background:#fff8ec;border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.5}
+.ins b{display:block;margin-bottom:2px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--wn)}
+.btn{background:var(--a);color:#2b1a00;font-weight:700;border-radius:12px;padding:9px 14px;font-size:12px;display:inline-block}
+.btn.p{background:var(--p);color:#fff}
+.pill{padding:3px 9px;border-radius:12px;font-size:10px;font-weight:700}
+.p-own{background:#fde8c4;color:#7a4a00}.p-adm{background:#dfe4fb;color:var(--p)}.p-res{background:#e1f3e8;color:var(--ok)}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}.tbl th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--t2);padding:7px 8px;border-bottom:1px solid var(--bd)}
+.tbl td{padding:9px 8px;border-bottom:1px solid #eef0f7}
+.act{color:var(--p);font-weight:700;margin-right:10px}.act.del{color:var(--dg)}.dis{color:#b5bbd4}
+.inp{flex:1;border:1px solid #cfd5e6;border-radius:10px;padding:8px 11px;font-size:12px;color:#8a92b5;background:#fff}
+.sel{border:1px solid #cfd5e6;border-radius:10px;padding:8px 11px;font-size:12px;background:#fff}
+.form{display:flex;gap:8px;align-items:center}
+.note{font-size:11px;color:var(--t2);background:#f1f4fb;border-radius:8px;padding:7px 10px;margin-top:8px}
+/* phone */
+.ph{width:272px;height:540px;border-radius:30px;border:8px solid #1b1f3a;overflow:hidden;position:relative;background:var(--bg);display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.ph .hd{background:rgba(255,255,255,.8);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd);padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
+.ph .hd img{height:20px}.ph .hd .acct{font-size:11px;padding:3px 8px 3px 3px}.ph .hd .acct i{width:20px;height:20px;font-size:10px}
+.ph .bd{flex:1;padding:12px;overflow:hidden;display:flex;flex-direction:column;gap:10px}
+.bn{display:flex;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-top:1px solid var(--bd);padding:6px 4px 10px}
+.bn div{flex:1;text-align:center;font-size:9.5px;font-weight:600;color:var(--t2);display:flex;flex-direction:column;align-items:center;gap:3px}
+.bn i{width:18px;height:18px;border-radius:6px;border:2px solid currentColor}
+.bn .on{color:var(--p)}.bn .on i{background:var(--a);border-color:var(--a)}
+.prog{height:6px;border-radius:4px;background:#e3e8f4;overflow:hidden}.prog i{display:block;width:38%;height:100%;background:var(--a)}
+.scale{display:flex;flex-direction:column;gap:7px}
+.scale div{border:1.5px solid var(--bd);background:#fff;border-radius:12px;padding:11px 12px;font-size:12px;display:flex;justify-content:space-between}
+.scale div.sel2{border-color:var(--p);background:#eef0fb;font-weight:700;color:var(--p)}
+.sticky{margin-top:auto;display:flex;gap:8px}.sticky .btn{flex:1;text-align:center}
+.mnote{font-size:11px;color:#777;margin-top:-4px}
+.acct i.pic,.menu .pic{background:radial-gradient(circle at 50% 36%,#f0c7a3 0 21%,transparent 22%),radial-gradient(ellipse at 50% 102%,#3b6ea8 0 40%,transparent 41%),linear-gradient(#cfe3f5,#e6eef9);color:transparent;border:1px solid #d5ddef}
+.menu .pic{width:38px;height:38px;border-radius:50%;flex-shrink:0;display:inline-block}
+.legend{display:flex;gap:22px;align-items:center;background:#fff;border:1px solid #e3e8f4;border-radius:12px;padding:10px 14px;font-size:12px;margin:6px 0 4px;flex-wrap:wrap}
+.legend .acct{pointer-events:none}
+</style>
+
+<div class="ws">
+<h2>Mockup arah "Research Workspace": laptop dan HP</h2>
+<p class="subtitle">Palet dari usulan (nila #25317A, kunyit #EE9B25, latar #F5F7FC). Kartu putih bergaris tipis, kaca tipis hanya di header dan navigasi bawah. Angka di grafik hanya contoh.</p>
+
+<div class="legend"><span><b>Foto akun Google</b> di pojok kanan atas dan di menu akun:</span>
+<span class="acct"><i class="pic"></i>Rina ▾</span>
+<span>Kalau akun tidak punya foto atau gagal dimuat, tampil inisial:</span>
+<span class="acct"><i>RS</i>Rina ▾</span></div>
+<h3>Laptop: sidebar, header, konten, panel insight</h3>
+<div class="row">
+  <div>
+  <p class="cap">Profil pegawai (dasbor), peran Responden/Admin</p>
+  <div class="lap">
+    <div class="side"><img src="redco-logo-latar-gelap.svg">
+      <div class="nv"><i></i>Survei</div><div class="nv on"><i></i>Profil</div><div class="nv"><i></i>Uji Kebijakan</div><div class="nv"><i></i>Metode</div>
+      <div class="sep">Admin</div><div class="nv"><i></i>Users<span class="badge">ADMIN</span></div></div>
+    <div class="main">
+      <div class="hdr"><h1 class="t">Profil pegawai</h1><div style="display:flex;align-items:center"><span class="chip">Survei 2026</span><span class="chip">Kemenag · Gen Y</span>
+        <span class="acct"><i class="pic"></i>Rina ▾<div class="menu"><div style="display:flex;gap:10px;align-items:center"><i class="pic"></i><span>Rina Sari<small>rina@example.com · Admin</small></span></div><div>Logout</div></div></span></div></div>
+      <div class="content"><div class="col">
+        <div class="kpis"><div class="card kpi"><small>Responden</small><b>128</b></div><div class="card kpi"><small>Indeks fit</small><b>72</b></div><div class="card kpi"><small>Partisipasi</small><b>41%</b></div></div>
+        <div class="card"><h3>Selisih harapan dan kondisi per pilar</h3>
+          <div class="bar"><span class="l">I Sumber daya kerja</span><div class="tr"><i style="width:30%;background:var(--ok)"></i></div><em>0,6</em></div>
+          <div class="bar"><span class="l">II Sumber daya personal</span><div class="tr"><i style="width:45%;background:var(--a)"></i></div><em>0,9</em></div>
+          <div class="bar"><span class="l">III Tata kelola tuntutan</span><div class="tr"><i style="width:78%;background:var(--dg)"></i></div><em>1,6</em></div>
+          <div class="bar"><span class="l">IV Relasi lintas generasi</span><div class="tr"><i style="width:60%;background:var(--wn)"></i></div><em>1,2</em></div>
+          <div class="bar"><span class="l">V Perlindungan, pemulihan</span><div class="tr"><i style="width:40%;background:var(--a)"></i></div><em>0,8</em></div>
+          <div class="bar"><span class="l">VI Dukungan luar kerja</span><div class="tr"><i style="width:22%;background:var(--ok)"></i></div><em>0,4</em></div></div>
+      </div>
+      <div class="insight"><div class="card"><h3>Insight</h3><div class="ins"><b>Prioritas 1</b>Tata kelola tuntutan: selisih 1,6 (sangat tinggi).</div><div class="note">Kelompok kurang dari 5 responden disembunyikan.</div></div>
+        <div class="card"><h3>Tindakan</h3><span class="btn p">Unduh PDF</span></div></div></div>
+    </div></div></div>
+</div>
+
+<div class="row">
+  <div>
+  <p class="cap">Users (UI Inggris), hanya Owner dan Admin</p>
+  <div class="lap">
+    <div class="side"><img src="redco-logo-latar-gelap.svg">
+      <div class="nv"><i></i>Survei</div><div class="nv"><i></i>Profil</div><div class="nv"><i></i>Uji Kebijakan</div><div class="nv"><i></i>Metode</div>
+      <div class="sep">Admin</div><div class="nv on"><i></i>Users<span class="badge">OWNER</span></div></div>
+    <div class="main">
+      <div class="hdr"><h1 class="t">Users</h1><span class="acct"><i class="pic"></i>Owner ▾</span></div>
+      <div class="content"><div class="col" style="flex:1">
+        <div class="card"><h3>Add user</h3><div class="form"><div class="inp">email@gmail.com</div><div class="sel">Respondent ▾</div><span class="btn">+ Add</span></div>
+          <div class="note">Must be a Google account. Only an Owner can grant Admin or Owner.</div></div>
+        <div class="card"><h3>User list (5)</h3><table class="tbl"><tr><th>Email</th><th>Role</th><th>Actions</th></tr>
+          <tr><td>owner2@example.com</td><td><span class="pill p-own">Owner</span></td><td><span class="act">Change role</span><span class="act del">Delete</span></td></tr>
+          <tr><td>owner1@example.com (you)</td><td><span class="pill p-own">Owner</span></td><td><span class="act dis">Change role</span><span class="act dis">Delete</span></td></tr>
+          <tr><td>peneliti2@example.com</td><td><span class="pill p-adm">Admin</span></td><td><span class="act">Change role</span><span class="act del">Delete</span></td></tr>
+          <tr><td>budi@example.com</td><td><span class="pill p-res">Respondent</span></td><td><span class="act">Change role</span><span class="act del">Delete</span></td></tr>
+          <tr><td>sari@example.com</td><td><span class="pill p-res">Respondent</span></td><td><span class="act">Change role</span><span class="act del">Delete</span></td></tr></table></div>
+      </div></div>
+    </div></div></div>
+</div>
+
+<h3>HP: header ringkas, bottom navigation empat menu, satu pertanyaan per layar</h3>
+<div class="row">
+  <div><p class="cap">Survei, satu pertanyaan per layar</p>
+    <div class="ph"><div class="hd"><img src="redco-logo.svg"><span class="acct"><i class="pic"></i>▾</span></div>
+      <div class="bd"><div style="font-size:11px;color:var(--t2)">Bagian 3 dari 8 · Tata kelola tuntutan</div><div class="prog"><i></i></div>
+        <div class="card" style="padding:12px"><b class="t" style="font-size:14px;line-height:1.35">Beban kerja saya masuk akal dan prioritasnya jelas.</b></div>
+        <div class="scale"><div>Sangat tidak setuju <span>1</span></div><div>Tidak setuju <span>2</span></div><div class="sel2">Netral <span>3</span></div><div>Setuju <span>4</span></div><div>Sangat setuju <span>5</span></div></div>
+        <div class="sticky"><span class="btn" style="background:#fff;border:1px solid var(--bd);color:var(--tx)">Kembali</span><span class="btn p">Lanjut</span></div></div>
+      <div class="bn"><div class="on"><i></i>Survei</div><div><i></i>Profil</div><div><i></i>Uji</div><div><i></i>Metode</div></div></div></div>
+
+  <div><p class="cap">Profil, kartu bertumpuk, menu akun terbuka</p>
+    <div class="ph"><div class="hd"><img src="redco-logo.svg"><span class="acct"><i class="pic"></i>▾<div class="menu" style="width:176px"><div style="display:flex;gap:10px;align-items:center"><i class="pic"></i><span>Rina Sari<small>Admin</small></span></div><div>Users (admin)</div><div>Logout</div></div></span></div>
+      <div class="bd"><div class="kpis" style="grid-template-columns:1fr 1fr"><div class="card kpi" style="padding:10px"><small>Responden</small><b>128</b></div><div class="card kpi" style="padding:10px"><small>Indeks fit</small><b>72</b></div></div>
+        <div class="card" style="padding:11px"><h3>Selisih per pilar</h3>
+          <div class="bar"><span class="l" style="width:34px">I</span><div class="tr"><i style="width:30%;background:var(--ok)"></i></div><em>0,6</em></div>
+          <div class="bar"><span class="l" style="width:34px">II</span><div class="tr"><i style="width:45%;background:var(--a)"></i></div><em>0,9</em></div>
+          <div class="bar"><span class="l" style="width:34px">III</span><div class="tr"><i style="width:78%;background:var(--dg)"></i></div><em>1,6</em></div>
+          <div class="bar"><span class="l" style="width:34px">IV</span><div class="tr"><i style="width:60%;background:var(--wn)"></i></div><em>1,2</em></div></div>
+        <div class="ins"><b>Prioritas 1</b>Tata kelola tuntutan, selisih 1,6.</div></div>
+      <div class="bn"><div><i></i>Survei</div><div class="on"><i></i>Profil</div><div><i></i>Uji</div><div><i></i>Metode</div></div></div>
+    <p class="mnote">Users untuk admin dibuka dari menu akun, supaya bottom nav tetap empat.</p></div>
+
+  <div><p class="cap">Users di HP (admin biasa)</p>
+    <div class="ph"><div class="hd"><img src="redco-logo.svg"><span class="acct"><i class="pic"></i>▾</span></div>
+      <div class="bd"><b class="t" style="font-size:15px">Users</b>
+        <div class="card" style="padding:11px"><div class="inp" style="margin-bottom:8px;flex:none">email@gmail.com</div><div class="form"><div class="sel">Respondent</div><span class="btn">+ Add</span></div></div>
+        <div class="card" style="padding:4px 12px;font-size:12px">
+          <div style="padding:9px 0;border-bottom:1px solid #eef0f7;display:flex;justify-content:space-between;align-items:center"><span>budi@example.com<br><span class="pill p-res">Respondent</span></span><span class="act del">Delete</span></div>
+          <div style="padding:9px 0;border-bottom:1px solid #eef0f7;display:flex;justify-content:space-between;align-items:center"><span>sari@example.com<br><span class="pill p-res">Respondent</span></span><span class="act del">Delete</span></div>
+          <div style="padding:9px 0;display:flex;justify-content:space-between;align-items:center"><span>peneliti2@example.com<br><span class="pill p-adm">Admin</span></span><span class="dis" style="font-size:11px">locked</span></div></div></div>
+      <div class="bn"><div><i></i>Survei</div><div class="on"><i></i>Profil</div><div><i></i>Uji</div><div><i></i>Metode</div></div></div></div>
+</div>
+</div>
