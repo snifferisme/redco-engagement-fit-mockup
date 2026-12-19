@@ -94,3 +94,18 @@ Komponen:
 
 ## 7. Diserahkan ke pembangun
 Susunan berkas Worker, format pesan streaming antara Worker dan browser, skema pengetahuan, nilai batas harian akhir, dan detail tampilan.
+
+## 8. Keputusan dari pemeriksaan pembangun
+
+Terjawab dari proyek:
+- Repo `snifferisme/redco-engagement-fit-mockup` publik. `baca_kode` mengambil `index.html` dari `https://redco.biz.id/index.html` tanpa secret tambahan, sehingga versinya sama dengan yang dipakai pengguna.
+- `index.html` tidak memuat email atau data perorangan (hanya teks contoh `email@gmail.com`). Tidak perlu penyaringan. Jawaban perorangan tidak pernah ada di kode karena memang tidak pernah dikirim ke model.
+
+Pilihan saya (dapat dikoreksi):
+- Riwayat: browser mengirim paling banyak 12 pesan terakhir; pesan lebih lama dibuang (bukan diringkas). Lampiran hanya dikirim pada giliran ia ditambahkan, lalu diganti catatan nama berkas pada giliran berikutnya.
+- Batas: 40 pesan per hari per akun, dan batas global 150 pesan per hari untuk semua akun. Pertanyaan kode (tool `baca_kode`) dihitung 5 pesan. Saat batas tercapai, panel menampilkan sisa kuota dan waktu reset (tengah malam WIB).
+- Kriteria uji kecil (tugas 0): token diterima API, Haiku dan Sonnet keduanya membalas dengan streaming, dan parameter tingkat usaha "medium" diterima. Kegagalan salah satu dilaporkan, bukan diakali.
+- Lapisan model dibuat dapat diganti, supaya kredensial bisa ditukar tanpa mengubah panel.
+- Sumber Worker disimpan di folder `asisten/worker/` pada repo; kodenya tidak berisi rahasia, jadi publiknya aman.
+- Origin pengembangan lokal (`http://localhost:8080`) ditambahkan ke daftar CORS hanya pada lingkungan uji.
+- Aturan Firestore `asisten/{uid}/...` ditambahkan ke `firestore.rules`; penerbitan ke Firebase mengikuti kesepakatan pengguna (lihat pertanyaan terbuka).
