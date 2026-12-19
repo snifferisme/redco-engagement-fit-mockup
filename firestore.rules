@@ -1,0 +1,45 @@
+// Aturan keamanan Firestore untuk project redco-engagement-fit.
+// Salinan referensi: aturan yang berlaku adalah yang dipublikasikan di Firebase Console
+// (Firestore Database > Rules). Ubah di sana, uji di Rules playground, lalu Publish.
+//
+// Peran:
+//   admins/{email}  { role: 'owner' | 'admin', addedBy, addedAt }   peneliti
+//   invited/{email} { addedBy, addedAt }                             responden
+// ID dokumen = email huruf kecil.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null && request.auth.token.email_verified == true; }
+    function me() { return request.auth.token.email; }
+    function adminDoc() { return get(/databases/$(database)/documents/admins/$(me())).data; }
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(me())); }
+    function isOwner() { return isAdmin() && adminDoc().get('role', 'admin') == 'owner'; }
+    function isInvited() { return isAdmin() || (signedIn() && exists(/databases/$(database)/documents/invited/$(me()))); }
+    function validEmailId(e) { return e == e.lower() && e.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$'); }
+
+    match /admins/{email} {
+      allow read: if signedIn() && (me() == email || isAdmin());
+      allow create, update: if isOwner() && me() != email && validEmailId(email)
+        && request.resource.data.role in ['owner', 'admin']
+        && request.resource.data.keys().hasOnly(['role', 'addedBy', 'addedAt']);
+      allow delete: if isOwner() && me() != email;
+    }
+
+    match /invited/{email} {
+      allow read: if signedIn() && (me() == email || isAdmin());
+      allow create, update: if isAdmin() && validEmailId(email)
+        && request.resource.data.keys().hasOnly(['addedBy', 'addedAt']);
+      allow delete: if isAdmin();
+    }
+
+    match /survei/{uid} {
+      allow read, write: if isInvited() && request.auth.uid == uid;
+      allow read: if isAdmin();
+    }
+
+    match /agregat/{doc} {
+      allow read: if isInvited();
+      allow write: if isAdmin();
+    }
+  }
+}
