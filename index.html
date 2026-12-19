@@ -109,6 +109,18 @@ textarea{resize:vertical}
 .prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:12px}
 .prog i{display:block;height:100%;width:30%;background:var(--or);animation:mv 1.4s ease-in-out infinite}
 @keyframes mv{0%{margin-left:-30%}100%{margin-left:100%}}
+.wait{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(24,38,60,.32);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.wait[hidden],.toast[hidden]{display:none}
+.wait .box{width:min(440px,100%);background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 26px 22px;box-shadow:0 24px 60px rgba(24,38,60,.22);color:var(--ink)}
+.wait .pct{font-family:'Plus Jakarta Sans',Ubuntu,sans-serif;font-size:56px;font-weight:700;line-height:1;color:var(--navy);font-variant-numeric:tabular-nums}
+.wait .pct small{font-size:24px;margin-left:2px;color:var(--mut)}
+.wait .trk{height:10px;background:var(--pan2);border-radius:5px;overflow:hidden;margin:16px 0 12px}
+.wait .trk i{display:block;height:100%;width:1%;background:linear-gradient(90deg,var(--or),#F2955D);border-radius:5px;transition:width .5s ease}
+.wait .done .trk i{background:var(--g)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:61;display:flex;gap:10px;align-items:center;background:#E3F4EA;color:#14462D;border:1px solid #B9DFC9;border-radius:14px;padding:12px 18px;box-shadow:0 12px 30px rgba(24,38,60,.16);font-weight:500;max-width:calc(100% - 32px);animation:tin .25s ease-out}
+.toast svg{flex:none;width:22px;height:22px;color:var(--g)}
+@keyframes tin{from{opacity:0;transform:translate(-50%,10px)}}
+@media (prefers-reduced-motion:reduce){.wait .trk i{transition:none}.toast{animation:none}}
 .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:22px}
 .flow div{background:var(--pan);border-radius:16px;padding:18px}
 .flow b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;margin-bottom:10px}
@@ -489,6 +501,14 @@ h1,h2{letter-spacing:-.02em}
 <div class="row"><label class="f" for="teks">Isi naskah <span class="small">(terisi otomatis dari berkas, atau tempel langsung)</span></label><textarea id="teks" rows="6" placeholder="Teks naskah kebijakan…"></textarea></div>
 <div class="acts"><button type="button" id="contoh">Pakai naskah contoh</button><button type="submit" class="pri" id="go">Uji kesesuaian</button></div>
 <div id="status" aria-live="polite"></div>
+<div class="wait" id="wait" hidden role="dialog" aria-modal="true" aria-labelledby="waitT"><div class="box" id="waitBox">
+<p id="waitT" style="margin:0 0 14px;font-weight:700;font-size:17px">Portal sedang membaca dan memetakan naskah</p>
+<div class="pct" id="waitP" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="1" aria-label="Perkiraan kemajuan analisis">1<small>%</small></div>
+<div class="trk"><i id="waitBar"></i></div>
+<p class="small" id="waitS" style="margin:0">0 detik berjalan. Biasanya selesai dalam 1–2 menit.</p>
+<p class="small" style="margin:6px 0 0;color:var(--mut)">Persentase adalah perkiraan berdasarkan waktu tunggu. Angka 100% muncul saat jawaban benar-benar diterima.</p>
+</div></div>
+<div class="toast" id="toast" hidden role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg><span id="toastT"></span></div>
 </form>
 <p class="small" style="margin-top:10px">Isi naskah diolah portal untuk dianalisis. Data pegawai yang ikut diolah hanya rata-rata kebutuhan per pilar, bukan jawaban perorangan.</p>
 </div>
@@ -1166,9 +1186,23 @@ async function readFile(f){
   if (ext === 'docx') { if (!window.mammoth) throw new Error('pembaca DOCX belum termuat; tempel teksnya langsung'); const r = await mammoth.extractRawText({arrayBuffer: await f.arrayBuffer()}); return {text: r.value.trim()}; }
   return {text: (await f.text()).trim()};
 }
+let toastT = 0;
+function toast(msg){ const t = $('toast'); $('toastT').textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 4000); }
+// Pop-up tunggu: kemajuan asli tidak diketahui, jadi persentase diperkirakan dari waktu (mendekati 95%) dan baru 100% saat jawaban diterima.
+document.body.append($('wait'), $('toast')); // keluar dari kartu kaca agar posisi fixed mengacu ke layar
+const waitUI = (() => {
+  let tm = 0, t0 = 0, pct = 1;
+  const draw = v => { pct = v; $('waitP').firstChild.nodeValue = v; $('waitP').setAttribute('aria-valuenow', v); $('waitBar').style.width = v + '%'; };
+  return {
+    start(){ clearInterval(tm); t0 = Date.now(); $('waitBox').classList.remove('done'); $('waitT').textContent = 'Portal sedang membaca dan memetakan naskah'; draw(1); $('wait').hidden = false;
+      tm = setInterval(() => { const s = (Date.now() - t0) / 1000; draw(Math.max(pct, Math.min(95, Math.round(1 + 94 * (1 - Math.exp(-s / 30)))))); $('waitS').textContent = `${Math.round(s)} detik berjalan. Biasanya selesai dalam 1–2 menit.`; }, 400); },
+    async done(){ clearInterval(tm); draw(100); $('waitBox').classList.add('done'); $('waitT').textContent = 'Analisis selesai'; await new Promise(r => setTimeout(r, 600)); $('wait').hidden = true; },
+    stop(){ clearInterval(tm); $('wait').hidden = true; }
+  };
+})();
 async function takeFile(f){
   if (!f) return; $('fileInfo').textContent = `Membaca ${f.name}…`;
-  try { const r = await readFile(f); $('teks').value = r.text; $('fileInfo').textContent = `${f.name} terbaca: ${r.pages ? r.pages + ' halaman, ' : ''}${r.text.length.toLocaleString('id-ID')} karakter.` + (r.text.length < 200 ? ' Teks sangat sedikit; bila PDF hasil pindaian, tempel teksnya manual.' : ''); }
+  try { const r = await readFile(f); $('teks').value = r.text; toast(`Naskah berhasil diunggah: ${f.name}`); $('fileInfo').textContent = `${f.name} terbaca: ${r.pages ? r.pages + ' halaman, ' : ''}${r.text.length.toLocaleString('id-ID')} karakter.` + (r.text.length < 200 ? ' Teks sangat sedikit; bila PDF hasil pindaian, tempel teksnya manual.' : ''); }
   catch (e) { $('fileInfo').textContent = 'Berkas tidak terbaca: ' + e.message; }
 }
 $('file').onchange = e => takeFile(e.target.files[0]);
@@ -1187,6 +1221,15 @@ function gauge(v, st){
   const a = Math.PI * (1 - Math.max(0, Math.min(100, v)) / 100), x = 140 + 110 * Math.cos(a), y = 140 - 110 * Math.sin(a);
   return `<svg viewBox="0 0 280 160" role="img" aria-label="Indeks ${v} dari 100"><path d="M30 140 A110 110 0 0 1 250 140" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="22" stroke-linecap="round"/><path d="M30 140 A110 110 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round"/><text x="140" y="128" text-anchor="middle" font-size="64" font-weight="700" fill="currentColor" font-family="Ubuntu, sans-serif">${v}</text></svg>`;
 }
+// Judul hasil mengikuti kategori skor (ambang di pengaturan), bukan kata pembuka dari portal.
+const KAT = {G: 'Fit', Y: 'Perlu revisi', R: 'Tidak fit'};
+function ringkasIsi(t){
+  let b = String(t || '').trim().replace(/^(fit|perlu\s+revisi|tidak\s+fit)\b\s*[:;,.\-–—]?\s*/i, '');
+  if (b && !/^[A-Z]{2}/.test(b)) b = b.charAt(0).toLowerCase() + b.slice(1);
+  return b;
+}
+function headText(t, st, g){ const b = ringkasIsi(t); return `${KAT[st.k]}${g === 'all' ? '' : ' untuk Gen ' + g}${b ? ': ' + b : '.'}`; }
+function headHTML(t, st, g){ const b = ringkasIsi(t), c = st.k === 'G' ? 'var(--g)' : st.k === 'Y' ? '#8A5A00' : 'var(--r)'; return `<span style="color:${c}">${KAT[st.k]}${g === 'all' ? '' : ' untuk Gen ' + g}</span>${b ? ': ' + esc(b) : '.'}`; }
 function render(){
   if (!R) return;
   const nd = R.need, cov = R.pilar.map(p => p.cakupan);
@@ -1194,7 +1237,7 @@ function render(){
   const st = stat(I[gen] ?? 0);
   $('out').hidden = false;
   $('oMeta').textContent = `${R.sim ? 'SIMULASI · ' : ''}${R.jenis} · ${R.judul} · profil ${R.profil} · diuji ${R.waktu}`;
-  $('oHead').textContent = R.ringkasan;
+  $('oHead').innerHTML = headHTML(R.ringkasan, st, gen);
   { const c = $('oCache'); c.hidden = !R.cached; if (R.cached) c.innerHTML = `<span class="pill" style="background:#E3F4EA;color:#1B5E3B;border-radius:999px;padding:2px 10px;font-weight:500">Hasil tersimpan</span> Naskah dan profil yang sama sudah dianalisis pada ${esc(R.cached)}; hasil itu dipakai kembali agar indeks tetap sama. <button type="button" class="linkb" id="reRun" style="background:none;border:0;padding:0;color:var(--ort);text-decoration:underline;cursor:pointer;font:inherit">Analisis ulang</button>`; }
   const g = $('oG'); g.style.background = st.bg; g.style.color = st.fg;
   g.innerHTML = `<div style="font-size:15px">Indeks engagement fit · ${gen === 'all' ? 'Semua generasi' : 'Gen ' + gen}</div>${gauge(I[gen] ?? 0, st)}<strong style="font-size:22px">${st.l}</strong><span style="font-size:14px;margin-top:10px">Ambang ujicoba: hijau ≥ ${num('tG', 75)} · kuning ≥ ${num('tY', 50)}</span>`;
@@ -1285,7 +1328,7 @@ ATURAN
 - "celah": 3–6 butir, utamakan pilar dengan kebutuhan tinggi tetapi cakupan rendah. "bukti": kutipan singkat atau "Tidak ditemukan padanan di naskah".
 - "saran": satu saran untuk SETIAP pilar yang cakupannya di bawah ${num('tG', 75)} (ambang hijau), ditambah saran untuk pilar terlemah bila naskah sudah fit; maksimal 6. Saran harus cukup kuat sehingga cakupan pilar itu realistis mencapai paling sedikit ${num('tG', 75)}. "langkah": satu kalimat tindakan. "rumusan": usulan bunyi pasal atau ketentuan (maksimal 45 kata) yang bisa disisipkan ke naskah. "target": cakupan realistis pilar itu (0–100) bila saran diterapkan, paling sedikit ${num('tG', 75)}. Jangan menjanjikan dampak di luar rubrik.
 - "pilot": karakteristik instansi yang paling layak menjadi lokasi uji coba (pilot) kebijakan ini. Jangan menyebut atau mengarang nama instansi. "ringkas": satu kalimat profil instansi pilot ideal. "ciri": 3–5 karakteristik yang dapat diperiksa, misalnya komposisi generasi, tingkat kebutuhan pada pilar tertentu menurut profil, kesiapan sistem pendukung yang dituntut naskah (aplikasi kinerja, anggaran pelatihan, jumlah atasan langsung), jenis dan skala layanan, atau komitmen pimpinan. Setiap ciri punya "alasan" (kaitkan dengan isi naskah atau profil kebutuhan) dan "ukuran" (indikator atau ambang yang bisa dicek, sebagai usulan). "hindari": 1–3 karakteristik instansi yang kurang cocok dijadikan pilot beserta alasannya.
-- "ringkasan": satu kalimat simpulan, maksimal 22 kata, diawali "Fit", "Perlu revisi", atau "Tidak fit".
+- "ringkasan": satu kalimat simpulan tentang isi naskah, maksimal 22 kata. Jangan menyebut kategori "Fit", "Perlu revisi", atau "Tidak fit"; kategori ditetapkan aplikasi dari skor dan ambang.
 - "mutu": catatan bila naskah terlalu pendek, terpotong, atau tidak relevan; selain itu kosong.
 
 Balas HANYA JSON:
@@ -1321,8 +1364,8 @@ $('f').onsubmit = async e => {
   let cut = false; if (teks.length > MAX) { teks = teks.slice(0, MAX); cut = true; }
   const nd = needFor(gr), t0 = Date.now();
   $('go').disabled = true;
-  st.innerHTML = `<p class="small" style="margin:12px 0 0" id="tick">Portal sedang membaca naskah…</p><div class="prog"><i></i></div>`;
-  const tm = setInterval(() => { const el = $('tick'); if (el) el.textContent = `Portal sedang membaca dan memetakan naskah… ${Math.round((Date.now() - t0) / 1000)} detik`; }, 1000);
+  st.innerHTML = '';
+  waitUI.start();
   try {
     const ik0 = $('uInst').value, tema0 = TEMA?.groups?.[ik0]?.tema || null;
     const key = await hashKey({v: PV, judul, tujuan, jenis, teks: teks.replace(/\s+/g, ' '), ik: ik0, nd, tema: tema0});
@@ -1340,15 +1383,17 @@ $('f').onsubmit = async e => {
     const d = new Date();
     R = {judul, jenis, profil: `${gr.label} ${TAHUN}`, sim: !!gr.sim, ringkasan: String(j.ringkasan || ''), pilar, celah: Array.isArray(j.celah) ? j.celah.slice(0, 8).map(c => ({pilar: String(c.pilar || ''), judul: String(c.judul || ''), uraian: String(c.uraian || ''), generasi: Array.isArray(c.generasi) ? c.generasi.map(String) : [], bukti: String(c.bukti || '')})) : [], pilot: (() => { const q = j.pilot || {}; return {ringkas: String(q.ringkas || ''), ciri: Array.isArray(q.ciri) ? q.ciri.slice(0, 6).map(c => ({ciri: String(c.ciri || ''), alasan: String(c.alasan || ''), ukuran: String(c.ukuran || '')})) : [], hindari: Array.isArray(q.hindari) ? q.hindari.slice(0, 4).map(c => ({ciri: String(c.ciri || ''), alasan: String(c.alasan || '')})) : []}; })(), saran: Array.isArray(j.saran) ? j.saran.slice(0, 6).map(c => ({pilar: String(c.pilar || '').trim(), langkah: String(c.langkah || ''), rumusan: String(c.rumusan || ''), generasi: Array.isArray(c.generasi) ? c.generasi.map(String) : [], target: Math.max(0, Math.min(100, Math.round(+c.target || 0)))})) : [], mutu: String(j.mutu || '') + (cut ? ' Naskah dipotong pada 120.000 karakter pertama.' : ''), need: nd, waktu: d.toLocaleDateString('id-ID', {day:'numeric', month:'short', year:'numeric'})};
     R.cached = hit?.j ? (hit.waktu || 'sebelumnya') : null;
+    await waitUI.done();
     gen = 'all'; render(); hist(R); st.innerHTML = ''; $('out').scrollIntoView();
+    toast(R.cached ? 'Hasil tersimpan berhasil dimuat.' : 'Analisis berhasil. Hasil ditampilkan di bawah.');
     if (owner && db) { try { const ik = $('uInst').value; const it = {judul: R.judul.slice(0, 160), jenis: R.jenis, ikey: ik, waktu: R.waktu, indeks: R.I?.all ?? null, sim: !!R.sim}; const lst = [it, ...(UJI?.list || []).filter(x => !(x.judul === it.judul && x.ikey === ik))].slice(0, 40); await db.doc('agregat/' + TAHUN + '-uji').set({list: lst}); } catch (e) {} }
   } catch (x) {
     st.innerHTML = `<div class="err">${esc(x?.code === 'not_granted' ? 'Analisis naskah hanya tersedia untuk akun peneliti.' : x?.code === 'not_signed_in' ? 'Masuk dengan Google terlebih dahulu, lalu coba lagi.' : x?.code === 'rate_limited' ? (x?.message || 'Batas pemakaian tercapai. Coba lagi nanti.') : 'Analisis gagal: ' + (x?.message || 'kesalahan tidak dikenal'))}</div>`;
-  } finally { clearInterval(tm); $('go').disabled = false; }
+  } finally { waitUI.stop(); $('go').disabled = false; }
 };
 $('copy').onclick = async () => {
   if (!R) return;
-  const t = [`${R.judul} (${R.jenis}) · profil ${R.profil}`, R.ringkasan, `Indeks fit: semua ${R.I.all} · Gen X ${R.I.X ?? '–'} · Gen Y ${R.I.Y ?? '–'} · Gen Z ${R.I.Z ?? '–'}`, ...R.pilar.map((p, i) => `Pilar ${P[i].no} ${P[i].n}: ${p.cakupan} (${stat(p.cakupan).s})`), 'Celah:', ...R.celah.map(c => `- Pilar ${c.pilar}: ${c.judul}. ${c.uraian}`), ...(R.pilot?.ciri?.length ? ['Karakteristik instansi pilot:', ...R.pilot.ciri.map((c, k) => `${String.fromCharCode(65 + k)}. ${c.ciri} (${c.ukuran})`)] : []), ...((R.saran || []).length ? ['Saran penguatan:', ...R.saran.map(c => `- Pilar ${c.pilar}: ${c.langkah} Usulan rumusan: ${c.rumusan}`)] : []), 'Catatan: ambang dan bobot III–VI belum dikalibrasi.'].join('\n');
+  const t = [`${R.judul} (${R.jenis}) · profil ${R.profil}`, headText(R.ringkasan, stat(R.I.all ?? 0), 'all'), `Indeks fit: semua ${R.I.all} · Gen X ${R.I.X ?? '–'} · Gen Y ${R.I.Y ?? '–'} · Gen Z ${R.I.Z ?? '–'}`, ...R.pilar.map((p, i) => `Pilar ${P[i].no} ${P[i].n}: ${p.cakupan} (${stat(p.cakupan).s})`), 'Celah:', ...R.celah.map(c => `- Pilar ${c.pilar}: ${c.judul}. ${c.uraian}`), ...(R.pilot?.ciri?.length ? ['Karakteristik instansi pilot:', ...R.pilot.ciri.map((c, k) => `${String.fromCharCode(65 + k)}. ${c.ciri} (${c.ukuran})`)] : []), ...((R.saran || []).length ? ['Saran penguatan:', ...R.saran.map(c => `- Pilar ${c.pilar}: ${c.langkah} Usulan rumusan: ${c.rumusan}`)] : []), 'Catatan: ambang dan bobot III–VI belum dikalibrasi.'].join('\n');
   try { await navigator.clipboard.writeText(t); $('copy').textContent = 'Tersalin'; } catch (x) { $('copy').textContent = 'Gagal menyalin'; }
   setTimeout(() => $('copy').textContent = 'Salin ringkasan hasil', 1800);
 };
