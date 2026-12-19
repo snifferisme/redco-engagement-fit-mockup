@@ -833,7 +833,12 @@ details.story[open] summary{margin-bottom:12px}
           else { b.delete(F.doc(fs, 'admins', email)); b.set(F.doc(fs, 'invited', email), stamp()); }
           return b.commit();
         },
-        remove: (email, role) => F.deleteDoc(F.doc(fs, role === 'respondent' ? 'invited' : 'admins', email))
+        remove: (email, role) => F.deleteDoc(F.doc(fs, role === 'respondent' ? 'invited' : 'admins', email)),
+        // Sekali baca (untuk asisten): email dan peran semua akun.
+        once: async () => {
+          const [a, i] = await Promise.all([F.getDocs(F.collection(fs, 'admins')), F.getDocs(F.collection(fs, 'invited'))]);
+          return [...a.docs.map(d => ({email: d.id, role: d.data().role === 'owner' ? 'owner' : 'admin'})), ...i.docs.map(d => ({email: d.id, role: 'respondent'}))];
+        }
       };
     }
     if (name === 'db') return {
@@ -1018,10 +1023,27 @@ const ASISTEN_URL = 'https://asisten.redco.biz.id';
 async function mountAsisten(){
   try {
     const local = ['localhost', '127.0.0.1'].includes(location.hostname) ? new URLSearchParams(location.search).get('asisten') : null;
-    const [m, session] = await Promise.all([import('./asisten/panel.js'), window.claude.use('asisten')]);
-    if (session) m.mountAssistant({session, workerUrl: local || ASISTEN_URL, go: r => { location.hash = '#' + r; }});
+    const [m, session, users] = await Promise.all([import('./asisten/panel.js'), window.claude.use('asisten'), window.claude.use('users')]);
+    if (session) m.mountAssistant({session, workerUrl: local || ASISTEN_URL, go: r => { location.hash = '#' + r; }, app: window.REDCO_APP, users, role: ROLE});
   } catch (e) { console.warn('Asisten tidak dimuat:', e); }
 }
+
+// Jembatan untuk asisten: membungkus kode yang sudah ada (tanpa mengubah perilakunya) dan menyegarkan tampilan setelah menulis.
+window.REDCO_APP = {
+  instansi: () => [...$('pfInst').options].map(o => ({key: o.value, label: o.textContent.trim()})),
+  pegawaiTotal: key => PEG?.groups?.[key]?.all ?? null,
+  setPegawaiTotal: async (key, total) => {
+    const next = {groups: {...(PEG?.groups || {}), [key]: {...(PEG?.groups?.[key] || {units: {}}), all: total}}};
+    await db.doc('agregat/' + TAHUN + '-pegawai').set(next); PEG = next; if (location.hash === '#profil') renderProfile();
+  },
+  jawabanSaya: () => mineDoc ? {ada: true, tahun: mineDoc.tahun ?? null, instansi: mineDoc.inst ?? null, waktu: mineDoc.waktu ?? null} : {ada: false},
+  hapusJawabanSaya: async () => { await db.doc('survei/' + uid).delete(); mineDoc = null; showMine(); },
+  riwayatUji: () => (UJI?.list || []).map(x => ({judul: x.judul, instansi: x.ikey ?? null, waktu: x.waktu ?? null})),
+  hapusRiwayatUji: async judul => {
+    const list = (UJI?.list || []).filter(x => x.judul !== judul);
+    await db.doc('agregat/' + TAHUN + '-uji').set({list}); UJI = {...(UJI || {}), list}; renderUji();
+  }
+};
 function route(){
   const vis = VIEWS.filter(x => x[0] !== 'users' || canUsers), h = location.hash.slice(1);
   const v = vis.some(x => x[0] === h) ? h : 'survei';

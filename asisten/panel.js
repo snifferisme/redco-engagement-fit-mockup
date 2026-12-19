@@ -2,6 +2,7 @@
 import { trimHistory, validateUpload, prepareAttachment, sanitizeSvg, clampPosition, toMarkdown, isAllowedRoute, parseMarkdown } from './lib.js';
 import { createStore } from './store.js';
 import { runTurn } from './turn.js';
+import { validateAction, describeAction } from './actions.js';
 
 const ICON = {
   spark: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3L20.5 10l-6.3 1.7L12 18l-2.2-6.3L3.5 10l6.3-1.7z"/><path d="M19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z" opacity=".7"/></svg>',
@@ -40,6 +41,12 @@ const CSS = `
 .ask-ref{display:inline-flex;align-items:center;margin:0 2px;padding:0 8px;height:22px;border:1px solid #25317A;border-radius:6px;background:var(--card,#fff);color:#25317A;font:600 12px var(--body,system-ui);cursor:pointer;vertical-align:1px}
 .ask-ref:hover{background:#25317A;color:#fff}
 .ask-ref:focus-visible{outline:2px solid #F6B04A;outline-offset:2px}
+.ask-card{align-self:stretch;border:1px solid #F2C14E;background:var(--note,#FBF3DE);color:var(--notei,#5E4E1F);border-radius:12px;padding:10px 12px;font-size:13px}
+.ask-card .t{font-weight:700;margin-bottom:4px}
+.ask-card .d{margin-bottom:8px;overflow-wrap:anywhere}
+.ask-card .row{display:flex;gap:8px}
+.ask-card button{border:1px solid var(--line,#E3E8F4);background:var(--card,#fff);color:inherit;border-radius:8px;padding:6px 12px;font:600 12.5px var(--body,system-ui);cursor:pointer}
+.ask-card button.ok{background:#25317A;color:#fff;border-color:#25317A}
 .ask-a code{background:var(--pan2,#EAEEFB);padding:1px 5px;border-radius:5px;font-size:12.5px}
 .ask-a pre{background:#0F1430;color:#E8EBFA;padding:10px;border-radius:10px;overflow:auto;font-size:12px;margin:0 0 8px}
 .ask-a pre code{background:none;padding:0}
@@ -145,10 +152,10 @@ function figure(judul, svg) {
       el('button', { type: 'button', onclick: () => svgToPng(v.svg, b => b ? saveBlob(slug(judul) + '.png', b) : alert('PNG gagal dibuat; unduh SVG.')) }, 'PNG'))));
 }
 
-const LABEL = { navigasi: 'Membuka halaman', ambil_data: 'Mengambil data agregat', baca_kode: 'Membaca kode aplikasi' };
+const LABEL = {navigasi: 'Membuka halaman', ambil_data: 'Mengambil data agregat', baca_kode: 'Membaca kode aplikasi', daftar_users: 'Membaca daftar akun', lihat_pegawai: 'Membaca jumlah pegawai', lihat_jawaban_saya: 'Membaca jawaban Anda', daftar_riwayat_uji: 'Membaca riwayat uji', kelola_user: 'Mengusulkan perubahan akun', atur_pegawai: 'Mengusulkan jumlah pegawai', jawaban_saya: 'Mengusulkan hapus jawaban', hapus_riwayat_uji: 'Mengusulkan hapus naskah uji'};
 const POS_KEY = 'asisten.pos';
 
-export function mountAssistant({ session, workerUrl, go }) {
+export function mountAssistant({ session, workerUrl, go, app, users, role }) {
   if (document.getElementById('askPanel')) return;
   goHalaman = r => { go(r); if (!isPhone()) return; S.mini = true; layout(); };
   document.head.append(el('style', {}, CSS));
@@ -232,16 +239,70 @@ export function mountAssistant({ session, workerUrl, go }) {
   }
   function setBusy(b) { S.busy = b; sendBtn.innerHTML = b ? ICON.stop : ICON.send; sendBtn.setAttribute('aria-label', b ? 'Hentikan' : 'Kirim'); sendBtn.disabled = false; }
 
+  const cariInstansi = x => app.instansi().find(o => o.label === x || o.key === x) || null;
+  const BACA = {
+    daftar_users: async () => JSON.stringify(await users.once()),
+    lihat_pegawai: async a => { const k = cariInstansi(a.instansi); return k ? JSON.stringify({instansi: k.label, total: app.pegawaiTotal(k.key)}) : 'Instansi tidak dikenal: ' + a.instansi; },
+    lihat_jawaban_saya: async () => JSON.stringify(app.jawabanSaya()),
+    daftar_riwayat_uji: async () => JSON.stringify(app.riwayatUji())
+  };
+  const TULIS = {
+    kelola_user: async a => {
+      if (a.aksi === 'tambah') await users.add(a.email, a.peran);
+      else if (a.aksi === 'ubah_peran') await users.setRole(a.email, a.from, a.peran);
+      else await users.remove(a.email, a.from);
+      return 'Berhasil: ' + describeAction('kelola_user', a);
+    },
+    atur_pegawai: async a => { await app.setPegawaiTotal(cariInstansi(a.instansi).key, a.total); return 'Berhasil: ' + describeAction('atur_pegawai', a); },
+    jawaban_saya: async () => { await app.hapusJawabanSaya(); return 'Berhasil: jawaban survei Anda dihapus.'; },
+    hapus_riwayat_uji: async a => { await app.hapusRiwayatUji(a.judul); return 'Berhasil: ' + describeAction('hapus_riwayat_uji', a); }
+  };
+
+  // Kartu konfirmasi: perubahan tulis hanya jalan bila pengguna menyetujui. Stop membatalkan kartu.
+  function konfirmasi(teks, signal) {
+    return new Promise(resolve => {
+      let box;
+      const fin = v => { box?.remove(); signal?.removeEventListener('abort', batal); resolve(v); };
+      const batal = () => fin(false);
+      box = el('div', {class: 'ask-card', role: 'alertdialog', 'aria-label': 'Konfirmasi perubahan'},
+        el('div', {class: 't'}, 'Asisten mengusulkan perubahan'),
+        el('div', {class: 'd'}, teks),
+        el('div', {class: 'row'}, el('button', {type: 'button', class: 'ok', onclick: () => fin(true)}, 'Setujui'), el('button', {type: 'button', onclick: () => fin(false)}, 'Batal')));
+      signal?.addEventListener('abort', batal);
+      msgs.append(box); scroll();
+    });
+  }
+
   async function handleClientTool(e) {
+    const a = e.input || {};
     if (e.name === 'navigasi') {
-      const r = e.input?.rute;
+      const r = a.rute;
       if (!isAllowedRoute(r)) return 'Rute tidak diizinkan: ' + r;
       go(r); return `Halaman ${r} dibuka.`;
     }
     if (e.name === 'buat_gambar') {
-      const v = sanitizeSvg(e.input?.svg);
+      const v = sanitizeSvg(a.svg);
       if (!v.ok) return 'Gambar ditolak: ' + v.reason;
       return 'Gambar ditampilkan kepada pengguna.';
+    }
+    if (BACA[e.name]) return BACA[e.name](a);
+    if (TULIS[e.name]) {
+      const args = {...a};
+      if (e.name === 'atur_pegawai') { const k = cariInstansi(args.instansi); if (k) args.instansi = k.label; }
+      if (e.name === 'kelola_user' && typeof args.email === 'string') args.email = args.email.trim().toLowerCase();
+      const ctx = {role, myEmail: users.me(), instansi: app.instansi().map(o => o.label), targetRole: null};
+      if (e.name === 'kelola_user' && args.aksi !== 'tambah') {
+        ctx.targetRole = (await users.once()).find(x => x.email === args.email)?.role || null;
+        if (!ctx.targetRole) return 'Ditolak: akun tidak ditemukan: ' + args.email;
+      }
+      const v = validateAction(e.name, args, ctx);
+      if (!v.ok) return 'Ditolak: ' + v.reason;
+      if (e.name === 'hapus_riwayat_uji' && !app.riwayatUji().some(x => x.judul === v.args.judul)) return 'Ditolak: naskah tidak ditemukan: ' + v.args.judul;
+      if (e.name === 'jawaban_saya' && !app.jawabanSaya().ada) return 'Ditolak: Anda belum punya jawaban survei.';
+      const setuju = await konfirmasi(describeAction(e.name, v.args), S.abort?.signal);
+      if (!setuju) return 'Ditolak pengguna: perubahan tidak dijalankan.';
+      try { return await TULIS[e.name]({...v.args, from: ctx.targetRole}); }
+      catch (x) { return 'Gagal: ' + (x?.message || x); }
     }
     return 'Tool tidak dikenal: ' + e.name;
   }

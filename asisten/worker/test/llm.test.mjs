@@ -123,3 +123,10 @@ test('system prompt menyuruh model menulis rujukan halaman sebagai tautan #rute'
   assert.match(s, /\[nama halaman\]\(#rute\)/);
   for (const r of ['survei', 'profil', 'uji', 'metode', 'users']) assert.ok(s.includes('#' + r) || s.includes(r), r);
 });
+test('system prompt tidak lagi menyatakan semua tool hanya membaca, dan mengatur alur persetujuan kartu', () => {
+  const s = buildSystemTautan('x', 'ringkas');
+  assert.doesNotMatch(s, /hanya membaca/);
+  assert.match(s, /kartu/);
+  assert.match(s, /hasil tool/);
+  assert.match(s, /jawaban perorangan/);
+});

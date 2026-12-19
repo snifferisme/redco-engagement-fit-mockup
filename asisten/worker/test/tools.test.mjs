@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { TOOL_DEFS, runServerTool, decodeFirestore, ROUTES } from '../src/tools.js';
+import { TOOL_DEFS, CLIENT_TOOLS, runServerTool, decodeFirestore, ROUTES } from '../src/tools.js';
 
 const fs = v => ({ stringValue: v });
 const num = v => ({ doubleValue: v });
@@ -87,8 +87,13 @@ test('tool klien ditolak oleh runServerTool', async () => {
   for (const n of ['navigasi', 'buat_gambar']) assert.equal((await runServerTool(n, {}, ctx(async () => null))).isError, true);
 });
 
-test('TOOL_DEFS memuat empat tool dengan enum rute yang benar', () => {
-  assert.deepEqual(TOOL_DEFS.map(t => t.function.name).sort(), ['ambil_data', 'baca_kode', 'buat_gambar', 'navigasi']);
+test('TOOL_DEFS memuat tool baca, tulis, dan tool klien yang sama dengan CLIENT_TOOLS', () => {
+  const nama = TOOL_DEFS.map(t => t.function.name).sort();
+  assert.deepEqual(nama, ['ambil_data', 'atur_pegawai', 'baca_kode', 'buat_gambar', 'daftar_riwayat_uji', 'daftar_users', 'hapus_riwayat_uji', 'jawaban_saya', 'kelola_user', 'lihat_jawaban_saya', 'lihat_pegawai', 'navigasi']);
+  assert.deepEqual([...CLIENT_TOOLS].sort(), nama.filter(n => !['ambil_data', 'baca_kode'].includes(n)));
+  const ru = TOOL_DEFS.find(t => t.function.name === 'kelola_user').function.parameters;
+  assert.deepEqual(ru.properties.aksi.enum, ['tambah', 'ubah_peran', 'hapus']);
+  assert.deepEqual(ru.required, ['aksi', 'email']);
   assert.deepEqual(ROUTES, ['survei', 'profil', 'uji', 'metode', 'users']);
   assert.deepEqual(TOOL_DEFS.find(t => t.function.name === 'navigasi').function.parameters.properties.rute.enum, ROUTES);
   assert.match(TOOL_DEFS.find(t => t.function.name === 'buat_gambar').function.description, /viewBox/);

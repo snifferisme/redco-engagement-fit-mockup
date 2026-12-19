@@ -49,6 +49,8 @@ Tombol "Asisten" di pojok kanan bawah membuka panel melayang yang bisa digeser. 
 - **Alur:** browser (`asisten/panel.js`) -> Worker Cloudflare `redco-asisten` di `https://asisten.redco.biz.id` -> model OpenAI-compatible. Worker memverifikasi ID token Firebase, memeriksa `admins/{email}`, lalu menghitung kuota global 150 pesan per hari (hari WIB) di Durable Object.
 - **Riwayat:** disimpan di Firestore `asisten/{uid}/percakapan/{id}/pesan/{n}`, hanya terbaca oleh pemiliknya (aturan di `firestore.rules`).
 - **Data:** alat `ambil_data` hanya membaca `agregat/{tahun}`; sel dengan kurang dari 5 responden disembunyikan. Jawaban per orang tidak pernah dikirim ke model.
+- **Aksi tulis dengan konfirmasi:** asisten dapat mengusulkan tambah, ubah peran, atau hapus akun; atur jumlah pegawai; hapus jawaban survei milik sendiri; dan hapus naskah dari riwayat uji. Setiap usulan tampil sebagai kartu dengan tombol Setujui dan Batal, dan baru dijalankan setelah Anda menyetujui. Aturan Firestore tetap berlaku: Admin hanya dapat mengelola respondent, dan tidak ada yang dapat mengubah akunnya sendiri. Worker tidak pernah menulis data.
+- **Privasi tambahan:** bila diminta mengelola Users, daftar email akun dikirim ke model pihak ketiga. Hanya dilakukan atas permintaan Anda.
 - **Lampiran:** `.txt`, `.md`, `.csv`, maksimal 5 MB, dibaca di browser dan hanya dikirim pada giliran itu.
 - **Kunci:** kunci model hanya ada sebagai secret Worker. Tidak ada kunci di repo atau di browser.
 - **Penyedia model dan privasi:** pertanyaan, agregat, dan (bila diminta) kode dikirim ke penyedia model pihak ketiga yang dikonfigurasi di Worker.
