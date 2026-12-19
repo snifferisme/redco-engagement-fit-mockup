@@ -119,3 +119,10 @@ Pilihan saya (dapat dikoreksi):
 - **Alamat Worker:** token tidak dapat membaca subdomain workers.dev. Pilihan saya: aktifkan subdomain workers.dev bila izinnya ada; bila tidak, pasang rute pada zona `redco.biz.id` (mis. `asisten.redco.biz.id`) bila token memiliki izin DNS dan Routes. Bila keduanya tidak ada, pengguna menambah izin pada token atau mengaktifkan subdomain sekali di dasbor Cloudflare. Daftar putih CORS menyesuaikan alamat akhir.
 - **Rahasia:** token Cloudflare dan token Claude hanya dipakai lewat variabel lingkungan atau secret Worker, tidak ditulis ke berkas atau repo. Kedua token sudah tampil di percakapan, jadi pengguna diminta mencabut dan membuat ulang keduanya setelah deploy; pasang ulang token Claude baru sebagai secret Worker.
 - **Aturan Firestore:** diterbitkan oleh asisten lewat API Firebase Rules dengan service account yang sudah dipakai sebelumnya, dengan cadangan aturan lama disimpan dulu (cara yang sama seperti peluncuran sebelumnya).
+
+## 10. Tambahan: AI membuat gambar (ralat pengguna: AI membuat, manusia mengunggah)
+
+- Claude tidak membuat gambar raster. Yang dimaksud "gambar" di sini adalah gambar berbasis kode: diagram alur, bagan, dan ilustrasi sederhana dalam format SVG. Bukan foto atau lukisan. Itu pembacaan saya atas permintaan; koreksi bila yang diinginkan lain.
+- Tool klien `buat_gambar({judul, svg})`. Browser menyaring SVG (wajib `viewBox`, maksimal 200 KB, tanpa `script`, `foreignObject`, atribut `on*`, atau rujukan eksternal), menampilkannya di pesan lewat `<img src="data:image/svg+xml...">` sehingga skrip tidak pernah berjalan, dan menyediakan unduhan SVG dan PNG.
+- Unggahan manusia tetap seperti butir 5.6 (`.txt`, `.md`, `.csv`, maksimal 5 MB). Unggahan gambar tidak ditambahkan, karena tidak diminta.
+- Gambar hasil AI disimpan sebagai teks SVG di pesan riwayat (kecil), sehingga tampil lagi saat percakapan dibuka dan ikut diekspor.
