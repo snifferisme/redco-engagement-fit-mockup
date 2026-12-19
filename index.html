@@ -33,6 +33,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 label.f{display:block;font-weight:500;margin:0 0 6px}
 input[type=text],input[type=number],textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid light-dark(#B4C0D0,#3A4C66);border-radius:10px;padding:11px 13px;min-height:46px}
 textarea{resize:vertical}
+select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237A82A8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:16px 16px;padding-right:46px;text-overflow:ellipsis;cursor:pointer}
+select:hover{border-color:var(--sky)}
 .row{margin-bottom:18px}
 .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .steps{display:flex;gap:6px;margin:22px 0 8px}
@@ -111,7 +113,7 @@ footer{border-top:1px solid var(--line);padding-block:24px 40px;font-size:14px;c
 .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#A4570F;font-weight:500;display:flex;gap:8px;align-items:center}
 .live{width:8px;height:8px;border-radius:50%;background:#00a888;box-shadow:0 0 0 0 rgba(0,168,136,.6);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(0,168,136,0)}100%{box-shadow:0 0 0 0 rgba(0,168,136,0)}}
-.dash select{background:#fff;color:var(--t1);border:1px solid #D2D9EE;max-width:420px}
+.dash select{background-color:#fff;color:var(--t1);border:1px solid #D2D9EE;max-width:420px}
 .dash select option{color:#151C40}
 .simtag{display:inline-flex;gap:6px;align-items:center;background:#FBF3DE;color:#5E4E1F;border:1px solid #EAD9A6;border-radius:999px;padding:4px 12px;font-size:13px;margin-top:10px}
 .dK{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:24px}
@@ -374,7 +376,7 @@ body:not([data-state=app]) .app,body:not([data-state=app]) .bnav{display:none!im
 .gmsg a{color:inherit;font-weight:700}
 .by{font-size:13px;color:var(--mut)}.by b{color:var(--ink);font-weight:600}
 .gscreen .wheel{flex:0 1 360px}
-.acctbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 4px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:14px}
+.acctbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 4px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:14px}
 .acctbtn .aname{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .acctbtn svg{width:16px;height:16px;flex:none}
 .avatar{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;overflow:hidden;background:#25317A;color:#fff;font:700 13px var(--disp);flex:none}
@@ -390,6 +392,26 @@ body:not([data-state=app]) .app,body:not([data-state=app]) .bnav{display:none!im
 .acctmenu svg{width:18px;height:18px}
 @media (min-width:900px){.acctmenu .ph-only{display:none}}
 @media (max-width:760px){.gscreen .wheel{display:none}.gwrap{padding-block:24px}}
+
+/* ---------- users ---------- */
+.uform{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.uform input{flex:1 1 240px}.uform select{flex:0 1 190px;width:auto}
+.urow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 16px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line)}
+.urow:last-child{border-bottom:0}
+.urow .em{overflow-wrap:anywhere;font-weight:500}.urow .em small{display:block;color:var(--mut);font-weight:400;font-size:12.5px}
+.rpill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.03em;border-radius:999px;padding:3px 11px}
+.rp-owner{background:light-dark(#FDEBCB,#4a3a14);color:light-dark(#7A4A00,#F6D08A)}
+.rp-admin{background:light-dark(#E6EAFB,#2A3370);color:light-dark(#25317A,#C9D1FA)}
+.rp-respondent{background:light-dark(#E2F3EB,#16372a);color:light-dark(#145238,#A9E3C8)}
+.uact{display:flex;gap:6px;justify-content:flex-end}
+.uact button{min-height:40px;padding:4px 12px;font-size:14px;border-radius:10px}
+.uact button.dng{color:var(--r);border-color:color-mix(in srgb,var(--r) 35%,var(--line))}
+.ulock{font-size:13px;color:var(--mut)}
+@media (max-width:640px){.urow{grid-template-columns:minmax(0,1fr) auto}.urow .uact{grid-column:1 / -1;justify-content:flex-start}}
+dialog{border:1px solid var(--line);border-radius:18px;padding:22px;max-width:440px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(21,28,64,.55)}
+dialog label.opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;cursor:pointer}
+dialog label.opt:has(input:checked){border-color:var(--navy);background:var(--pan2)}
 </style>
 </head>
 <body data-state="splash">
@@ -633,6 +655,25 @@ body:not([data-state=app]) .app,body:not([data-state=app]) .bnav{display:none!im
 </div>
 </details>
 </section>
+<section id="v-users" hidden>
+<h2>Users</h2>
+<p class="lead">Who may take part in the survey, and who may manage it.</p>
+<form id="uAdd" class="card" style="margin-top:18px" novalidate>
+<h3>Add user</h3>
+<div class="uform">
+<input id="uEmail" type="text" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="email@gmail.com" aria-label="Email address">
+<select id="uRole" aria-label="Role"></select>
+<button type="submit" class="pri" id="uBtn">Add</button>
+</div>
+<p class="small" style="margin:10px 0 0" id="uHint"></p>
+<div id="uMsg" aria-live="polite"></div>
+</form>
+<div class="card" style="margin-top:16px">
+<div class="acts"><h3 id="uCount">User list</h3><input id="uFilter" type="search" placeholder="Filter by email" aria-label="Filter by email" style="max-width:260px"></div>
+<div id="uList" style="margin-top:10px"></div>
+</div>
+<dialog id="uDlg" aria-labelledby="uDlgT"><form method="dialog"><h3 id="uDlgT"></h3><div id="uDlgB" style="margin:12px 0 18px"></div><div class="acts" style="justify-content:flex-end"><button value="cancel">Cancel</button><button value="ok" class="pri" id="uDlgOk">Confirm</button></div></form></dialog>
+</section>
 </main>
 <footer><div class="w">REDCO Engagement Fit · versi ujicoba untuk riset disertasi Iqbal Saffariz Santosa. Bukan layanan resmi pemerintah. · <a href="#metode">ⓘ Tentang metode</a></div></footer>
 </div>
@@ -687,6 +728,34 @@ body:not([data-state=app]) .app,body:not([data-state=app]) .bnav{display:none!im
         email: () => auth.currentUser?.email ?? null,
         role: () => roleOf(fb),
         isOwner: async () => { const r = await roleOf(fb); return r === 'owner' || r === 'admin'; }
+      };
+    }
+    if (name === 'users') {
+      await auth.authStateReady();
+      const meEmail = () => (auth.currentUser?.email || '').toLowerCase();
+      const stamp = () => ({addedBy: meEmail(), addedAt: F.serverTimestamp()});
+      const row = (d, role) => { const x = d.data(); return {email: d.id, role, addedBy: x.addedBy || '', addedAt: x.addedAt?.toDate?.() || null}; };
+      return {
+        me: meEmail,
+        // Memantau dua koleksi sekaligus; mengembalikan fungsi untuk berhenti.
+        watch: (next, err) => {
+          let adm = null, inv = null;
+          const emit = () => { if (adm && inv) next([...adm, ...inv]); };
+          const u1 = F.onSnapshot(F.collection(fs, 'admins'), q => { adm = q.docs.map(d => row(d, d.data().role === 'owner' ? 'owner' : 'admin')); emit(); }, err);
+          const u2 = F.onSnapshot(F.collection(fs, 'invited'), q => { inv = q.docs.map(d => row(d, 'respondent')); emit(); }, err);
+          return () => { u1(); u2(); };
+        },
+        add: (email, role) => role === 'respondent'
+          ? F.setDoc(F.doc(fs, 'invited', email), stamp())
+          : F.setDoc(F.doc(fs, 'admins', email), {role, ...stamp()}),
+        setRole: async (email, from, to) => {
+          if (from !== 'respondent' && to !== 'respondent') return F.updateDoc(F.doc(fs, 'admins', email), {role: to});
+          const b = F.writeBatch(fs);
+          if (from === 'respondent') { b.delete(F.doc(fs, 'invited', email)); b.set(F.doc(fs, 'admins', email), {role: to, ...stamp()}); }
+          else { b.delete(F.doc(fs, 'admins', email)); b.set(F.doc(fs, 'invited', email), stamp()); }
+          return b.commit();
+        },
+        remove: (email, role) => F.deleteDoc(F.doc(fs, role === 'respondent' ? 'invited' : 'admins', email))
       };
     }
     if (name === 'db') return {
@@ -757,9 +826,10 @@ ${role === 'owner' || role === 'admin' ? '<a role="menuitem" href="#users" class
     document.addEventListener('keydown', e => { if (e.key === 'Escape') { close(); btn.focus(); } });
     $$('authOut').addEventListener('click', () => doLogout(fb));
   };
+  let FB = null; ready.then(f => { FB = f; }); // popup harus dipanggil langsung saat klik (Safari)
   $$('authIn')?.addEventListener('click', async () => {
     const b = $$('authIn'), msg = $$('authMsg'); msg.innerHTML = ''; b.disabled = true;
-    try { const fb = await ready; if (!fb) throw {message: 'layanan tidak termuat'}; await fb.A.signInWithPopup(fb.auth, new fb.A.GoogleAuthProvider()); location.reload(); }
+    try { const fb = FB || await ready; if (!fb) throw {message: 'layanan tidak termuat'}; await fb.A.signInWithPopup(fb.auth, new fb.A.GoogleAuthProvider()); setState('splash'); location.reload(); }
     catch (x) { msg.innerHTML = failMsg(x); b.disabled = false; }
   });
   ready.then(async fb => {
@@ -901,7 +971,7 @@ $('prev').onclick = () => { if (step > 0) { step--; renderStep(); $('sv').scroll
 $('next').onclick = async () => {
   if (step < STEPS.length - 1) { step++; renderStep(); $('sv').scrollIntoView({block:'start'}); return; }
   const m = $('svMsg');
-  if (!db || !uid) { m.innerHTML = '<div class="err">Masuk dengan Google dulu (tombol di bagian atas halaman), lalu kirim lagi.</div>'; return; }
+  if (!db || !uid) { m.innerHTML = '<div class="err">Sesi masuk tidak ditemukan. Muat ulang halaman lalu masuk kembali, kemudian kirim lagi.</div>'; return; }
   const g = genOf(+S.lahir);
   const doc = {tahun: TAHUN, instansi: S.inst.trim().slice(0, 120), ikey: keyOf(S.inst), unit: S.unit.trim().slice(0, 80), ukey: keyOf(S.unit), gen: g, a: {...S.a}, p: {...S.p}, t: Object.fromEntries(Object.entries(S.t).map(([k, v]) => [k, String(v).trim().slice(0, 600)]).filter(x => x[1])), waktu: new Date().toISOString().slice(0, 10)};
   $('next').disabled = true; m.innerHTML = '<p class="small">Menyimpan…</p>';
@@ -1468,6 +1538,64 @@ $('copy').onclick = async () => {
 
 // method table
 $('mtBody').innerHTML = P.map(p => { const m = MAP[p.no]; return `<tr><td><b>${p.no}</b> ${esc(p.n)}</td><td>${(m.p || m.r).join(', ')}${m.r ? ' (dibalik)' : ''}</td><td>${esc(BASIS[p.no])}</td><td>${BETA[p.no] ? 'β ' + fmt(BETA[p.no].all, 3) : 'sementara'}</td></tr>`; }).join('');
+
+// ---------- users (UI Inggris; hanya Owner dan Admin) ----------
+{
+const RL = {owner: 'Owner', admin: 'Admin', respondent: 'Respondent'};
+const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+let U = null, UL = null, ustop = null, meMail = '';
+const fmtD = d => d ? d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}) : '';
+const uErr = e => e?.code === 'permission-denied' ? 'You do not have permission for this action.' : (e?.message || 'Something went wrong. Try again.');
+const grantable = () => ROLE === 'owner' ? ['respondent', 'admin', 'owner'] : ['respondent'];
+const canDelete = r => r.email !== meMail && (ROLE === 'owner' || (ROLE === 'admin' && r.role === 'respondent'));
+const canChange = r => ROLE === 'owner' && r.email !== meMail;
+function say(kind, txt){ $('uMsg').innerHTML = txt ? `<div class="${kind}" role="${kind === 'err' ? 'alert' : 'status'}">${esc(txt)}</div>` : ''; }
+function uDialog(title, bodyHtml, okText, onOk){
+  const d = $('uDlg'); $('uDlgT').textContent = title; $('uDlgB').innerHTML = bodyHtml; $('uDlgOk').textContent = okText;
+  d.onclose = async () => { if (d.returnValue === 'ok') { try { await onOk(d); } catch (e) { say('err', uErr(e)); } } };
+  d.returnValue = ''; d.showModal();
+}
+function drawUsers(){
+  if (!UL) { $('uList').innerHTML = '<p class="small">Loading…</p>'; return; }
+  const q = $('uFilter').value.trim().toLowerCase();
+  const ord = {owner: 0, admin: 1, respondent: 2};
+  const rows = UL.filter(r => !q || r.email.includes(q)).sort((a, b) => ord[a.role] - ord[b.role] || a.email.localeCompare(b.email));
+  $('uCount').textContent = `User list (${UL.length})`;
+  $('uList').innerHTML = rows.length ? rows.map(r => {
+    const meta = [r.addedAt ? 'Added ' + fmtD(r.addedAt) : '', r.addedBy ? 'by ' + r.addedBy : ''].filter(Boolean).join(' ');
+    const acts = [canChange(r) ? `<button type="button" data-a="role" data-e="${esc(r.email)}">Change role</button>` : '', canDelete(r) ? `<button type="button" class="dng" data-a="del" data-e="${esc(r.email)}">Delete</button>` : ''].join('');
+    return `<div class="urow"><div class="em">${esc(r.email)}${r.email === meMail ? ' <span class="small">(you)</span>' : ''}${meta ? `<small>${esc(meta)}</small>` : ''}</div><span class="rpill rp-${r.role}">${RL[r.role]}</span><div class="uact">${acts || '<span class="ulock">Locked</span>'}</div></div>`;
+  }).join('') : '<p class="small">No users match.</p>';
+}
+window.renderUsers = async function(){
+  if (!canUsers) return;
+  if (!U) {
+    U = await window.claude?.use?.('users');
+    if (!U) { $('uList').innerHTML = '<p class="small">Users are unavailable. Reload the page.</p>'; return; }
+    meMail = U.me();
+    $('uRole').innerHTML = grantable().map(r => `<option value="${r}">${RL[r]}</option>`).join('');
+    $('uHint').textContent = ROLE === 'owner' ? 'Must be a Google account. Owners can grant any role.' : 'Must be a Google account. Admins can add Respondents; only an Owner can grant Admin or Owner.';
+    ustop = U.watch(list => { UL = list; drawUsers(); }, e => { $('uList').innerHTML = `<div class="err">${esc(uErr(e))}</div>`; });
+    drawUsers();
+  }
+};
+$('uFilter').addEventListener('input', drawUsers);
+$('uAdd').addEventListener('submit', async e => {
+  e.preventDefault(); say('', '');
+  const em = $('uEmail').value.trim().toLowerCase(), role = $('uRole').value;
+  if (!EMAIL_RE.test(em)) { say('err', 'Enter a valid email address.'); return; }
+  if (UL?.some(r => r.email === em)) { say('err', `${em} is already in the list.`); return; }
+  const b = $('uBtn'); b.disabled = true;
+  try { await U.add(em, role); $('uEmail').value = ''; say('ok', `${em} was added as ${RL[role]}.`); } catch (x) { say('err', uErr(x)); }
+  b.disabled = false;
+});
+$('uList').addEventListener('click', e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const r = UL?.find(x => x.email === b.dataset.e); if (!r) return; say('', '');
+  if (b.dataset.a === 'del') uDialog('Delete user?', `<p style="margin:0"><b>${esc(r.email)}</b> (${RL[r.role]}) will lose access immediately.${r.role === 'respondent' ? ' Answers already submitted are kept.' : ''}</p>`, 'Delete', () => U.remove(r.email, r.role));
+  else uDialog('Change role', `<p style="margin:0 0 4px"><b>${esc(r.email)}</b></p>${grantable().map(x => `<label class="opt"><input type="radio" name="nr" value="${x}"${x === r.role ? ' checked' : ''}> ${RL[x]}</label>`).join('')}`, 'Save', d => { const to = d.querySelector('input[name=nr]:checked')?.value; if (to && to !== r.role) return U.setRole(r.email, r.role, to); });
+});
+}
 
 // ---------- boot ----------
 function boot(d){ if (d?.S) S = {...S, ...d.S}; if (Number.isInteger(d?.step)) step = Math.min(d.step, STEPS.length - 1); renderStep(); route(); }
