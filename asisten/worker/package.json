@@ -1,0 +1,6 @@
+{
+  "name": "redco-asisten",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test test" }
+}
