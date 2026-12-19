@@ -573,6 +573,8 @@ h1,h2{letter-spacing:-.02em}
 // Penyambung ke Firebase. Menggantikan window.claude.use() yang hanya ada di claude.ai.
 (() => {
   const V = 'https://www.gstatic.com/firebasejs/13.5.1/';
+  // Worker Cloudflare yang meneruskan analisis naskah ke model bahasa. Kunci API hanya ada di Worker.
+  const ANALISIS_URL = 'https://redco-analisis.iqbalsaffarizsantosa.workers.dev';
   const cfg = {
     apiKey: "AIzaSyCYkoxmplGbGHNnUSz5uUjS0u5uv_3N3iw",
     authDomain: "redco-engagement-fit.firebaseapp.com",
@@ -631,7 +633,24 @@ h1,h2{letter-spacing:-.02em}
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       }
     };
-    return null; // 'sample' (analisis AI) dinonaktifkan pada versi ini
+    if (name === 'sample') return {
+      // Kirim instruksi ke Worker dengan token ID Firebase; Worker memeriksa akun peneliti dan batas harian.
+      json: async prompt => {
+        const u = auth.currentUser;
+        if (!u) throw {code: 'not_signed_in', message: 'Masuk dengan Google terlebih dahulu.'};
+        const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 300000);
+        let r, j = null;
+        try {
+          r = await fetch(ANALISIS_URL, {method: 'POST', signal: ctl.signal, headers: {'Content-Type': 'application/json', Authorization: 'Bearer ' + await u.getIdToken()}, body: JSON.stringify({prompt})});
+          try { j = await r.json(); } catch (e) {}
+        } catch (e) {
+          throw {code: 'network', message: e?.name === 'AbortError' ? 'waktu tunggu habis (5 menit)' : 'layanan analisis tidak dapat dihubungi'};
+        } finally { clearTimeout(t); }
+        if (!r.ok || !j) throw {code: j?.code || 'http_' + r.status, message: j?.message || 'galat ' + r.status};
+        return j.json;
+      }
+    };
+    return null;
   };
 
   // Bilah masuk/keluar Google
@@ -1079,7 +1098,7 @@ $('pdfBtn').onclick = async () => {
 let TEMA = null;
 function renderTema(){
   const k = $('pfInst').value || '*', t = TEMA?.groups?.[k];
-  const btn = ''; // perangkuman tema butuh analisis AI, dinonaktifkan pada versi ini
+  const btn = owner ? `<button type="button" class="dk" id="temaGo">Rangkum cerita pegawai</button>` : '';
   if (!t) { $('pfTema').innerHTML = `<div class="acts"><div><h3>Suara pegawai per pilar</h3><p class="small" style="margin:4px 0 0">${owner ? 'Belum ada ringkasan. Portal membaca cerita bebas dan merangkumnya menjadi tema, tanpa kutipan yang bisa mengenali orang.' : 'Ringkasan tema belum dibuat oleh peneliti.'}</p></div>${btn}</div><div id="temaMsg" aria-live="polite"></div>`; return; }
   $('pfTema').innerHTML = `<div class="acts"><div><h3>Suara pegawai per pilar</h3><p class="small" style="margin:4px 0 0">Tema dari ${t.n} cerita, dirangkum portal ${esc(t.waktu)}.</p></div>${btn}</div><div id="temaMsg" aria-live="polite"></div><div class="flow">${P.map(p => `<div><b style="${p.no === 'I' || p.no === 'II' ? 'background:var(--or)' : ''}">${p.no}</b><h3 style="font-size:16px">${esc(p.s)}</h3><ul class="small" style="margin:8px 0 0;padding-left:18px">${(t.tema?.[p.no] || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>Belum ada cerita.</li>'}</ul></div>`).join('')}</div>`;
 }
@@ -1324,7 +1343,7 @@ $('f').onsubmit = async e => {
     gen = 'all'; render(); hist(R); st.innerHTML = ''; $('out').scrollIntoView();
     if (owner && db) { try { const ik = $('uInst').value; const it = {judul: R.judul.slice(0, 160), jenis: R.jenis, ikey: ik, waktu: R.waktu, indeks: R.I?.all ?? null, sim: !!R.sim}; const lst = [it, ...(UJI?.list || []).filter(x => !(x.judul === it.judul && x.ikey === ik))].slice(0, 40); await db.doc('agregat/' + TAHUN + '-uji').set({list: lst}); } catch (e) {} }
   } catch (x) {
-    st.innerHTML = `<div class="err">${esc(x?.code === 'not_granted' ? 'Izin memakai fitur analisis portal belum diberikan.' : x?.code === 'rate_limited' ? 'Batas pemakaian tercapai. Coba lagi nanti.' : 'Analisis gagal: ' + (x?.message || 'kesalahan tidak dikenal'))}</div>`;
+    st.innerHTML = `<div class="err">${esc(x?.code === 'not_granted' ? 'Analisis naskah hanya tersedia untuk akun peneliti.' : x?.code === 'not_signed_in' ? 'Masuk dengan Google terlebih dahulu, lalu coba lagi.' : x?.code === 'rate_limited' ? (x?.message || 'Batas pemakaian tercapai. Coba lagi nanti.') : 'Analisis gagal: ' + (x?.message || 'kesalahan tidak dikenal'))}</div>`;
   } finally { clearInterval(tm); $('go').disabled = false; }
 };
 $('copy').onclick = async () => {
