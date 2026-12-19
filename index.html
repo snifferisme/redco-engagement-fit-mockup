@@ -31,7 +31,7 @@ button.dk{background:var(--navy);border-color:var(--navy);color:#fff}
 button:disabled{opacity:.55;cursor:not-allowed}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 label.f{display:block;font-weight:500;margin:0 0 6px}
-input[type=text],input[type=number],textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid light-dark(#B4C0D0,#3A4C66);border-radius:10px;padding:11px 13px;min-height:46px}
+input[type=text],input[type=number],input[type=search],textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background-color:var(--card);border:1px solid light-dark(#C5CCE6,#3A4580);border-radius:10px;padding:11px 13px;min-height:46px}
 textarea{resize:vertical}
 select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237A82A8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:16px 16px;padding-right:46px;text-overflow:ellipsis;cursor:pointer}
 select:hover{border-color:var(--sky)}
@@ -672,7 +672,7 @@ dialog label.opt:has(input:checked){border-color:var(--navy);background:var(--pa
 <div class="acts"><h3 id="uCount">User list</h3><input id="uFilter" type="search" placeholder="Filter by email" aria-label="Filter by email" style="max-width:260px"></div>
 <div id="uList" style="margin-top:10px"></div>
 </div>
-<dialog id="uDlg" aria-labelledby="uDlgT"><form method="dialog"><h3 id="uDlgT"></h3><div id="uDlgB" style="margin:12px 0 18px"></div><div class="acts" style="justify-content:flex-end"><button value="cancel">Cancel</button><button value="ok" class="pri" id="uDlgOk">Confirm</button></div></form></dialog>
+<dialog id="uDlg" aria-labelledby="uDlgT"><form method="dialog"><h3 id="uDlgT"></h3><div id="uDlgB" style="margin:12px 0 18px"></div><div class="acts" style="justify-content:flex-end"><button type="button" id="uDlgNo">Cancel</button><button type="button" class="pri" id="uDlgOk">Confirm</button></div></form></dialog>
 </section>
 </main>
 <footer><div class="w">REDCO Engagement Fit · versi ujicoba untuk riset disertasi Iqbal Saffariz Santosa. Bukan layanan resmi pemerintah. · <a href="#metode">ⓘ Tentang metode</a></div></footer>
@@ -1551,9 +1551,10 @@ const canDelete = r => r.email !== meMail && (ROLE === 'owner' || (ROLE === 'adm
 const canChange = r => ROLE === 'owner' && r.email !== meMail;
 function say(kind, txt){ $('uMsg').innerHTML = txt ? `<div class="${kind}" role="${kind === 'err' ? 'alert' : 'status'}">${esc(txt)}</div>` : ''; }
 function uDialog(title, bodyHtml, okText, onOk){
-  const d = $('uDlg'); $('uDlgT').textContent = title; $('uDlgB').innerHTML = bodyHtml; $('uDlgOk').textContent = okText;
-  d.onclose = async () => { if (d.returnValue === 'ok') { try { await onOk(d); } catch (e) { say('err', uErr(e)); } } };
-  d.returnValue = ''; d.showModal();
+  const d = $('uDlg'), ok = $('uDlgOk'); $('uDlgT').textContent = title; $('uDlgB').innerHTML = bodyHtml; ok.textContent = okText;
+  ok.onclick = async () => { ok.disabled = true; try { await onOk(d); d.close(); } catch (e) { d.close(); say('err', uErr(e)); } ok.disabled = false; };
+  $('uDlgNo').onclick = () => d.close();
+  d.showModal();
 }
 function drawUsers(){
   if (!UL) { $('uList').innerHTML = '<p class="small">Loading…</p>'; return; }
