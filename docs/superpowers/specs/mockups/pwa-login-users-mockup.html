@@ -1,0 +1,96 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
+.rc{--nila:#25317A;--kunyit:#EE9B25;--bg:#F2F5FB;font-family:'Plus Jakarta Sans',sans-serif;color:#1c2350}
+.rc h1,.rc h4,.rc .t{font-family:'Bricolage Grotesque',sans-serif}
+.row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start;margin:18px 0 34px}
+.cap{font-size:13px;font-weight:600;margin:0 0 8px;color:#555}
+.phone{width:270px;height:520px;border-radius:30px;border:8px solid #1b1f3a;overflow:hidden;position:relative;background:var(--bg);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.desk{width:760px;border-radius:12px;border:1px solid #cfd5e6;overflow:hidden;background:var(--bg);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.splash{background:var(--nila);display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:#fff;gap:14px}
+.splash img{width:120px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.splash .bar{width:90px;height:4px;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden}
+.splash .bar i{display:block;width:45%;height:100%;background:var(--kunyit)}
+.login{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px;text-align:center;gap:14px;background:linear-gradient(180deg,#fff,#E9EEF9)}
+.login img{width:200px}
+.login p{font-size:13px;line-height:1.5;margin:0;color:#4a527f}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:11px;border-radius:4px;border:1px solid #dadce0;background:#fff;font-weight:500;font-size:14px;font-family:Roboto,Arial,sans-serif;color:#3c4043;box-shadow:0 1px 2px rgba(60,64,67,.15)}
+.gbtn b{width:18px;height:18px;border-radius:50%;background:conic-gradient(#ea4335 0 25%,#fbbc05 0 50%,#34a853 0 75%,#4285f4 0)}
+.small{font-size:11px;color:#7a82a8}
+.top{background:var(--nila);color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;position:relative}
+.top img{height:22px}
+.avatar{display:flex;align-items:center;gap:6px;font-size:12px;background:rgba(255,255,255,.15);padding:5px 9px;border-radius:20px}
+.avatar i{width:20px;height:20px;border-radius:50%;background:var(--kunyit);display:inline-block}
+.menu{position:absolute;right:10px;top:48px;background:#fff;color:#1c2350;border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.25);width:170px;font-size:12px;z-index:2}
+.menu div{padding:10px 14px;border-bottom:1px solid #eef0f7}
+.menu div:last-child{border:0;color:#c0392b;font-weight:600}
+.menu small{display:block;color:#7a82a8}
+.body{padding:16px}
+.card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 8px rgba(37,49,122,.08);margin-bottom:12px}
+.tabs{display:flex;gap:4px;background:#fff;padding:6px;overflow:hidden;font-size:12px;border-bottom:1px solid #e1e6f3}
+.tabs span{padding:7px 12px;border-radius:9px;white-space:nowrap;color:#4a527f}
+.tabs .on{background:var(--nila);color:#fff}
+.tabs .adm{color:var(--nila);font-weight:600;border:1px dashed var(--kunyit)}
+.btn{background:var(--kunyit);color:#2b1a00;font-weight:700;border-radius:10px;padding:9px 14px;font-size:13px;display:inline-block}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#7a82a8;padding:8px 10px;border-bottom:1px solid #e1e6f3}
+.tbl td{padding:10px;border-bottom:1px solid #eef0f7}
+.pill{padding:3px 9px;border-radius:12px;font-size:11px;font-weight:600}
+.p-own{background:#fde8c4;color:#7a4a00}.p-adm{background:#dfe4fb;color:#25317A}.p-res{background:#e1f3e8;color:#1c6b3c}
+.act{color:var(--nila);font-weight:600;margin-right:10px;font-size:12px}.act.del{color:#c0392b}.dis{color:#b5bbd4}
+.form{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.inp{flex:1;min-width:180px;border:1px solid #cfd5e6;border-radius:10px;padding:9px 12px;font-size:13px;background:#fff;color:#7a82a8}
+.sel{border:1px solid #cfd5e6;border-radius:10px;padding:9px 12px;font-size:13px;background:#fff}
+.note{font-size:12px;color:#4a527f;background:#fff7e6;border-left:4px solid var(--kunyit);padding:8px 12px;border-radius:6px;margin-top:10px}
+.urow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #eef0f7;font-size:12px}
+</style>
+
+<div class="rc">
+<h2>Mockup: alur masuk, logout, dan menu Pengguna</h2>
+<p class="subtitle">Warna dan logo dari REDCO-brand-kit (nila #25317A, kunyit #EE9B25). Isi survei dan dasbor tidak diubah, hanya dibungkus gaya baru.</p>
+
+<h3>1. Alur untuk semua orang (HP)</h3>
+<div class="row">
+  <div><p class="cap">Splash (±1 detik)</p>
+    <div class="phone"><div class="splash"><img src="redco-simbol.svg"><div class="t" style="font-size:20px;font-weight:700">REDCO</div><div style="font-size:12px;opacity:.8">Engagement Fit</div><div class="bar"><i></i></div></div></div></div>
+  <div><p class="cap">Halaman login (belum masuk)</p>
+    <div class="phone"><div class="login"><img src="redco-logo.svg">
+      <p>Uji relevansi kebijakan berbasis kebutuhan pegawai ASN. Riset disertasi Model REDCO, UGM.</p>
+      <div class="gbtn"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Masuk dengan Google</div>
+      <div class="small">Hanya email yang sudah didaftarkan peneliti yang dapat masuk.</div></div></div></div>
+  <div><p class="cap">Di dalam aplikasi, menu akun terbuka</p>
+    <div class="phone"><div class="top"><img src="redco-logo-latar-gelap.svg"><div class="avatar"><i></i>Budi ▾</div>
+      <div class="menu"><div>Budi Santoso<small>budi@gmail.com · Responden</small></div><div>Logout</div></div></div>
+      <div class="tabs"><span class="on">Isi survei</span><span>Profil</span><span>Uji</span></div>
+      <div class="body"><div class="card"><b class="t">Survei REDCO pegawai</b><div class="small" style="margin-top:6px">Bagian 1 dari 8 · Tentang Anda</div></div></div></div></div>
+</div>
+
+<h3>2. New "Users" menu (English UI) - visible only to Owner and Admin</h3>
+<p class="cap">Owners (you, Iqbal) see every button. A regular Admin can only manage Respondents. Respondents never see this tab (screen 1) and Firestore rules block them from reading the list.</p>
+<div class="row"><div class="desk">
+  <div class="top"><img src="redco-logo-latar-gelap.svg"><div class="avatar"><i></i>Iqbal ▾</div></div>
+  <div class="tabs"><span>Isi survei</span><span>Profil pegawai</span><span>Uji kebijakan</span><span>Tentang metode</span><span class="on adm" style="background:var(--nila);color:#fff;border:0">Users</span></div>
+  <div class="body">
+    <div class="card"><b class="t">Add user</b>
+      <div class="form" style="margin-top:10px"><div class="inp">email@gmail.com</div><div class="sel">Respondent ▾</div><span class="btn">+ Add</span></div>
+      <div class="note">Must be a Google account. Stored in lowercase. Only an Owner can grant the Admin or Owner role.</div></div>
+    <div class="card"><b class="t">User list (5)</b>
+      <table class="tbl" style="margin-top:8px"><tr><th>Email</th><th>Role</th><th>Actions</th></tr>
+      <tr><td>owner2@example.com</td><td><span class="pill p-own">Owner</span></td><td><span class="act">Change role</span><span class="act del">Delete</span></td></tr>
+      <tr><td>owner1@example.com <span class="small">(you)</span></td><td><span class="pill p-own">Owner</span></td><td><span class="act dis">Change role</span><span class="act dis">Delete</span></td></tr>
+      <tr><td>peneliti2@gmail.com</td><td><span class="pill p-adm">Admin</span></td><td><span class="act">Change role</span><span class="act del">Delete</span></td></tr>
+      <tr><td>budi@gmail.com</td><td><span class="pill p-res">Respondent</span></td><td><span class="act">Change role</span><span class="act del">Delete</span></td></tr>
+      <tr><td>sari@gmail.com</td><td><span class="pill p-res">Respondent</span></td><td><span class="act">Change role</span><span class="act del">Delete</span></td></tr></table>
+      <div class="note">Your own row is locked (you cannot delete or demote yourself). Deleting asks for confirmation.</div></div>
+  </div></div>
+
+  <div><p class="cap">Phone view (regular Admin)</p>
+    <div class="phone"><div class="top"><img src="redco-logo-latar-gelap.svg"><div class="avatar"><i></i>Rina ▾</div></div>
+      <div class="tabs"><span>Survey</span><span>Profile</span><span class="on">Users</span></div>
+      <div class="body">
+        <div class="card"><div class="inp" style="margin-bottom:8px">email@gmail.com</div><div class="form"><div class="sel">Respondent</div><span class="btn">+ Add</span></div></div>
+        <div class="card"><div class="urow"><span>budi@gmail.com<br><span class="pill p-res">Respondent</span></span><span class="act del">Delete</span></div>
+        <div class="urow"><span>sari@gmail.com<br><span class="pill p-res">Respondent</span></span><span class="act del">Delete</span></div>
+        <div class="urow"><span>peneliti2@gmail.com<br><span class="pill p-adm">Admin</span></span><span class="dis small">locked</span></div></div>
+      </div></div></div>
+</div>
+</div>
