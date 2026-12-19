@@ -475,6 +475,7 @@ footer a{color:var(--nila);font-weight:600}
 #v-survei .side>.card{flex:1 1 auto}
 #v-survei .side h3{font-size:16px;letter-spacing:-.005em}
 #v-survei .side ul,#v-survei .side ol{font-size:14px!important}
+.chk{font-size:13.5px;align-items:center;padding:12px 14px}.chk input{margin-top:0}
 </style>
 </head>
 <body>
@@ -904,7 +905,7 @@ function stepHtml(){
    <div class="row" style="margin-top:16px"><label class="f" for="sInst">Instansi tempat Anda bekerja</label><input id="sInst" type="text" list="instList" value="${esc(S.inst)}" placeholder="Tulis nama instansi lengkap"><datalist id="instList">${instOptions().map(o => `<option value="${esc(o.label)}"></option>`).join('')}</datalist><div class="small" style="margin-top:6px">Pilih dari daftar bila instansi Anda sudah ada, agar jawaban terkumpul di kelompok yang sama.</div></div>
    <div class="row"><label class="f" for="sUnit">Unit kerja <span class="small">(opsional)</span></label><input id="sUnit" type="text" list="unitList" value="${esc(S.unit)}" placeholder="mis. Bidang Pelayanan" maxlength="80"><datalist id="unitList">${unitOptions(keyOf(S.inst)).map(o => `<option value="${esc(o)}"></option>`).join('')}</datalist><div class="small" style="margin-top:6px">Dipakai untuk membandingkan unit kerja. Rata-rata unit hanya tampil bila unit itu berisi minimal ${MINN} responden.</div></div>
    <div class="row"><label class="f" for="sLahir">Tahun lahir</label><input id="sLahir" type="number" inputmode="numeric" min="1950" max="2012" value="${esc(S.lahir)}" style="max-width:200px"><div class="small" style="margin-top:6px" id="genInfo"></div></div>
-   <label class="chk" for="sOk"><input type="checkbox" id="sOk"${S.ok ? ' checked' : ''}><span>Saya memahami tujuan survei ini, bersedia jawaban saya diolah sebagai rata-rata kelompok untuk riset disertasi dan ujicoba alat, dan tahu bahwa saya dapat menghapusnya kapan saja.</span></label>`;
+   <label class="chk" for="sOk"><input type="checkbox" id="sOk"${S.ok ? ' checked' : ''}><span>Saya memahami tujuan survei ini dan bersedia jawaban saya diolah sebagai rata-rata kelompok.</span></label>`;
   if (st.k === 'kirim') { const miss = missing(); return `<h3>${st.t}</h3><p style="margin:10px 0 0">${miss.length ? `Masih ada ${miss.length} isian wajib yang kosong, di bagian: ${esc([...new Set(miss.map(m => m.step))].join(', '))}.` : 'Semua isian wajib sudah lengkap. Tekan Kirim untuk menyimpan.'}</p><p class="small" style="margin:10px 0 0">Instansi: ${esc(S.inst || '–')} · ${esc(genLabel(genOf(+S.lahir)))}</p>`; }
   const p = P.find(x => x.no === st.k);
   return `<div style="display:flex;gap:14px;align-items:center"><span style="display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:${p.no === 'I' || p.no === 'II' ? 'var(--or)' : 'var(--navy)'};color:#fff;font-weight:700;font-size:18px;flex:none">${p.no}</span><div><h3>${esc(p.n)}</h3><p class="small" style="margin:2px 0 0">${esc(p.d)}</p></div></div>
