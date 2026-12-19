@@ -1,0 +1,96 @@
+# Asisten AI untuk peneliti REDCO: desain
+
+Status: draf, menunggu persetujuan. Tanggal: 2026-12-19.
+
+## 1. Maksud dan alasan
+
+Peneliti (Owner dan Admin) perlu cara cepat untuk berpindah halaman, memahami alur dan desain aplikasi, dan menarik data ringkasan tanpa membuka tiap halaman. Asisten berupa panel chat melayang di dalam aplikasi, rupanya mengikuti "Ask Flow" milik DAnS Flow (panel gelap di header, daftar percakapan, pilihan Concise/Deep, kolom input dengan lampiran, tombol kirim).
+
+## 2. Tujuan, bukan-tujuan, anti-tujuan
+
+Tujuan:
+- Navigasi: asisten dapat membuka halaman tertentu (Isi survei, Profil pegawai, Uji kebijakan, Tentang metode, Users).
+- Interaksi: asisten menjawab cara memakai aplikasi dan menarik data ringkasan.
+- Pemahaman desain dan alur aplikasi, dengan jawaban yang sesuai data dan kode.
+- Gagal bisa diulang (retry). Riwayat tersimpan dan bisa dihapus. Percakapan bisa diekspor dan berkas benar-benar terunduh.
+- Draggable. Mode Ringkas (Haiku) dan Mendalam (Sonnet). Upload berkas teks maksimal 5 MB.
+
+Bukan-tujuan:
+- Tidak ada berbagi percakapan. Tidak ada balasan ke pesan tertentu (annotate); hanya chat langsung.
+- Tidak ada ekspor berkas oleh asisten (abaikan, sesuai permintaan), hanya ekspor percakapan.
+- Tidak ada akses untuk Respondent.
+- Tidak ada tool yang menulis atau menghapus data.
+
+Anti-tujuan (dianggap gagal walau berfungsi):
+- Jawaban perorangan atau email responden sampai ke model.
+- Token Claude muncul di browser, repo, atau log.
+- Satu akun menghabiskan kuota langganan untuk semua.
+
+## 3. Batasan
+
+- Hanya paket gratis: Firebase Spark, Cloudflare Workers Free. Cloud Functions dan (kemungkinan) Firebase Storage butuh Blaze, jadi tidak dipakai.
+- Kredensial Claude: token OAuth akun pemilik (pilihan pengguna). Risiko ketentuan penggunaan sudah disampaikan; keputusan tetap di pengguna. Token hanya sebagai secret Worker.
+- Aplikasi statis di GitHub Pages (`redco.biz.id`), satu `index.html`, tanpa langkah build.
+- Worker baru di akun Cloudflare `snifferisme`. Worker analisis milik Iqbal tidak diubah.
+
+## 4. Pendekatan yang dipertimbangkan
+
+Cara asisten mengetahui kode dan data:
+1. Paket pengetahuan dari repo, ditambah tool baca ke data agregat.
+2. Worker mengambil kode dari GitHub tiap pertanyaan.
+3. Seluruh `index.html` selalu ada di prompt.
+
+Pengguna memilih opsi 3 dengan perubahan: `index.html` hanya ikut bila pertanyaan terkait kode. Alasan: kode lengkap memberi jawaban paling setia, dan syarat "hanya bila terkait kode" menahan pemakaian kuota. Konsekuensi: pertanyaan kode memakai kira-kira 50 ribu token per panggilan.
+
+## 5. Desain
+
+Komponen:
+- **Panel chat** di `index.html`. Hanya dibuat bila peran Owner/Admin.
+- **Worker `redco-asisten`** (Cloudflare, akun `snifferisme`).
+- **Firestore**: riwayat percakapan.
+- **Berkas konteks di repo**: ringkasan aplikasi (`asisten/pengetahuan.md`) dan `index.html`.
+
+### 5.1 Alur satu pertanyaan
+1. Browser mengirim ke Worker: riwayat percakapan, pesan baru, mode, dan lampiran teks, dengan header `Authorization: Bearer <ID token Firebase>`.
+2. Worker memverifikasi tanda tangan ID token (kunci publik Google), memeriksa email pada `admins/{email}` lewat Firestore REST memakai ID token pengguna itu sendiri (aturan Firestore tetap berlaku), dan menerapkan batas harian per akun.
+3. Worker memanggil Claude (`claude-haiku-5-5` untuk Ringkas, `claude-sonnet-5-5` untuk Mendalam; tingkat usaha "medium") dengan streaming, dan meneruskan aliran ke browser.
+4. Bila model memanggil tool, Worker menjalankannya (tool server) atau meminta browser menjalankannya (tool klien), lalu melanjutkan putaran.
+5. Browser menyimpan pesan akhir ke Firestore setelah aliran selesai.
+
+### 5.2 Tool
+- `navigasi(rute)`: tool klien. Daftar putih: `survei`, `profil`, `uji`, `metode`, `users`. Browser mengubah hash. Rute lain ditolak.
+- `ambil_data(instansi, tahun, generasi)`: tool server, baca dokumen `agregat` saja. Tidak pernah membaca `survei`. Kelompok di bawah 5 responden mengikuti aturan aplikasi (Owner/Admin melihat pratinjau, ditandai).
+- `baca_kode()`: tool server. Mengembalikan isi `index.html` terbaru dari repo, hanya dipanggil model bila pertanyaan menyangkut kode. Cadangan: bila terlalu besar, kembalikan per bagian bertanda.
+- Paket pengetahuan ringkas selalu ada di sistem prompt (halaman, alur, peran, rumus, batas data).
+
+### 5.3 Keamanan
+- Isi data, lampiran, dan hasil tool diperlakukan sebagai data, bukan instruksi. Sistem prompt menyatakan itu.
+- Tidak ada tool tulis. Navigasi hanya ke daftar putih.
+- CORS Worker hanya untuk `https://redco.biz.id` dan `https://snifferisme.github.io`.
+- Token Claude tidak pernah dikirim ke browser dan tidak dicatat di log.
+- Batas harian per akun (nilai awal: 40 pesan/hari, asumsi saya), disimpan di KV Cloudflare.
+
+### 5.4 Riwayat (Firestore)
+- `asisten/{uid}/percakapan/{id}` berisi judul, mode terakhir, waktu; subkoleksi `pesan/{n}` berisi peran, isi, tool yang dipanggil, status.
+- Aturan Firestore: hanya pemilik `uid` dan peran Admin/Owner yang boleh membaca dan menulis dokumen miliknya.
+- Hapus percakapan menghapus semua pesannya (batch di klien).
+- Ekspor: Markdown atau JSON dari browser (Blob + tautan `download`), dengan cadangan membuka tab baru di iOS standalone bila unduhan diblokir.
+
+### 5.5 Tampilan
+- Tombol mengambang membuka panel. Header gelap: judul percakapan, daftar percakapan, baru (+), ekspor, kecilkan, perbesar, tutup. Isi pesan, pemilih Ringkas/Mendalam, lampiran, kolom input, tombol kirim.
+- Dapat diseret (pointer events), posisi disimpan di `localStorage` dan dijepit ke area layar. Di ponsel menjadi lembar penuh dari bawah (asumsi saya).
+- Pesan gagal menampilkan tombol "Coba lagi" yang mengirim ulang pertanyaan yang sama tanpa duplikat.
+- Tema nila/kunyit sesuai aplikasi; tampilan setara Ask Flow, bukan salinan piksel.
+
+### 5.6 Lampiran
+- Hanya `.txt`, `.md`, `.csv`, maksimal 5 MB, dibaca di browser dan tidak disimpan.
+- Masalah: 5 MB teks jauh melebihi konteks model. Asumsi saya: kirim hingga sekitar 200 KB awal berkas dengan pemberitahuan terpotong; untuk CSV kirim header, sampel baris, dan statistik ringkas yang dihitung di browser.
+
+## 6. Risiko terbuka
+1. Apakah API Claude menerima token OAuth langganan dari Worker, dengan header apa, dan apakah parameter tingkat usaha "medium" didukung: harus diverifikasi lebih dulu dengan uji kecil. Jika tidak bisa, jalur ini berhenti dan kembali ke diskusi.
+2. Kuota langganan dan kebijakan ketentuan penggunaan: di luar kendali kita.
+3. Batas Worker Free (waktu CPU, jumlah permintaan) dan batas baca Firestore Spark: pantau setelah dipakai.
+4. Ukuran `index.html` terus membesar; `baca_kode` perlu dipotong per bagian bila melewati konteks.
+
+## 7. Diserahkan ke pembangun
+Susunan berkas Worker, format pesan streaming antara Worker dan browser, skema pengetahuan, nilai batas harian akhir, dan detail tampilan.
