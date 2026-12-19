@@ -10,6 +10,8 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-19-ai-assistant-design.md` (bagian 9 dan 10 menggantikan bagian yang bertentangan).
 
+> **Amandemen 2026-12-19 (desain bagian 11 menggantikan yang bertentangan):** penyedia LLM kompatibel OpenAI (`LLM_API_KEY` secret, `LLM_BASE_URL`, `LLM_MODEL`), bukan Claude/OAuth. Baca `claude.js` sebagai `llm.js` dan "Claude" sebagai "LLM"; mode Ringkas/Mendalam membedakan `max_tokens` dan putaran tool, bukan model. Task 0 sudah diganti: uji penyedia lolos (`asisten/spike/spike.mjs`). Urutan bangun: 1, 3, 4, 2, 5, 6, 7, 8, 9.
+
 ## Global Constraints
 
 - Hanya paket gratis (Firebase Spark, Cloudflare Workers Free). Langkah yang butuh paket berbayar dihentikan dan dilaporkan.

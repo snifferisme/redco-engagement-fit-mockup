@@ -126,3 +126,16 @@ Pilihan saya (dapat dikoreksi):
 - Tool klien `buat_gambar({judul, svg})`. Browser menyaring SVG (wajib `viewBox`, maksimal 200 KB, tanpa `script`, `foreignObject`, atribut `on*`, atau rujukan eksternal), menampilkannya di pesan lewat `<img src="data:image/svg+xml...">` sehingga skrip tidak pernah berjalan, dan menyediakan unduhan SVG dan PNG.
 - Unggahan manusia tetap seperti butir 5.6 (`.txt`, `.md`, `.csv`, maksimal 5 MB). Unggahan gambar tidak ditambahkan, karena tidak diminta.
 - Gambar hasil AI disimpan sebagai teks SVG di pesan riwayat (kecil), sehingga tampil lagi saat percakapan dibuka dan ikut diekspor.
+
+## 11. Perubahan penyedia LLM (pengguna, setelah uji token OAuth gagal dengan HTTP 429)
+
+Menggantikan semua butir tentang token OAuth Claude, model Haiku/Sonnet, dan "tidak ada cadangan":
+- Penyedia: API kompatibel OpenAI di `https://api.gonkarouter.io/v1`, model `zai-org/GLM-5.3-Flash`. Kunci API hanya sebagai secret Worker (`LLM_API_KEY`); alamat dan model sebagai variabel Worker (`LLM_BASE_URL`, `LLM_MODEL`). Kunci tidak ditulis ke berkas atau repo.
+- Uji kecil (streaming biasa dan streaming dengan pemanggilan tool) lolos pada 2026-12-19.
+- Hanya satu model, jadi dua mode berbeda dalam perilaku, bukan model (pilihan saya): Ringkas = `max_tokens` 3000, instruksi menjawab singkat, maksimal 3 putaran tool; Mendalam = `max_tokens` 8000, instruksi menjawab teliti, maksimal 6 putaran tool.
+- Format panggilan: `POST {LLM_BASE_URL}/chat/completions` dengan `stream:true`, `tools` format fungsi OpenAI, dan `tool_calls` bertahap di aliran.
+- Hal yang harus diperiksa di Task 3: ukuran konteks model terhadap `baca_kode` (sekitar 55 ribu token). Bila model menolak atau memotong, `baca_kode` mengembalikan bagian bertanda saja.
+- Privasi: pertanyaan, ringkasan data agregat, dan kode aplikasi sekarang dikirim ke penyedia pihak ketiga yang bukan Anthropic. Aturan privasi tetap: jawaban perorangan dan email tidak pernah dikirim. Pengguna sudah memilih penyedia ini.
+- Token Claude OAuth tidak dipakai lagi dan tidak perlu dipasang di Worker.
+- Temuan uji (2026-12-19): model `GLM-5.3-Flash` menalar dulu dan mengirim penalaran di bidang `reasoning` (bukan `content`); `max_tokens` kecil membuat jawaban kosong karena jatah habis untuk penalaran. Karena itu `max_tokens` dinaikkan seperti di atas, dan potongan `reasoning` di aliran diabaikan (tidak diteruskan ke browser).
+- Ukuran konteks terbukti: model menerima dan memahami `index.html` penuh (191.599 karakter) sehingga `baca_kode` tidak perlu dipotong per bagian; batas 220.000 karakter tetap dipertahankan sebagai pengaman.

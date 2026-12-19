@@ -42,6 +42,18 @@ Lewat aplikasi: buka menu **Users**, isi email Google, pilih peran, klik Add. Ko
 - `manifest.webmanifest`, `sw.js` (service worker: hanya menyimpan cangkang aplikasi; data Firebase tidak pernah disimpan), folder `icons/` dan `brand/` dari REDCO Brand Kit.
 - Setelah deploy baru, muat ulang halaman; `index.html` selalu diambil dari jaringan lebih dulu. Untuk memaksa semua klien memperbarui aset statis, naikkan `VERSION` di `sw.js`.
 
+## Asisten AI (hanya Owner dan Admin)
+
+Tombol "Asisten" di pojok kanan bawah membuka panel melayang yang bisa digeser. Panel ini menjawab pertanyaan tentang aplikasi, membukakan halaman, menarik data agregat, menggambar diagram (SVG), dan membaca kode aplikasi bila ditanya. Respondent tidak melihat tombolnya dan tidak mengunduh modulnya.
+
+- **Alur:** browser (`asisten/panel.js`) -> Worker Cloudflare `redco-asisten` di `https://asisten.redco.biz.id` -> model OpenAI-compatible. Worker memverifikasi ID token Firebase, memeriksa `admins/{email}`, lalu menghitung kuota global 150 pesan per hari (hari WIB) di Durable Object.
+- **Riwayat:** disimpan di Firestore `asisten/{uid}/percakapan/{id}/pesan/{n}`, hanya terbaca oleh pemiliknya (aturan di `firestore.rules`).
+- **Data:** alat `ambil_data` hanya membaca `agregat/{tahun}`; sel dengan kurang dari 5 responden disembunyikan. Jawaban per orang tidak pernah dikirim ke model.
+- **Lampiran:** `.txt`, `.md`, `.csv`, maksimal 5 MB, dibaca di browser dan hanya dikirim pada giliran itu.
+- **Kunci:** kunci model hanya ada sebagai secret Worker. Tidak ada kunci di repo atau di browser.
+- **Penyedia model dan privasi:** pertanyaan, agregat, dan (bila diminta) kode dikirim ke penyedia model pihak ketiga yang dikonfigurasi di Worker.
+- **Deploy ulang Worker:** `asisten/worker/deploy.mjs` (butuh variabel lingkungan Cloudflare dan `LLM_API_KEY`; lihat komentar di berkas itu). Tes: `node --test asisten/test asisten/worker/test`.
+
 ## Batasan
 
 - Halaman bersifat publik. Keamanan data bergantung sepenuhnya pada aturan Firestore dan daftar `invited`/`admins`, bukan pada kerahasiaan kode.
