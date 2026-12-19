@@ -109,3 +109,13 @@ Pilihan saya (dapat dikoreksi):
 - Sumber Worker disimpan di folder `asisten/worker/` pada repo; kodenya tidak berisi rahasia, jadi publiknya aman.
 - Origin pengembangan lokal (`http://localhost:8080`) ditambahkan ke daftar CORS hanya pada lingkungan uji.
 - Aturan Firestore `asisten/{uid}/...` ditambahkan ke `firestore.rules`; penerbitan ke Firebase mengikuti kesepakatan pengguna (lihat pertanyaan terbuka).
+
+## 9. Keputusan pengguna setelah pemeriksaan (menggantikan butir yang bertentangan)
+
+- **Bila uji kecil gagal:** tidak ada cadangan. Galat dari API ditampilkan apa adanya (kode dan pesan) di panel dan di hasil uji; tidak ada beralih ke API key.
+- **Deploy:** dilakukan oleh asisten (Claude) secara programatik lewat API Cloudflare di akun `snifferisme`, hanya paket gratis. Tidak ada biaya yang boleh timbul; bila suatu langkah butuh paket berbayar, langkah itu dihentikan dan dilaporkan.
+- **Pemakai:** 2 orang (Owner/Admin). Batas pesan: hanya batas global 150 pesan per hari (pertanyaan kode dihitung 5). Batas 40 per akun dibuang. Tidak ada pemantauan atau dasbor pemakaian.
+- **Penyimpanan penghitung batas:** token Cloudflare yang diberikan tidak memiliki izin KV. Pilihan saya: penghitung disimpan dalam Durable Object berbasis SQLite (tersedia di paket gratis), sehingga tidak butuh KV. Bila itu pun tidak tersedia, penghitung pakai Cache API Cloudflare sebagai cadangan sederhana (cukup untuk 2 pemakai).
+- **Alamat Worker:** token tidak dapat membaca subdomain workers.dev. Pilihan saya: aktifkan subdomain workers.dev bila izinnya ada; bila tidak, pasang rute pada zona `redco.biz.id` (mis. `asisten.redco.biz.id`) bila token memiliki izin DNS dan Routes. Bila keduanya tidak ada, pengguna menambah izin pada token atau mengaktifkan subdomain sekali di dasbor Cloudflare. Daftar putih CORS menyesuaikan alamat akhir.
+- **Rahasia:** token Cloudflare dan token Claude hanya dipakai lewat variabel lingkungan atau secret Worker, tidak ditulis ke berkas atau repo. Kedua token sudah tampil di percakapan, jadi pengguna diminta mencabut dan membuat ulang keduanya setelah deploy; pasang ulang token Claude baru sebagai secret Worker.
+- **Aturan Firestore:** diterbitkan oleh asisten lewat API Firebase Rules dengan service account yang sudah dipakai sebelumnya, dengan cadangan aturan lama disimpan dulu (cara yang sama seperti peluncuran sebelumnya).
