@@ -1249,6 +1249,11 @@ body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
 #app .sinst li+li{margin-top:7px}
 #app .sinst li::marker{color:var(--nila)}
 @media (max-width:640px){#app .sinst{font-size:12.5px;line-height:1.55}}
+/* === Tentang metode: Rumus dalam kotak nila === */
+#app ul.rumus{margin:12px 0 0;padding:16px 20px 16px 36px;border-radius:14px;background:var(--nilaGrad);color:#fff;font-size:12.5px;line-height:1.65;text-align:justify;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:6 3 3;box-shadow:0 10px 24px -14px rgba(28,37,99,.55)}
+#app ul.rumus li+li{margin-top:6px}
+#app ul.rumus li::marker{color:rgba(255,255,255,.75)}
+@media (max-width:640px){#app ul.rumus{padding:14px 16px 14px 30px}}
 </style>
 </head>
 <body data-state="splash">
@@ -1501,9 +1506,9 @@ body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
 <thead><tr><th scope="col">Pilar</th><th scope="col">Item kondisi</th><th scope="col">Dasar pemilihan item</th><th scope="col">Bobot</th></tr></thead>
 <tbody id="mtBody"></tbody></table></div>
 <h3 style="margin-top:26px">Rumus</h3>
-<ul style="color:var(--mut);padding-left:18px">
+<ul class="rumus">
 <li>Kondisi pilar = rata-rata skor item (1–5). Skor item tuntutan (JD, SCD) dibalik menjadi 6 − skor.</li>
-<li>Kebutuhan = maks(0, ekspektasi − kondisi), rentang 0–4. Kategori sementara: &lt; 0,5 rendah; &lt; 1 sedang; &lt; 1,5 tinggi; ≥ 1,5 sangat tinggi.</li>
+<li>Kebutuhan = maks(0, ekspektasi − kondisi), rentang 0–4. Kategori sementara: &lt;&nbsp;0,5 rendah; &lt;&nbsp;1 sedang; &lt;&nbsp;1,5 tinggi; ≥&nbsp;1,5 sangat tinggi.</li>
 <li>Indeks fit = Σ (bobot × (1 + kebutuhan) × cakupan) ÷ Σ (bobot × (1 + kebutuhan)).</li>
 <li>Cakupan (0–100) diberikan oleh portal berdasarkan rubrik tetap dan wajib disertai kutipan naskah.</li>
 </ul>
