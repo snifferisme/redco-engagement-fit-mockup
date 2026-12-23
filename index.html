@@ -1441,7 +1441,7 @@ body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
 </label>
 <div id="fileInfo" class="small" style="margin-top:8px" aria-live="polite"></div>
 </div>
-<div class="row"><label class="f" for="teks">Isi naskah <span class="small">(terisi otomatis dari berkas, atau tempel langsung)</span></label><textarea id="teks" rows="6" placeholder="Teks naskah kebijakan…"></textarea></div>
+<textarea id="teks" hidden style="display:none"></textarea>
 <div class="acts"><button type="button" id="contoh">Pakai naskah contoh</button><button type="submit" class="pri" id="go">Uji kesesuaian</button></div>
 <div id="status" aria-live="polite"></div>
 <div class="wait" id="wait" hidden role="dialog" aria-modal="true" aria-labelledby="waitT"><div class="box" id="waitBox">
@@ -2295,7 +2295,7 @@ Pegawai diharapkan meningkatkan kompetensi digital secara mandiri melalui platfo
 
 4. Pemantauan
 Biro SDM mengevaluasi pelaksanaan setiap enam bulan berdasarkan capaian target keluaran dan tingkat kehadiran daring.`};
-$('contoh').onclick = () => { $('judul').value = CONTOH.judul; $('tujuan').value = CONTOH.tujuan; $('teks').value = CONTOH.teks; $('fileInfo').textContent = 'Naskah contoh rekaan dimuat.'; };
+$('contoh').onclick = () => { $('judul').value = CONTOH.judul; $('tujuan').value = CONTOH.tujuan; $('teks').value = CONTOH.teks; namaBerkas = ''; bacaKe++; infoBerkas('ok', 'Naskah contoh rekaan dimuat.'); };
 
 // Jenis uji: rancangan (bawaan) atau kebijakan yang sudah diundangkan. Hanya pilihan isian dan bacaan hasil yang berbeda; rumusnya sama.
 const ujiKini = () => $('u2').checked ? 'berlaku' : 'rancangan';
@@ -2304,23 +2304,26 @@ function setUji(){
   $('ujiInfo').textContent = b ? 'Hasilnya menjadi bahan penyempurnaan kebijakan serupa di masa mendatang. Judul dan tujuan dibaca dari naskahnya.' : 'Hasilnya menjadi bahan perbaikan naskah sebelum uji coba.';
   $('judulRow').style.display = $('tujuanRow').style.display = b ? 'none' : ''; // dibaca dari naskahnya sendiri
   $('jenisR').hidden = b; $('jenisB').hidden = !b; $('contoh').style.display = b ? 'none' : '';
+  if (b && $('teks').value === CONTOH.teks) { $('teks').value = ''; infoBerkas('', ''); } // naskah contoh adalah rancangan rekaan
 }
 $('u1').onchange = $('u2').onchange = setUji; setUji();
 
 let namaBerkas = ''; // cadangan judul bila judul peraturan tidak terbaca
-$('teks').addEventListener('input', () => { namaBerkas = ''; });
+let bacaKe = 0; // hanya berkas terakhir yang dipilih yang dipakai
+function infoBerkas(k, t){ const c = $('fileInfo'); c.textContent = (k === 'ok' ? '✓ ' : '') + t; c.style.color = k === 'ok' ? 'var(--g)' : k === 'err' ? 'var(--r)' : ''; c.style.fontWeight = k ? '600' : ''; }
 
-async function readFile(f){
+async function readFile(f, lapor){
   const ext = f.name.split('.').pop().toLowerCase();
+  if (!['pdf', 'docx', 'txt', 'md'].includes(ext)) throw new Error('format tidak didukung; gunakan PDF, DOCX, atau TXT');
   if (ext === 'pdf') {
-    if (!window.pdfjsLib) throw new Error('pembaca PDF belum termuat; tempel teksnya langsung');
+    if (!window.pdfjsLib) throw new Error('pembaca PDF belum termuat; muat ulang halaman lalu coba lagi');
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
     const doc = await pdfjsLib.getDocument({data: await f.arrayBuffer()}).promise;
     let out = '';
-    for (let i = 1; i <= doc.numPages; i++) { const c = await (await doc.getPage(i)).getTextContent(); out += `\n[hlm. ${i}]\n` + c.items.map(t => t.str + (t.hasEOL ? '\n' : ' ')).join(''); $('fileInfo').textContent = `Membaca ${f.name}: halaman ${i} dari ${doc.numPages}…`; }
+    for (let i = 1; i <= doc.numPages; i++) { const c = await (await doc.getPage(i)).getTextContent(); out += `\n[hlm. ${i}]\n` + c.items.map(t => t.str + (t.hasEOL ? '\n' : ' ')).join(''); lapor(`Membaca ${f.name}: halaman ${i} dari ${doc.numPages}…`); }
     return {text: out.trim(), pages: doc.numPages};
   }
-  if (ext === 'docx') { if (!window.mammoth) throw new Error('pembaca DOCX belum termuat; tempel teksnya langsung'); const r = await mammoth.extractRawText({arrayBuffer: await f.arrayBuffer()}); return {text: r.value.trim()}; }
+  if (ext === 'docx') { if (!window.mammoth) throw new Error('pembaca DOCX belum termuat; muat ulang halaman lalu coba lagi'); const r = await mammoth.extractRawText({arrayBuffer: await f.arrayBuffer()}); return {text: r.value.trim()}; }
   return {text: (await f.text()).trim()};
 }
 let toastT = 0;
@@ -2338,11 +2341,16 @@ const waitUI = (() => {
   };
 })();
 async function takeFile(f){
-  if (!f) return; $('fileInfo').textContent = `Membaca ${f.name}…`;
-  try { const r = await readFile(f); $('teks').value = r.text; namaBerkas = f.name.replace(/\.[^.]+$/, ''); toast(`Naskah berhasil diunggah: ${f.name}`); $('fileInfo').textContent = `${f.name} terbaca: ${r.pages ? r.pages + ' halaman, ' : ''}${r.text.length.toLocaleString('id-ID')} karakter.` + (r.text.length < 200 ? ' Teks sangat sedikit; bila PDF hasil pindaian, tempel teksnya manual.' : ''); }
-  catch (e) { $('fileInfo').textContent = 'Berkas tidak terbaca: ' + e.message; }
+  if (!f) return; const ke = ++bacaKe; $('teks').value = ''; namaBerkas = ''; infoBerkas('', `Membaca ${f.name}…`);
+  try {
+    const r = await readFile(f, s => { if (ke === bacaKe) infoBerkas('', s); }); if (ke !== bacaKe) return;
+    const isi = r.text.replace(/\[hlm\. \d+\]/g, '').replace(/\s+/g, ' ').trim().length;
+    if (isi < 200 || (r.pages && isi / r.pages < 60)) { infoBerkas('err', `${f.name} tidak terbaca: teksnya kosong atau terlalu sedikit. Bila berkas ini hasil pindai, gunakan PDF yang teksnya dapat disalin atau berkas DOCX.`); return; }
+    $('teks').value = r.text; namaBerkas = f.name.replace(/\.[^.]+$/, ''); $('status').innerHTML = '';
+    infoBerkas('ok', `${f.name} terbaca${r.pages ? ` (${r.pages} halaman)` : ''}.` + (r.text.length > MAX ? ' Naskah ini panjang; hanya 120.000 karakter pertama yang dibaca.' : '')); toast(`Naskah berhasil diunggah: ${f.name}`);
+  } catch (e) { if (ke === bacaKe) infoBerkas('err', `${f.name} tidak terbaca: ${e.message}`); }
 }
-$('file').onchange = e => takeFile(e.target.files[0]);
+$('file').onchange = e => { const f = e.target.files[0]; takeFile(f); e.target.value = ''; }; // dikosongkan agar berkas yang sama bisa dipilih ulang
 const dr = $('drop');
 dr.ondragover = e => { e.preventDefault(); dr.classList.add('on'); };
 dr.ondragleave = () => dr.classList.remove('on');
@@ -2518,7 +2526,7 @@ $('f').onsubmit = async e => {
   if (!gr || !gr.all.gap || !Object.keys(gr.all.gap).length) { st.innerHTML = `<div class="err">Profil pegawai belum cukup. Butuh minimal ${MINN} responden survei pada profil yang dipilih.</div>`; return; }
   const brl = ujiKini() === 'berlaku', judulCad = namaBerkas; let judul = brl ? '' : $('judul').value.trim() || 'Tanpa judul'; const tujuan = brl ? '' : $('tujuan').value.trim(), uji = ujiKini(), jenis = document.querySelector(`input[name=${uji === 'berlaku' ? 'jenisB' : 'jenis'}]:checked`).value;
   let teks = $('teks').value.trim();
-  if (teks.length < 100) { st.innerHTML = '<div class="err">Isi naskah belum ada atau terlalu pendek. Unggah berkas, tempel teks, atau pakai naskah contoh.</div>'; return; }
+  if (teks.length < 100) { st.innerHTML = '<div class="err">Naskah belum ada atau belum selesai dibaca. Unggah berkas PDF, DOCX, atau TXT terlebih dahulu.</div>'; return; }
   if (!sample) { try { sample = await window.claude?.use?.('sample'); } catch (x) {} }
   if (!sample) { st.innerHTML = '<div class="err">Analisis naskah dinonaktifkan pada versi ini. Profil dan riwayat tetap bisa dilihat.</div>'; return; }
   let cut = false; if (teks.length > MAX) { teks = teks.slice(0, MAX); cut = true; }
