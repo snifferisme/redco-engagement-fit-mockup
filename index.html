@@ -1393,7 +1393,7 @@ body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
 <div class="dG">
 <section class="panel spot" aria-labelledby="dbH">
 <div class="acts" style="align-items:center"><h3 id="dbH">Harapan vs kondisi</h3><div class="seg" id="dbSeg" role="group" aria-label="Pilih generasi"></div></div>
-<div class="lg" style="margin-top:8px"><span><i style="background:#fff;border:2px solid #8796AB;border-radius:50%"></i>Kondisi sekarang</span><span><i id="dbLgH" style="border-radius:50%"></i><span id="dbLgT">Harapan</span></span><span>Angka kanan = selisih (0–4)</span></div>
+<div class="lg" style="margin-top:8px"><span><i style="background:#fff;border:2px solid #8796AB;border-radius:50%"></i>Kondisi sekarang</span><span><i id="dbLgH" style="border-radius:50%"></i>Harapan</span><span>Angka kanan = selisih (0–4)</span></div>
 <div id="dbBox" style="margin-top:6px"></div>
 </section>
 <section class="panel spot" aria-labelledby="trH">
@@ -1508,7 +1508,7 @@ body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
 <h3 style="margin-top:26px">Rumus</h3>
 <ul class="rumus">
 <li>Kondisi pilar = rata-rata skor item (1–5). Skor item tuntutan (JD, SCD) dibalik menjadi 6 − skor.</li>
-<li>Kebutuhan = maks(0, ekspektasi − kondisi), rentang 0–4. Untuk profil dari survei utama disertasi (n = 707), yang tidak memuat butir kepentingan, ekspektasi diganti kondisi ideal (5) sehingga keenam pilar dianggap sama penting. Kategori sementara: &lt;&nbsp;0,5 rendah; &lt;&nbsp;1 sedang; &lt;&nbsp;1,5 tinggi; ≥&nbsp;1,5 sangat tinggi.</li>
+<li>Kebutuhan = maks(0, ekspektasi − kondisi), rentang 0–4. Kategori sementara: &lt;&nbsp;0,5 rendah; &lt;&nbsp;1 sedang; &lt;&nbsp;1,5 tinggi; ≥&nbsp;1,5 sangat tinggi.</li>
 <li>Indeks fit = Σ (bobot × (1 + kebutuhan) × cakupan) ÷ Σ (bobot × (1 + kebutuhan)).</li>
 <li>Cakupan (0–100) diberikan oleh portal berdasarkan rubrik tetap dan wajib disertai kutipan naskah.</li>
 </ul>
@@ -1516,7 +1516,7 @@ body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
 <aside class="side"><div class="card" style="background:rgba(236,240,255,.75)">
 <h3>Status instrumen</h3>
 <ul class="sinst">
-<li>Bentuk ringkas terdiri atas 12 item, dua item per pilar, yang dipilih dari 38 item anteseden. Draf disertasi tidak memuat <i>outer loading</i> per item sehingga pemilihan didasarkan pada bobot indikator yang signifikan dan korelasi item-total. Apabila Lampiran 037–038 menunjukkan nilai <i>loading</i> yang berbeda, item dapat diganti. Redaksi seluruh item mengikuti kuesioner survei utama (Lampiran 034).</li>
+<li>Bentuk ringkas terdiri atas 12 item, dua item per pilar, yang dipilih dari 38 item anteseden. Draf disertasi tidak memuat <i>outer loading</i> per item sehingga pemilihan didasarkan pada bobot indikator yang signifikan dan korelasi item-total. Apabila Lampiran 037–038 menunjukkan nilai <i>loading</i> yang berbeda, item dapat diganti. Item bertanda “sementara” disusun berdasarkan indikator pada Tabel 4.14.</li>
 <li>Enam item ekspektasi dan enam kolom cerita merupakan tambahan aplikasi, bukan bagian dari instrumen tervalidasi. Reliabilitas dan validitas bentuk ringkas ini belum diuji.</li>
 <li>Cerita pegawai hanya dapat dibaca oleh peneliti. Portal merangkum cerita tersebut menjadi tema per pilar; hanya tema yang ditampilkan kepada pengguna lain dan digunakan dalam uji kebijakan.</li>
 <li>Penilaian cakupan naskah dan perangkuman cerita dilakukan secara otomatis oleh portal dengan model bahasa (kecerdasan artifisial); hasilnya perlu ditelaah oleh tim penyusun sebelum digunakan.</li>
@@ -1793,19 +1793,19 @@ const P = [
  {no:'V', s:'Perlindungan & pemulihan', n:'Perlindungan dan pemulihan', d:'Rencana kapasitas pada periode sibuk, batas eskalasi di luar jam kerja, waktu pemulihan, pencegahan kelelahan.', imp:'Ada batas yang jelas pada lembur dan cukup waktu untuk beristirahat serta memulihkan energi.'},
  {no:'VI', s:'Dukungan luar kerja', n:'Dukungan sosial luar pekerjaan', d:'Jadwal yang dapat diprediksi, waktu non-kerja dan keluarga dihormati, privasi pegawai dijaga (extra-work social resources).', imp:'Waktu saya bersama keluarga dan orang terdekat dihormati, dengan jadwal kerja yang dapat diperkirakan.'}
 ];
-// Bentuk ringkas: 2 item per pilar. Redaksi mengikuti kuesioner survei utama (Lampiran 034).
+// Bentuk ringkas: 2 item per pilar. f = redaksi final dari draf; s = redaksi sementara dari indikator Tabel 4.14
 const ITEMS = [
  ['I','JRP1','f','Saya memiliki kejelasan mengenai peran dan tanggung jawab dalam pekerjaan.'],
  ['I','JRO2','f','Organisasi memberi saya kesempatan mengembangkan kompetensi yang relevan dengan pekerjaan saya.'],
- ['II','PR3','f','Saya mampu bangkit kembali setelah mengalami kesulitan dalam pekerjaan.'],
- ['II','PR4','f','Saya mampu mengelola emosi ketika menghadapi tekanan pekerjaan.'],
+ ['II','PR3','s','Saya mampu bangkit kembali setelah mengalami kesulitan dalam pekerjaan.'],
+ ['II','PR4','s','Saya mampu mengelola emosi ketika menghadapi tekanan dalam pekerjaan.'],
  ['III','JD5','f','Prosedur atau sistem kerja yang berlaku menghambat penyelesaian pekerjaan saya.'],
- ['III','JD6','f','Perubahan kebijakan atau prioritas yang cepat membuat pekerjaan saya sulit direncanakan.'],
+ ['III','JD6','s','Kebijakan atau prioritas pekerjaan saya berubah dengan cepat.'],
  ['IV','SCD2','f','Saya merasa sungkan menyampaikan kritik atau ketidaksetujuan dalam forum kerja.'],
  ['IV','SCD3','f','Saya khawatir mendapat penilaian negatif ketika menyampaikan kritik atau masukan perbaikan.'],
  ['V','JD2','f','Tenggat waktu yang sempit membuat saya harus menyelesaikan pekerjaan melebihi jam kerja.'],
- ['V','JD8','f','Tingginya tuntutan pekerjaan membatasi kesempatan saya untuk beristirahat dan memulihkan energi.'],
- ['VI','ESR1','f','Orang terdekat saya bersedia mendengarkan ketika saya perlu bercerita tentang pekerjaan.'],
+ ['V','JD8','s','Kesempatan saya untuk beristirahat dan memulihkan energi terbatas.'],
+ ['VI','ESR1','s','Saya memiliki orang terdekat yang bersedia mendengarkan pengalaman kerja saya.'],
  ['VI','ESR5','f','Interaksi dengan orang terdekat membantu saya memulihkan diri dari tekanan pekerjaan.']
 ];
 const MAP = {I:{p:['JRP1','JRO2']}, II:{p:['PR3','PR4']}, III:{r:['JD5','JD6']}, IV:{r:['SCD2','SCD3']}, V:{r:['JD2','JD8']}, VI:{p:['ESR1','ESR5']}};
@@ -1817,7 +1817,7 @@ const LKI = ['Tidak penting','Kurang penting','Cukup penting','Penting','Sangat 
 const LV = ['Rendah','Sedang','Tinggi','Sangat tinggi'];
 const G = ['X','Y','Z'];
 const BETA = {I:{all:.360,X:.130,Y:.305,Z:.436}, II:{all:.303,X:.595,Y:.329,Z:.140}};
-const genOf = y => y >= 1965 && y <= 1976 ? 'X' : y >= 1977 && y <= 1994 ? 'Y' : y >= 1995 && y <= 2010 ? 'Z' : 'L';
+const genOf = y => y >= 1965 && y <= 1980 ? 'X' : y >= 1981 && y <= 1996 ? 'Y' : y >= 1997 && y <= 2012 ? 'Z' : 'L';
 const keyOf = s => String(s || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 const lvl = g => g == null ? null : g < .5 ? 0 : g < 1 ? 1 : g < 1.5 ? 2 : 3;
 
@@ -1884,7 +1884,7 @@ function stepHtml(){
   if (st.k === 'data') return `<h3>${st.t}</h3>
    <div class="row" style="margin-top:16px"><label class="f" for="sInst">Instansi tempat Anda bekerja</label><input id="sInst" type="text" list="instList" value="${esc(S.inst)}" placeholder="Tulis nama instansi lengkap"><datalist id="instList">${instOptions().map(o => `<option value="${esc(o.label)}"></option>`).join('')}</datalist><div class="small" style="margin-top:6px">Pilih dari daftar bila instansi Anda sudah ada, agar jawaban terkumpul di kelompok yang sama.</div></div>
    <div class="row"><label class="f" for="sUnit">Unit kerja <span class="small">(opsional)</span></label><input id="sUnit" type="text" list="unitList" value="${esc(S.unit)}" placeholder="mis. Bidang Pelayanan" maxlength="80"><datalist id="unitList">${unitOptions(keyOf(S.inst)).map(o => `<option value="${esc(o)}"></option>`).join('')}</datalist><div class="small" style="margin-top:6px">Dipakai untuk membandingkan unit kerja. Rata-rata unit hanya tampil bila unit itu berisi minimal ${MINN} responden.</div></div>
-   <div class="row"><label class="f" for="sLahir">Tahun lahir</label><input id="sLahir" type="number" inputmode="numeric" min="1950" max="2010" value="${esc(S.lahir)}" style="max-width:200px"><div class="small" style="margin-top:6px" id="genInfo"></div></div>
+   <div class="row"><label class="f" for="sLahir">Tahun lahir</label><input id="sLahir" type="number" inputmode="numeric" min="1950" max="2012" value="${esc(S.lahir)}" style="max-width:200px"><div class="small" style="margin-top:6px" id="genInfo"></div></div>
    <label class="chk" for="sOk"><input type="checkbox" id="sOk"${S.ok ? ' checked' : ''}><span>Saya memahami tujuan survei ini dan bersedia jawaban saya diolah sebagai rata-rata kelompok.</span></label>`;
   if (st.k === 'kirim') { const miss = missing(); return `<h3>${st.t}</h3><p style="margin:10px 0 0">${miss.length ? `Masih ada ${miss.length} isian wajib yang kosong, di bagian: ${esc([...new Set(miss.map(m => m.step))].join(', '))}.` : 'Semua isian wajib sudah lengkap. Tekan Kirim untuk menyimpan.'}</p><p class="small" style="margin:10px 0 0">Instansi: ${esc(S.inst || '–')} · ${esc(genLabel(genOf(+S.lahir)))}</p>`; }
   const p = P.find(x => x.no === st.k);
@@ -1897,7 +1897,7 @@ function stepHtml(){
 const genLabel = g => g === 'L' ? 'di luar Gen X/Y/Z' : g ? 'Gen ' + g : '–';
 function missing(){
   const m = [];
-  if (!S.inst.trim()) m.push({step: STEPS[0].t}); if (!(+S.lahir >= 1950 && +S.lahir <= 2010)) m.push({step: STEPS[0].t}); if (!S.ok) m.push({step: STEPS[0].t});
+  if (!S.inst.trim()) m.push({step: STEPS[0].t}); if (!(+S.lahir >= 1950 && +S.lahir <= 2012)) m.push({step: STEPS[0].t}); if (!S.ok) m.push({step: STEPS[0].t});
   ITEMS.forEach(x => { if (!S.a[x[1]]) m.push({step: 'Pilar ' + x[0]}); });
   P.forEach(p => { if (!S.p[p.no]) m.push({step: 'Pilar ' + p.no}); });
   return m;
@@ -1945,20 +1945,19 @@ function scores(d){
   P.forEach(p => { const m = MAP[p.no]; const ids = m.p || m.r; const v = ids.map(i => +d.a?.[i]).filter(x => x >= 1 && x <= 5); if (v.length) { const mean = v.reduce((a, b) => a + b, 0) / v.length; out.cond[p.no] = m.r ? 6 - mean : mean; } const im = +d.p?.[p.no]; if (im >= 1) out.imp[p.no] = im; });
   return out;
 }
-// ideal = true: profil tanpa butir kepentingan (survei utama disertasi); pembandingnya kondisi ideal (5), bukan harapan.
-function cell(list, ideal){
+function cell(list){
   const c = {n: list.length, cond:{}, imp:{}, gap:{}, item:{}};
   ITEMS.forEach(x => { const v = list.map(r => r.item?.[x[1]]).filter(isFinite); if (v.length) c.item[x[1]] = v.reduce((a, b) => a + b, 0) / v.length; });
-  P.forEach(p => { const cs = list.map(x => x.cond[p.no]).filter(isFinite), is = ideal ? cs.map(() => 5) : list.map(x => x.imp[p.no]).filter(isFinite); if (cs.length) c.cond[p.no] = cs.reduce((a, b) => a + b, 0) / cs.length; if (is.length) c.imp[p.no] = is.reduce((a, b) => a + b, 0) / is.length; if (cs.length && is.length) c.gap[p.no] = Math.max(0, c.imp[p.no] - c.cond[p.no]); });
+  P.forEach(p => { const cs = list.map(x => x.cond[p.no]).filter(isFinite), is = list.map(x => x.imp[p.no]).filter(isFinite); if (cs.length) c.cond[p.no] = cs.reduce((a, b) => a + b, 0) / cs.length; if (is.length) c.imp[p.no] = is.reduce((a, b) => a + b, 0) / is.length; if (cs.length && is.length) c.gap[p.no] = Math.max(0, c.imp[p.no] - c.cond[p.no]); });
   return c;
 }
 function aggregate(rows, suppress, yr = TAHUN){
-  const groups = {}; const all = []; const ideal = rows.some(r => r.tahun === yr && !r.sim && P.some(p => !(+r.p?.[p.no] >= 1)));
-  rows.filter(r => r.tahun === yr).forEach(r => { const sc = {...scores(r), gen: r.gen, ukey: r.ukey || '', unit: r.unit || ''}; if (!r.sim) all.push(sc); (groups[r.ikey] ??= {label: r.instansi, sim: !!r.sim, kat: !!r.kat, list: []}).list.push(sc); });
-  const cellG = (list, sim) => { const id = ideal && !sim, o = {n: list.length, ideal: id, all: cell(list, id), gen: {}}; G.forEach(g => { o.gen[g] = cell(list.filter(x => x.gen === g), id); }); if (suppress) { if (o.all.n < MINN) o.all = {n: o.all.n}; G.forEach(g => { if (o.gen[g].n < MINN) o.gen[g] = {n: o.gen[g].n}; }); } return o; };
-  const build = (label, list, sim, units) => { const o = {label, sim: !!sim, ...cellG(list, sim)}; if (units) { const um = {}; list.forEach(x => { if (x.ukey) (um[x.ukey] ??= {label: x.unit, list: []}).list.push(x); }); o.units = {}; Object.entries(um).forEach(([k, v]) => { if (suppress && v.list.length < MINN) return; o.units[k] = {label: v.label, ...cellG(v.list, sim)}; }); } return o; };
+  const groups = {}; const all = [];
+  rows.filter(r => r.tahun === yr).forEach(r => { const sc = {...scores(r), gen: r.gen, ukey: r.ukey || '', unit: r.unit || ''}; if (!r.sim) all.push(sc); (groups[r.ikey] ??= {label: r.instansi, sim: !!r.sim, list: []}).list.push(sc); });
+  const cellG = (list) => { const o = {n: list.length, all: cell(list), gen: {}}; G.forEach(g => { o.gen[g] = cell(list.filter(x => x.gen === g)); }); if (suppress) { if (o.all.n < MINN) o.all = {n: o.all.n}; G.forEach(g => { if (o.gen[g].n < MINN) o.gen[g] = {n: o.gen[g].n}; }); } return o; };
+  const build = (label, list, sim, units) => { const o = {label, sim: !!sim, ...cellG(list)}; if (units) { const um = {}; list.forEach(x => { if (x.ukey) (um[x.ukey] ??= {label: x.unit, list: []}).list.push(x); }); o.units = {}; Object.entries(um).forEach(([k, v]) => { if (suppress && v.list.length < MINN) return; o.units[k] = {label: v.label, ...cellG(v.list)}; }); } return o; };
   const out = {tahun: yr, n: all.length, groups: {'*': build('Semua instansi (data nyata)', all)}};
-  Object.entries(groups).forEach(([k, v]) => { out.groups[k] = build(v.label, v.list, v.sim, true); if (v.kat) out.groups[k].kat = true; });
+  Object.entries(groups).forEach(([k, v]) => out.groups[k] = build(v.label, v.list, v.sim, true));
   return out;
 }
 let lastAggJson = '';
@@ -1971,7 +1970,7 @@ async function publishAgg(){
 function defGroup(a){ const e = Object.entries(a.groups); const ok = e.filter(([k, v]) => v.all?.gap && Object.keys(v.all.gap).length); const real = ok.filter(([k, v]) => !v.sim).sort((x, y) => (x[0] === '*' ? -1 : 0) - (y[0] === '*' ? -1 : 0)); return (real[0] || ok.sort((x, y) => y[1].n - x[1].n)[0] || e[0])[0]; }
 function profileSrc(){ return owner && RAW.length ? aggregate(RAW, false) : AGG; }
 function unitOptions(ik){ const g = profileSrc()?.groups?.[ik]; return g?.units ? Object.values(g.units).map(u => u.label) : []; }
-function instOptions(){ const a = profileSrc(); return a ? Object.entries(a.groups).filter(([k, v]) => k !== '*' && !v.sim && !v.kat).map(([k, v]) => ({k, label: v.label, n: v.n})) : []; }
+function instOptions(){ const a = profileSrc(); return a ? Object.entries(a.groups).filter(([k, v]) => k !== '*' && !v.sim).map(([k, v]) => ({k, label: v.label, n: v.n})) : []; }
 
 // ---------- profile view ----------
 const GC = {X:'#3F5FD8', Y:'#9C2F6B', Z:'#0E9C8B'};
@@ -1981,14 +1980,13 @@ function tipShow(e, html){ const t = $('dTip'), r = $('dash').getBoundingClientR
 function tipHide(){ $('dTip').classList.remove('on'); }
 function ring(v, max, col, txt){ const c = 2 * Math.PI * 36, f = Math.max(0, Math.min(1, v / max)); return `<svg class="ring" viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="36" fill="none" stroke="#E7ECF3" stroke-width="9"/><circle cx="43" cy="43" r="36" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(c * f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 43 43)"/><text x="43" y="49" text-anchor="middle" font-size="18" font-weight="800" fill="#151C40" font-family="Plus Jakarta Sans,sans-serif">${txt}</text></svg>`; }
 function countUp(el){ const end = parseFloat(el.dataset.v), dec = +(el.dataset.d || 0); if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = fmt(end, dec); return; } const t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(end * e, dec); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
-const hLbl = gr => gr?.ideal ? 'kondisi ideal' : 'harapan', cap = t => t[0].toUpperCase() + t.slice(1);
 function radar(gr){
   const cx = 220, cy = 205, R = 150, MX = 2.5, ang = i => -Math.PI / 2 + i * Math.PI / 3, pt = (i, v) => [cx + R * (v / MX) * Math.cos(ang(i)), cy + R * (v / MX) * Math.sin(ang(i))];
   let g = '';
   [.5, 1, 1.5, 2, 2.5].forEach((v, k) => { const pts = P.map((_, i) => pt(i, v).map(n => n.toFixed(1)).join(',')).join(' '); g += `<polygon points="${pts}" fill="${k === 3 ? 'rgba(224,106,43,.04)' : 'none'}" stroke="${k === 1 || k === 2 ? '#D2D9EE' : '#E3E8F4'}" stroke-width="1"/>`; });
   [[.5,'0,5'],[1,'1'],[1.5,'1,5'],[2,'2']].forEach(([v, l]) => { const [x, y] = pt(0, v); g += `<text x="${x + 5}" y="${y + 3}" font-size="10" fill="#6B7A90">${l}</text>`; });
   P.forEach((p, i) => { const [x, y] = pt(i, MX), [lx, ly] = pt(i, MX + .38); g += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#E3E9F1"/><text x="${lx.toFixed(1)}" y="${(ly - 4).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="700" fill="#A4570F">${p.no}</text><text x="${lx.toFixed(1)}" y="${(ly + 12).toFixed(1)}" text-anchor="middle" font-size="13" fill="#3F4E64">${esc(p.s)}</text>`; });
-  G.forEach((gn, k) => { const ce = gr.gen[gn]; if (!ce.gap || !Object.keys(ce.gap).length || (!rdOn[gn] && dGen !== gn)) return; const dim = dGen !== 'all' && dGen !== gn; const pts = P.map((p, i) => pt(i, ce.gap[p.no] ?? 0)); g += `<g class="poly" style="animation-delay:${k * 120}ms;opacity:${dim ? .16 : 1}${dim ? ';pointer-events:none' : ''}"><polygon points="${pts.map(q => q.map(n => n.toFixed(1)).join(',')).join(' ')}" fill="${GC[gn]}" fill-opacity="${dGen === gn ? .26 : .14}" stroke="${GC[gn]}" stroke-width="${dGen === gn ? 3 : 2}" stroke-linejoin="round"/>${pts.map((q, i) => `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="5" fill="${GC[gn]}" stroke="#fff" stroke-width="2"/><circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="13" fill="transparent" data-tip="${esc(`<b>Gen ${gn} · Pilar ${P[i].no}</b>${P[i].s}<br>Selisih ${fmt(ce.gap[P[i].no])} · ${LV[lvl(ce.gap[P[i].no])]}<br>${hLbl(gr)} ${fmt(ce.imp[P[i].no], 1)} · kondisi ${fmt(ce.cond[P[i].no], 1)}`)}"/>`).join('')}</g>`; });
+  G.forEach((gn, k) => { const ce = gr.gen[gn]; if (!ce.gap || !Object.keys(ce.gap).length || (!rdOn[gn] && dGen !== gn)) return; const dim = dGen !== 'all' && dGen !== gn; const pts = P.map((p, i) => pt(i, ce.gap[p.no] ?? 0)); g += `<g class="poly" style="animation-delay:${k * 120}ms;opacity:${dim ? .16 : 1}${dim ? ';pointer-events:none' : ''}"><polygon points="${pts.map(q => q.map(n => n.toFixed(1)).join(',')).join(' ')}" fill="${GC[gn]}" fill-opacity="${dGen === gn ? .26 : .14}" stroke="${GC[gn]}" stroke-width="${dGen === gn ? 3 : 2}" stroke-linejoin="round"/>${pts.map((q, i) => `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="5" fill="${GC[gn]}" stroke="#fff" stroke-width="2"/><circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="13" fill="transparent" data-tip="${esc(`<b>Gen ${gn} · Pilar ${P[i].no}</b>${P[i].s}<br>Selisih ${fmt(ce.gap[P[i].no])} · ${LV[lvl(ce.gap[P[i].no])]}<br>harapan ${fmt(ce.imp[P[i].no], 1)} · kondisi ${fmt(ce.cond[P[i].no], 1)}`)}"/>`).join('')}</g>`; });
   return `<svg class="radar" viewBox="-40 -6 520 432" role="img" aria-label="Radar kebutuhan per pilar untuk Gen X, Y, dan Z">${g}</svg>`;
 }
 function dumbbell(gr){
@@ -1996,7 +1994,7 @@ function dumbbell(gr){
   $('dbLgH').style.background = col;
   if (!ce.gap || !Object.keys(ce.gap).length) return `<p class="small">Data generasi ini belum cukup (minimal ${MINN} responden).</p>`;
   const X = v => ((v - 1) / 4 * 100);
-  return `<div class="dbax"><span></span><div><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><span></span></div>` + P.map(p => { const c = ce.cond[p.no], h = ce.imp[p.no], gp = ce.gap[p.no], l = lvl(gp); const tip = esc(`<b>Pilar ${p.no} · ${p.s}</b>${cap(hLbl(gr))} ${fmt(h, 2)} · kondisi ${fmt(c, 2)}<br>Selisih ${fmt(gp)} (${LV[l]})`); return `<div class="db" data-tip="${tip}"><div class="nm"><b>${p.no}</b>${esc(p.s)}</div><svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="15" x2="100" y2="15" stroke="#EEF2F7" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke"/><line x1="${X(c)}" y1="15" x2="${X(Math.max(h, c))}" y2="15" stroke="${col}" stroke-opacity=".55" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><span class="gv" style="color:${l >= 2 ? '#A4570F' : '#18263C'}">${fmt(gp, 2)}</span></div>`; }).join('');
+  return `<div class="dbax"><span></span><div><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><span></span></div>` + P.map(p => { const c = ce.cond[p.no], h = ce.imp[p.no], gp = ce.gap[p.no], l = lvl(gp); const tip = esc(`<b>Pilar ${p.no} · ${p.s}</b>Harapan ${fmt(h, 2)} · kondisi ${fmt(c, 2)}<br>Selisih ${fmt(gp)} (${LV[l]})`); return `<div class="db" data-tip="${tip}"><div class="nm"><b>${p.no}</b>${esc(p.s)}</div><svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="15" x2="100" y2="15" stroke="#EEF2F7" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke"/><line x1="${X(c)}" y1="15" x2="${X(Math.max(h, c))}" y2="15" stroke="${col}" stroke-opacity=".55" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><span class="gv" style="color:${l >= 2 ? '#A4570F' : '#18263C'}">${fmt(gp, 2)}</span></div>`; }).join('');
 }
 function dumbDots(gr){ // dots drawn in HTML to keep them round in stretched svg
   const ce = dGen === 'all' ? gr.all : gr.gen[dGen], col = dGen === 'all' ? '#E58A1F' : GC[dGen]; if (!ce.gap) return;
@@ -2007,7 +2005,7 @@ function renderProfile(){
   if (!a) { $('pfCmp').innerHTML = ''; $('pegEdit').innerHTML = ''; $('pfAct').innerHTML = ''; $('pfTrend').innerHTML = ''; $('pfKpi').innerHTML = ''; $('pfHeat').innerHTML = ''; $('rdBox').innerHTML = ''; $('dbBox').innerHTML = ''; $('pfFoot').textContent = db ? 'Belum ada jawaban survei untuk tahun ' + TAHUN + '. Mulai dari tab Isi survei.' : 'Memuat data…'; sel.innerHTML = ''; return; }
   sel.innerHTML = Object.entries(a.groups).map(([k, v]) => `<option value="${esc(k)}"${k === cur ? ' selected' : ''}>${esc(v.label)} (${v.n} responden)</option>`).join('');
   const gr = a.groups[sel.value] || a.groups['*'];
-  $('pfSim').hidden = !gr.sim; $('pfYear').textContent = TAHUN; $('pfValid').textContent = 'berlaku sampai survei ' + (TAHUN + 1); CUR = {gr, a}; $('acSub').textContent = `Diurutkan dari selisih ${hLbl(gr)} dan kondisi terbesar. Langkah adalah usulan awal untuk dibahas biro SDM bersama unit kerja.`; $('dbH').textContent = cap(hLbl(gr)) + ' vs kondisi'; $('dbLgT').textContent = cap(hLbl(gr)); $('pfHead').textContent = gr.label.replace(/^SIMULASI · /, '');
+  $('pfSim').hidden = !gr.sim; $('pfYear').textContent = TAHUN; $('pfValid').textContent = 'berlaku sampai survei ' + (TAHUN + 1); CUR = {gr, a}; $('pfHead').textContent = gr.label.replace(/^SIMULASI · /, '');
   const CE = dGen === 'all' ? gr.all : gr.gen[dGen], GL = dGen === 'all' ? 'semua generasi' : 'Gen ' + dGen;
   const gaps = P.map(p => [p, CE.gap?.[p.no]]).filter(x => x[1] != null).sort((x, y) => y[1] - x[1]);
   const top = gaps[0], avg = gaps.length ? gaps.reduce((s, x) => s + x[1], 0) / gaps.length : null, hot = gaps.filter(x => lvl(x[1]) >= 2).length;
@@ -2029,9 +2027,9 @@ ${partTile(gr, CE, GL)}
   renderActions(gr, CE, GL); renderTrend(gr); renderCompare(a, gr); renderPegEdit(gr);
   $('dbBox').innerHTML = dumbbell(gr); dumbDots(gr);
   const cols = [['all','Semua generasi'], ...G.map(g => [g, 'Gen ' + g])];
-  $('pfHeat').innerHTML = `<thead><tr><th scope="col">Pilar</th>${cols.map(c => `<th scope="col">${c[0] === 'all' ? '' : `<i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${GC[c[0]]};margin-right:6px"></i>`}${c[0] === 'all' ? 'Semua' : c[1]}<br><span style="font-weight:400">n ${c[0] === 'all' ? gr.n : gr.gen[c[0]].n}</span></th>`).join('')}</tr></thead><tbody>${P.map(p => `<tr><th scope="row" title="${esc(p.n)}"><b style="color:#A4570F">${p.no}</b> ${esc(p.s)}</th>${cols.map(c => { const ce = c[0] === 'all' ? gr.all : gr.gen[c[0]]; const g = ce.gap?.[p.no]; const l = lvl(g); const [bg, fg] = heatColor(l); const hl = dGen !== 'all' && c[0] === dGen, dm = dGen !== 'all' && c[0] !== dGen && c[0] !== 'all'; return `<td style="background:${bg};color:${fg};${hl ? 'box-shadow:0 0 0 3px ' + GC[dGen] + ';' : ''}${dm ? 'opacity:.45;' : ''}"${g == null ? '' : ` data-tip="${esc(`<b>${c[1]} · Pilar ${p.no}</b>Selisih ${fmt(g)}<br>${hLbl(gr)} ${fmt(ce.imp[p.no], 2)} · kondisi ${fmt(ce.cond[p.no], 2)}`)}"`}>${g == null ? `<b>–</b><small>${ce.n < MINN ? 'kurang dari ' + MINN + ' responden' : 'belum ada data'}</small>` : `<b style="font-size:17px">${fmt(g)}</b><small>${l === 3 ? 'Mendesak' : LV[l]}</small>`}</td>`; }).join('')}</tr>`).join('')}</tbody>`;
+  $('pfHeat').innerHTML = `<thead><tr><th scope="col">Pilar</th>${cols.map(c => `<th scope="col">${c[0] === 'all' ? '' : `<i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${GC[c[0]]};margin-right:6px"></i>`}${c[0] === 'all' ? 'Semua' : c[1]}<br><span style="font-weight:400">n ${c[0] === 'all' ? gr.n : gr.gen[c[0]].n}</span></th>`).join('')}</tr></thead><tbody>${P.map(p => `<tr><th scope="row" title="${esc(p.n)}"><b style="color:#A4570F">${p.no}</b> ${esc(p.s)}</th>${cols.map(c => { const ce = c[0] === 'all' ? gr.all : gr.gen[c[0]]; const g = ce.gap?.[p.no]; const l = lvl(g); const [bg, fg] = heatColor(l); const hl = dGen !== 'all' && c[0] === dGen, dm = dGen !== 'all' && c[0] !== dGen && c[0] !== 'all'; return `<td style="background:${bg};color:${fg};${hl ? 'box-shadow:0 0 0 3px ' + GC[dGen] + ';' : ''}${dm ? 'opacity:.45;' : ''}"${g == null ? '' : ` data-tip="${esc(`<b>${c[1]} · Pilar ${p.no}</b>Selisih ${fmt(g)}<br>harapan ${fmt(ce.imp[p.no], 2)} · kondisi ${fmt(ce.cond[p.no], 2)}`)}"`}>${g == null ? `<b>–</b><small>${ce.n < MINN ? 'kurang dari ' + MINN + ' responden' : 'belum ada data'}</small>` : `<b style="font-size:17px">${fmt(g)}</b><small>${l === 3 ? 'Mendesak' : LV[l]}</small>`}</td>`; }).join('')}</tr>`).join('')}</tbody>`;
   renderTema();
-  $('pfFoot').textContent = `Cara membaca: ${gr.ideal ? 'kondisi diukur pada skala 1–5; selisih = 5 (kondisi ideal) − kondisi, sehingga bernilai 0 (ideal tercapai) sampai 4 (jarak terbesar). Survei sumber profil ini tidak menanyakan tingkat kepentingan, sehingga keenam pilar dianggap sama penting.' : 'harapan dan kondisi diukur pada skala 1–5; selisih = harapan − kondisi, sehingga bernilai 0 (harapan terpenuhi) sampai 4 (jarak terbesar).'} Ambang: rendah < 0,5 · sedang < 1 · tinggi < 1,5 · sangat tinggi (mendesak) ≥ 1,5. Ambang ini konvensi alat ujicoba dan perlu dikalibrasi pakar. ${a.diperbarui ? 'Diperbarui ' + a.diperbarui + '.' : ''}`;
+  $('pfFoot').textContent = `Cara membaca: harapan dan kondisi diukur pada skala 1–5; selisih = harapan − kondisi, sehingga bernilai 0 (harapan terpenuhi) sampai 4 (jarak terbesar). Ambang: rendah < 0,5 · sedang < 1 · tinggi < 1,5 · sangat tinggi (mendesak) ≥ 1,5. Ambang ini konvensi alat ujicoba dan perlu dikalibrasi pakar. ${a.diperbarui ? 'Diperbarui ' + a.diperbarui + '.' : ''}`;
 }
 $('dash').addEventListener('mousemove', e => { const t = e.target.closest('[data-tip]'); if (t) tipShow(e, t.dataset.tip); else tipHide(); });
 $('dash').addEventListener('mouseleave', tipHide);
@@ -2075,7 +2073,7 @@ function renderActions(gr, CE, GL){
   if (!L.length) { $('pfAct').innerHTML = `<p class="small">Prioritas muncul setelah kelompok ini berisi minimal ${MINN} responden.</p>`; return; }
   $('pfAct').innerHTML = L.map((x, k) => `<article class="actc" style="--hc:${HC[x.l]};--hb:${HB[x.l]}"><div class="rk"><b>${k + 1}</b><div><h4>Pilar ${x.p.no} · ${esc(x.p.s)}</h4><div class="mt">Selisih ${fmt(x.g)} dari 4 · ${LV[x.l].toLowerCase()}${x.l === 3 ? ' (mendesak)' : ''}</div></div></div>
 <div class="tg">${dGen === 'all' && x.gens.length ? `<span class="hot">Paling terasa: Gen ${x.gens[0][0]} (${fmt(x.gens[0][1])})</span>` : ''}${x.units.length > 1 ? `<span class="hot">Unit terberat: ${esc(x.units[0][0])} (${fmt(x.units[0][1])})</span>` : ''}${BETA[x.p.no] ? `<span>Pengaruh pada engagement signifikan (β ${fmt(BETA[x.p.no][dGen] ?? BETA[x.p.no].all, 3)})</span>` : '<span>Bobot pilar masih sementara</span>'}</div>
-<div class="why"><b>Mengapa:</b> ${gr.ideal ? `kondisi ${fmt(x.cond, 1)} dari 5 (ideal 5).` : `harapan ${fmt(x.imp, 1)} tetapi kondisi ${fmt(x.cond, 1)} dari 5.`} ${x.why}</div>
+<div class="why"><b>Mengapa:</b> harapan ${fmt(x.imp, 1)} tetapi kondisi ${fmt(x.cond, 1)} dari 5. ${x.why}</div>
 <details class="actd"><summary>Arah program dan rencana 90 hari</summary><div><p style="margin:0 0 4px"><b>Arah program:</b></p><ul class="prg">${x.act.p.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
 ${x.tema ? `<div class="vo">Suara pegawai: ${esc(x.tema)}</div>` : ''}
 <div class="r90"><div><b>Bulan 1</b>Bahas temuan dengan ${x.units.length > 1 ? 'unit kerja ' + esc(x.units[0][0].replace(/^SIMULASI · /, '')) : 'unit kerja terkait'}.</div><div><b>Bulan 2</b>Rumuskan dan uji coba langkah perbaikan di unit kerja tersebut.</div><div><b>Bulan 3</b>Pantau perubahan melalui survei singkat Pilar ${x.p.no}.</div></div>
@@ -2164,8 +2162,8 @@ function myResult(doc){
   if (!gp.length) return '';
   const top = [...gp].sort((x, y) => y[1] - x[1])[0];
   const ag = (owner && RAW.length ? aggregate(RAW, false) : AGG)?.groups?.[doc.ikey]; const ce = ag ? (ag.gen?.[doc.gen]?.gap ? ag.gen[doc.gen] : ag.all) : null;
-  const same = ce?.gap && !ag.ideal ? [...P].sort((x, y) => (ce.gap[y.no] ?? -1) - (ce.gap[x.no] ?? -1))[0] : null;
-  return `<p style="margin:8px 0 0;font-size:15px">${top[1] > 0 ? `Kebutuhan terbesar Anda: <b>Pilar ${top[0].no} · ${esc(top[0].s)}</b> (selisih ${fmt(top[1])} dari 4).` : 'Harapan Anda pada keenam pilar sudah setara atau di bawah kondisi yang Anda rasakan.'}</p><div class="me">${gp.map(([p, g]) => { const l = lvl(g); return `<div><span><b>${p.no}</b></span><span class="tr"><i style="width:${(g / 4 * 100).toFixed(0)}%;background:${HC[l]}"></i></span><span style="text-align:right">${fmt(g, 1)}</span></div>`; }).join('')}</div>${same ? `<p class="small" style="margin:10px 0 0">${same.no === top[0].no ? 'Sama dengan' : 'Bandingkan dengan'} kebutuhan terbesar ${ce === ag.all ? 'rekan seinstansi' : 'rekan ' + genLabel(doc.gen) + ' seinstansi'}: Pilar ${same.no} · ${esc(same.s)}.</p>` : ag?.ideal ? '' : `<p class="small" style="margin:10px 0 0">Perbandingan dengan rekan seinstansi muncul setelah ada minimal ${MINN} responden.</p>`}`;
+  const same = ce?.gap ? [...P].sort((x, y) => (ce.gap[y.no] ?? -1) - (ce.gap[x.no] ?? -1))[0] : null;
+  return `<p style="margin:8px 0 0;font-size:15px">${top[1] > 0 ? `Kebutuhan terbesar Anda: <b>Pilar ${top[0].no} · ${esc(top[0].s)}</b> (selisih ${fmt(top[1])} dari 4).` : 'Harapan Anda pada keenam pilar sudah setara atau di bawah kondisi yang Anda rasakan.'}</p><div class="me">${gp.map(([p, g]) => { const l = lvl(g); return `<div><span><b>${p.no}</b></span><span class="tr"><i style="width:${(g / 4 * 100).toFixed(0)}%;background:${HC[l]}"></i></span><span style="text-align:right">${fmt(g, 1)}</span></div>`; }).join('')}</div>${same ? `<p class="small" style="margin:10px 0 0">${same.no === top[0].no ? 'Sama dengan' : 'Bandingkan dengan'} kebutuhan terbesar ${ce === ag.all ? 'rekan seinstansi' : 'rekan ' + genLabel(doc.gen) + ' seinstansi'}: Pilar ${same.no} · ${esc(same.s)}.</p>` : `<p class="small" style="margin:10px 0 0">Perbandingan dengan rekan seinstansi muncul setelah ada minimal ${MINN} responden.</p>`}`;
 }
 function renderUji(){
   const k = mineDoc?.ikey || keyOf(S.inst), list = (UJI?.list || []).filter(x => x.ikey === k);
@@ -2207,12 +2205,12 @@ function makePdf(){
     txt(M + 34, y - 10, `Pilar ${x.p.no} · ${x.p.s}`, 11, true); txt(M + 34, y - 22, `Selisih ${fmt(x.g)} dari 4 · ${LV[x.l].toLowerCase()}${dGen === 'all' && x.gens.length ? ' · paling terasa pada Gen ' + x.gens[0][0] + ' (' + fmt(x.gens[0][1]) + ')' : ''}${BETA[x.p.no] ? ' · pengaruh signifikan (beta ' + fmt(BETA[x.p.no].all, 3) + ')' : ''}`, 8.5, false, '#4D5679'); y -= 30;
     body.forEach(t => para(M + 34, t, 9, false, W - 2 * M - 46, '#4D5679', 1.36)); y -= 8;
   });
-  need(250); y -= 4; txt(M, y - 12, 'Matriks kebutuhan pilar × generasi (selisih ' + hLbl(gr) + ' − kondisi, 0–4)', 13, true); y -= 24;
+  need(250); y -= 4; txt(M, y - 12, 'Matriks kebutuhan pilar × generasi (selisih harapan − kondisi, 0–4)', 13, true); y -= 24;
   const cols = [['all', 'Semua (n ' + gr.n + ')'], ...G.map(g => [g, 'Gen ' + g + ' (n ' + (gr.gen[g].n || 0) + ')'])], c0 = 170, cw = (W - 2 * M - c0) / 4;
   cols.forEach((cc, i) => txt(M + c0 + i * cw + 4, y - 9, cc[1], 8.5, true, dGen !== 'all' && cc[0] === dGen ? GC[dGen] : '#4D5679')); y -= 16;
   P.forEach(p => { txt(M, y - 15, `${p.no}. ${p.s}`, 9.5, true); cols.forEach((cc, i) => { const ce = cc[0] === 'all' ? gr.all : gr.gen[cc[0]]; const g = ce?.gap?.[p.no]; const l = lvl(g); const [bg, fg] = heatColor(l); const x = M + c0 + i * cw; rect(x + 2, y - 24, cw - 4, 22, bg); txt(x + 8, y - 16, g == null ? 'kurang dari ' + MINN : `${fmt(g)} · ${l === 3 ? 'Mendesak' : LV[l]}`, 8.5, g != null, fg); }); y -= 26; });
   y -= 6; let lx = M; [['Rendah < 0,5', '#D3EEDD'], ['Sedang 0,5–0,99', '#FBE7A1'], ['Tinggi 1–1,49', '#F6B04A'], ['Sangat tinggi/mendesak 1,5 ke atas', '#D2382E']].forEach((L, i) => { const x = lx; lx += 13 + pdfW(L[0], 7.5, false) + 18; rect(x, y - 9, 9, 9, L[1]); txt(x + 13, y - 8, L[0], 7.5, false, '#4D5679'); }); y -= 22;
-  para(M, 'Cara membaca: ' + (gr.ideal ? 'kondisi diukur pada skala 1–5. Selisih = 5 (kondisi ideal) − kondisi, bernilai 0 (ideal tercapai) sampai 4. Tingkat kepentingan tidak ditanyakan, sehingga keenam pilar dianggap sama penting.' : 'harapan dan kondisi diukur pada skala 1–5. Selisih = harapan − kondisi, bernilai 0 (harapan terpenuhi) sampai 4.') + ' Ambang kategori adalah konvensi alat ujicoba dan perlu dikalibrasi pakar. Bobot pilar I dan II berasal dari koefisien signifikan model REDCO; bobot pilar III–VI masih sementara. Langkah tindakan adalah usulan awal yang perlu dibahas bersama unit kerja.', 8, false, W - 2 * M, '#4D5679');
+  para(M, 'Cara membaca: harapan dan kondisi diukur pada skala 1–5. Selisih = harapan − kondisi, bernilai 0 (harapan terpenuhi) sampai 4. Ambang kategori adalah konvensi alat ujicoba dan perlu dikalibrasi pakar. Bobot pilar I dan II berasal dari koefisien signifikan model REDCO; bobot pilar III–VI masih sementara. Langkah tindakan adalah usulan awal yang perlu dibahas bersama unit kerja.', 8, false, W - 2 * M, '#4D5679');
   pages.push(c.join('\n'));
   // footer on each page
   const foot = pages.map((pg, i) => pg + '\n' + `BT /F1 7.5 Tf ${hex3('#7A82A8')} rg ${M} 24 Td ${pdfStr('REDCO Engagement Fit · prakarsa Iqbal Saffariz Santosa · riset disertasi SPs UGM · versi ujicoba · halaman ' + (i + 1) + ' dari ' + pages.length)} Tj ET`);
@@ -2444,7 +2442,7 @@ function prompt(judul, tujuan, jenis, teks, nd, tema){
 ENAM PILAR REDCO
 ${P.map(p => `${p.no}. ${p.n}: ${p.d}`).join('\n')}
 
-PROFIL KEBUTUHAN PEGAWAI dari survei (selisih harapan atau kondisi ideal dengan kondisi sekarang; makin tinggi makin penting)
+PROFIL KEBUTUHAN PEGAWAI dari survei (selisih harapan dan kondisi; makin tinggi makin penting)
 ${prof}
 
 TEMA SUARA PEGAWAI (rangkuman cerita bebas; pakai untuk memperjelas celah)
@@ -2768,7 +2766,7 @@ function refresh(){ const v = location.hash.slice(1); if (v === 'profil') render
     });
     after.after(n);
   };
-  mk(document.getElementById('pfKpi'), [['acH', 'Prioritas tindakan'], ['rdH', 'Peta kebutuhan'], ['cmH', 'Unit kerja'], ['dbH', 'Jarak kondisi'], ['trH', 'Tren']]);
+  mk(document.getElementById('pfKpi'), [['acH', 'Prioritas tindakan'], ['rdH', 'Peta kebutuhan'], ['cmH', 'Unit kerja'], ['dbH', 'Harapan vs kondisi'], ['trH', 'Tren']]);
   mk(document.querySelector('#out .outHead'), [['oG', 'Skor'], ['oPil', 'Cakupan pilar'], ['oGap', 'Celah naskah'], ['sarH', 'Saran penguatan'], ['oGen', 'Fit per generasi']]);
 })();
 // Tampilan saja: di ponsel, ketuk di luar lembar REFA untuk mengecilkannya (percakapan tetap tersimpan).
