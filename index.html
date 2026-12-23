@@ -199,6 +199,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .kpi{border-radius:var(--rM);padding:18px 20px}
 .kpi b{display:block;font-size:32px;line-height:1.1;margin-top:4px}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills[hidden]{display:none}
 .pills label{display:flex;gap:8px;align-items:center;border:1px solid var(--line2);background:rgba(255,255,255,.85);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;font-weight:500;font-size:15px}
 .pills input{accent-color:var(--nila)}
 .pills label:has(input:checked){background:var(--nila);color:#fff;border-color:var(--nila)}
@@ -1265,7 +1266,7 @@ body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
 <img class="glogo" src="brand/redco-logo.svg" alt="REDCO Engagement Fit" width="195" height="60">
 <div class="gover">Uji relevansi kebijakan berbasis kebutuhan</div>
 <h1 id="lgH">Apakah kebijakan ini <span>cocok</span> dengan pegawainya?</h1>
-<p>Mempertemukan suara pegawai dari survei tahunan dengan naskah rancangan kebijakan, lalu menunjukkan pilar mana yang sudah dijawab dan mana yang terlewat, per generasi.</p>
+<p>Mempertemukan suara pegawai dari survei tahunan dengan naskah kebijakan, lalu menunjukkan pilar mana yang sudah dijawab dan mana yang terlewat, per generasi.</p>
 <button type="button" class="gbtn" id="authIn"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Masuk dengan Google</span></button>
 <div class="gmsg" id="authMsg" role="alert" aria-live="assertive"></div>
 <p class="gfn">Hanya email yang sudah didaftarkan peneliti yang dapat masuk.</p>
@@ -1301,8 +1302,8 @@ body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
 <div class="txt">
 <p class="kick"><i aria-hidden="true"></i>Uji relevansi kebijakan berbasis kebutuhan</p>
 <h1 id="heroT">Apakah kebijakan ini <span class="hl">cocok</span> dengan pegawainya?</h1>
-<p class="lead2">REDCO Engagement Fit mempertemukan suara pegawai dari survei tahunan dengan naskah rancangan kebijakan, lalu menunjukkan pilar mana yang sudah dijawab dan mana yang terlewat, per generasi.</p>
-<div class="heroActs"><a class="btn pri" href="#sv">Mulai survei</a><a class="btn ghost" href="#uji">Uji rancangan kebijakan</a></div>
+<p class="lead2">REDCO Engagement Fit mempertemukan suara pegawai dari survei tahunan dengan naskah kebijakan, lalu menunjukkan pilar mana yang sudah dijawab dan mana yang terlewat, per generasi.</p>
+<div class="heroActs"><a class="btn pri" href="#sv">Mulai survei</a><a class="btn ghost" href="#uji">Uji kebijakan</a></div>
 <div class="by">Prakarsa: <b>Iqbal Saffariz Santosa</b>, Program Doktor Kepemimpinan dan Inovasi Kebijakan, Sekolah Pascasarjana UGM, Versi: 1.0</div>
 </div>
 <div class="wheel" id="wheel" aria-hidden="true"></div>
@@ -1320,7 +1321,7 @@ body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
 <div class="grid">
 <div class="main glass gpad">
 <h2>Survei REDCO pegawai</h2>
-<p class="lead">Sekitar 5 menit: enam bagian, masing-masing dua pernyataan, satu pertanyaan ekspektasi, dan satu kolom cerita opsional. Jawaban Anda menjadi bagian dari profil kebutuhan pegawai instansi tahun 2026 dan dipakai ulang untuk menguji setiap rancangan kebijakan tahun ini.</p>
+<p class="lead">Sekitar 5 menit: enam bagian, masing-masing dua pernyataan, satu pertanyaan ekspektasi, dan satu kolom cerita opsional. Jawaban Anda menjadi bagian dari profil kebutuhan pegawai instansi tahun 2026 dan dipakai ulang untuk menguji kebijakan, baik yang masih rancangan maupun yang sudah diundangkan.</p>
 <div class="steps" id="stepBar" aria-hidden="true"></div>
 <div class="small" id="stepLbl" aria-live="polite"></div>
 <form id="sv" class="card" style="margin-top:14px;scroll-margin-top:96px" novalidate>
@@ -1347,7 +1348,7 @@ body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
 <h3>Ke mana jawaban Anda?</h3>
 <ol style="margin:12px 0 0;padding-left:20px;font-size:14.5px;display:flex;flex-direction:column;gap:8px">
 <li>Digabung menjadi <b>profil kebutuhan instansi <span class="yr0"></span></b>, dirata-rata per generasi.</li>
-<li>Profil itu dipakai untuk <b>menguji setiap rancangan kebijakan</b> instansi tahun ini sebelum diterapkan: bagian mana yang sudah menjawab kebutuhan Anda dan mana yang terlewat.</li>
+<li>Profil itu dipakai untuk <b>menguji kebijakan</b>, baik yang masih rancangan maupun yang sudah diundangkan: bagian mana yang sudah menjawab kebutuhan Anda dan mana yang terlewat.</li>
 <li>Survei <span class="yr1"></span> menunjukkan apakah kebutuhan itu mulai terjawab.</li>
 </ol>
 <div id="ujiList" hidden></div>
@@ -1393,7 +1394,7 @@ body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
 <div class="dG">
 <section class="panel spot" aria-labelledby="dbH">
 <div class="acts" style="align-items:center"><h3 id="dbH">Harapan vs kondisi</h3><div class="seg" id="dbSeg" role="group" aria-label="Pilih generasi"></div></div>
-<div class="lg" style="margin-top:8px"><span><i style="background:#fff;border:2px solid #8796AB;border-radius:50%"></i>Kondisi sekarang</span><span><i id="dbLgH" style="border-radius:50%"></i>Harapan</span><span>Angka kanan = selisih (0–4)</span></div>
+<div class="lg" style="margin-top:8px"><span><i style="background:#fff;border:2px solid #8796AB;border-radius:50%"></i>Kondisi sekarang</span><span><i id="dbLgH" style="border-radius:50%"></i><span id="dbLgT">Harapan</span></span><span>Angka kanan = selisih (0–4)</span></div>
 <div id="dbBox" style="margin-top:6px"></div>
 </section>
 <section class="panel spot" aria-labelledby="trH">
@@ -1409,7 +1410,7 @@ body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
 <div class="flow" style="margin-top:16px">
 <div><b>1</b><h3>Survei tahunan</h3><p class="small" style="margin:6px 0 0">Pegawai mengisi sekali setahun, triwulan pertama.</p></div>
 <div><b>2</b><h3>Profil terbentuk</h3><p class="small" style="margin:6px 0 0">Rata-rata per instansi dan generasi dihitung otomatis.</p></div>
-<div><b style="background:var(--or)">3</b><h3>Dipakai ulang</h3><p class="small" style="margin:6px 0 0">Setiap rancangan kebijakan tahun ini diuji terhadap profil yang sama.</p></div>
+<div><b style="background:var(--or)">3</b><h3>Dipakai ulang</h3><p class="small" style="margin:6px 0 0">Setiap kebijakan, rancangan atau yang sudah diundangkan, diuji terhadap profil yang sama.</p></div>
 <div><b>4</b><h3>Dimutakhirkan</h3><p class="small" style="margin:6px 0 0">Tahun berikutnya diperbarui; lebih awal bila ada restrukturisasi besar.</p></div>
 </div>
 </section>
@@ -1417,14 +1418,19 @@ body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
 <section id="v-uji" hidden>
 <div class="grid">
 <div class="main glass gpad">
-<h2>Uji rancangan kebijakan</h2>
-<p class="lead">Unggah naskah, pilih profil pegawai, lalu klik sekali. Portal memetakan naskah ke enam pilar; aplikasi menghitung indeks fit terhadap kebutuhan pegawai.</p>
+<h2>Uji kebijakan</h2>
+<p class="lead">Pilih jenis uji, unggah naskah, pilih profil pegawai, lalu klik sekali. Portal memetakan naskah ke enam pilar; aplikasi menghitung indeks fit terhadap kebutuhan pegawai.</p>
 <form id="f" class="card" style="margin-top:24px">
+<fieldset class="row" style="border:0;padding:0;margin:0 0 18px"><legend style="font-weight:500;padding:0;margin-bottom:6px">Jenis uji</legend>
+<div class="pills"><label><input type="radio" name="uji" id="u1" value="rancangan" checked> Rancangan kebijakan</label><label><input type="radio" name="uji" id="u2" value="berlaku"> Sudah diundangkan</label></div>
+<div class="small" id="ujiInfo" style="margin-top:8px" aria-live="polite"></div>
+</fieldset>
 <div class="row"><label class="f" for="uInst">Profil pegawai yang dipakai</label><select id="uInst"></select><div class="small" id="uInstInfo" style="margin-top:6px"></div></div>
-<div class="row"><label class="f" for="judul">Judul rancangan kebijakan</label><input id="judul" type="text" placeholder="mis. Rancangan pengaturan kerja fleksibel bagi ASN"></div>
-<div class="row"><label class="f" for="tujuan">Tujuan kebijakan</label><textarea id="tujuan" rows="3" placeholder="Apa yang ingin dicapai kebijakan ini?"></textarea></div>
+<div class="row" id="judulRow"><label class="f" for="judul">Judul rancangan kebijakan</label><input id="judul" type="text" placeholder="mis. Rancangan pengaturan kerja fleksibel bagi ASN"></div>
+<div class="row" id="tujuanRow"><label class="f" for="tujuan">Tujuan kebijakan</label><textarea id="tujuan" rows="3" placeholder="Apa yang ingin dicapai kebijakan ini?"></textarea></div>
 <fieldset class="row" style="border:0;padding:0;margin:0 0 18px"><legend style="font-weight:500;padding:0;margin-bottom:6px">Jenis naskah</legend>
-<div class="pills"><label><input type="radio" name="jenis" id="j1" value="Naskah akademik" checked> Naskah akademik</label><label><input type="radio" name="jenis" id="j2" value="Policy brief"> Policy brief</label><label><input type="radio" name="jenis" id="j3" value="Rancangan peraturan"> Rancangan peraturan</label></div>
+<div class="pills" id="jenisR"><label><input type="radio" name="jenis" id="j1" value="Naskah akademik" checked> Naskah akademik</label><label><input type="radio" name="jenis" id="j2" value="Policy brief"> Policy brief</label><label><input type="radio" name="jenis" id="j3" value="Rancangan peraturan"> Rancangan peraturan</label></div>
+<div class="pills" id="jenisB" hidden><label><input type="radio" name="jenisB" value="Undang-undang"> Undang-undang</label><label><input type="radio" name="jenisB" value="Peraturan pemerintah"> Peraturan pemerintah</label><label><input type="radio" name="jenisB" value="Peraturan presiden"> Peraturan presiden</label><label><input type="radio" name="jenisB" value="Peraturan menteri atau lembaga" checked> Peraturan menteri atau lembaga</label><label><input type="radio" name="jenisB" value="Peraturan daerah"> Peraturan daerah</label></div>
 </fieldset>
 <div class="row">
 <label class="drop" id="drop" for="file">
@@ -1467,7 +1473,8 @@ body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
 <section id="out" hidden style="margin-top:44px;scroll-margin-top:20px">
 <div class="glass outHead"><div class="small" id="oMeta"></div>
 <h2 id="oHead" style="margin-top:8px;max-width:30ch"></h2>
-<p class="note" style="margin-top:14px">Skor ini perkiraan awal berbasis model REDCO, bukan pengganti uji coba lapangan. <a href="#metode">Selengkapnya</a></p>
+<p class="note" style="margin-top:14px"><span id="awalN"></span> <a href="#metode">Selengkapnya</a></p>
+<p class="small" id="oCut" hidden style="margin:10px 0 0">Naskah ini melebihi 120.000 karakter sehingga hanya bagian awalnya yang dibaca. Celah di bawah bisa jadi sudah diatur pada pasal yang tidak terbaca; uji per bab untuk memastikan.</p>
 <p class="small" id="oCache" hidden style="margin:10px 0 0"></p></div>
 <div class="res">
 <div class="gauge" id="oG"></div>
@@ -1478,10 +1485,10 @@ body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
 </div>
 </div>
 <div class="grid" style="margin-top:28px">
-<section class="main glass gpad"><h3>Yang kurang tergambar dalam naskah</h3><div id="oGap"></div><h3 style="margin-top:30px" id="sarH">Saran penguatan engagement fit</h3><p class="small" style="margin:4px 0 0">Langkah yang paling menaikkan indeks, diurutkan dari dampak terbesar. Rumusan pasal adalah usulan awal untuk dibahas tim penyusun.</p><div id="oProj"></div><div id="oSar"></div><div id="oPilot"></div></section>
+<section class="main glass gpad"><h3>Yang kurang tergambar dalam naskah</h3><div id="oGap"></div><h3 style="margin-top:30px" id="sarH">Saran penguatan engagement fit</h3><p id="sarN" class="small" style="margin:4px 0 0"></p><div id="oProj"></div><div id="oSar"></div><div id="oPilot"></div></section>
 <aside class="side">
 <div class="card glass"><h3>Fit per generasi</h3><div id="oGen"></div></div>
-<div class="box glass"><h3>Yang tidak dibaca alat ini</h3><ul class="small" style="padding-left:18px;margin:6px 0 0"><li>Kesiapan pelaksana dan anggaran</li><li>Resistensi dan dinamika unit kerja</li><li>Jarak antara naskah dan praktik</li></ul><p class="small" style="margin:8px 0 0">Hijau berarti layak dipilot, bukan bebas pilot. Skor portal belum divalidasi terhadap penilaian pakar.</p><p id="oMutu" class="small" style="margin:8px 0 0"></p></div>
+<div class="box glass"><h3>Yang tidak dibaca alat ini</h3><ul class="small" style="padding-left:18px;margin:6px 0 0"><li>Kesiapan pelaksana dan anggaran</li><li>Resistensi dan dinamika unit kerja</li><li>Jarak antara naskah dan praktik</li></ul><p id="hijauN" class="small" style="margin:8px 0 0"></p><p id="oMutu" class="small" style="margin:8px 0 0"></p></div>
 <button type="button" id="copy" style="width:100%">Salin ringkasan hasil</button>
 </aside>
 </div>
@@ -1492,7 +1499,8 @@ body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
 <nav class="crumb" aria-label="Pintasan"><a href="#uji">Kembali ke uji kebijakan</a><a href="#profil">Profil pegawai</a></nav>
 <div class="glass gpad">
 <h2 style="margin-top:0">Tentang metode</h2>
-<p class="lead">REDCO Engagement Fit merupakan alat penapis awal (<i>ex-ante</i>) yang membandingkan isi rancangan kebijakan dengan kebutuhan pegawai hasil survei tahunan, baik per pilar Model REDCO maupun per generasi. Hasil analisis merupakan perkiraan awal untuk perbaikan naskah sebelum uji coba dan tidak menggantikan uji coba lapangan.</p>
+<p class="lead">REDCO Engagement Fit merupakan alat penapis awal yang membandingkan isi kebijakan dengan kebutuhan pegawai hasil survei tahunan, baik per pilar Model REDCO maupun per generasi. Hasil analisis merupakan perkiraan awal untuk perbaikan naskah sebelum uji coba dan tidak menggantikan uji coba lapangan.</p>
+<p class="lead">Alat ini melayani dua jenis uji dengan pilar, rubrik, dan rumus yang sama. Uji <b>rancangan</b> (<i>ex-ante</i>) menghasilkan bahan perbaikan naskah dan ciri instansi pilot. Uji kebijakan yang <b>sudah diundangkan</b> menghasilkan bahan penyempurnaan kebijakan serupa di masa mendatang. Yang dinilai pada keduanya adalah kesesuaian isi, bukan dampak pelaksanaan.</p>
 <p class="mstat">Versi uji coba untuk riset disertasi Iqbal Saffariz Santosa. Bukan layanan resmi pemerintah.</p>
 <div class="flow" style="margin-top:18px">
 <div><b>1</b><h3>Kebutuhan pegawai</h3><p class="small" style="margin:6px 0 0">Selisih antara harapan dan kondisi yang dirasakan pegawai pada enam pilar, diperoleh dari survei tahunan.</p></div>
@@ -1508,7 +1516,7 @@ body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
 <h3 style="margin-top:26px">Rumus</h3>
 <ul class="rumus">
 <li>Kondisi pilar = rata-rata skor item (1–5). Skor item tuntutan (JD, SCD) dibalik menjadi 6 − skor.</li>
-<li>Kebutuhan = maks(0, ekspektasi − kondisi), rentang 0–4. Kategori sementara: &lt;&nbsp;0,5 rendah; &lt;&nbsp;1 sedang; &lt;&nbsp;1,5 tinggi; ≥&nbsp;1,5 sangat tinggi.</li>
+<li>Kebutuhan = maks(0, ekspektasi − kondisi), rentang 0–4. Untuk profil dari survei utama disertasi (n = 707), yang tidak memuat butir kepentingan, ekspektasi diganti kondisi ideal (5) sehingga keenam pilar dianggap sama penting. Kategori sementara: &lt;&nbsp;0,5 rendah; &lt;&nbsp;1 sedang; &lt;&nbsp;1,5 tinggi; ≥&nbsp;1,5 sangat tinggi.</li>
 <li>Indeks fit = Σ (bobot × (1 + kebutuhan) × cakupan) ÷ Σ (bobot × (1 + kebutuhan)).</li>
 <li>Cakupan (0–100) diberikan oleh portal berdasarkan rubrik tetap dan wajib disertai kutipan naskah.</li>
 </ul>
@@ -1516,7 +1524,7 @@ body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
 <aside class="side"><div class="card" style="background:rgba(236,240,255,.75)">
 <h3>Status instrumen</h3>
 <ul class="sinst">
-<li>Bentuk ringkas terdiri atas 12 item, dua item per pilar, yang dipilih dari 38 item anteseden. Draf disertasi tidak memuat <i>outer loading</i> per item sehingga pemilihan didasarkan pada bobot indikator yang signifikan dan korelasi item-total. Apabila Lampiran 037–038 menunjukkan nilai <i>loading</i> yang berbeda, item dapat diganti. Item bertanda “sementara” disusun berdasarkan indikator pada Tabel 4.14.</li>
+<li>Bentuk ringkas terdiri atas 12 item, dua item per pilar, yang dipilih dari 38 item anteseden. Draf disertasi tidak memuat <i>outer loading</i> per item sehingga pemilihan didasarkan pada bobot indikator yang signifikan dan korelasi item-total. Apabila Lampiran 037–038 menunjukkan nilai <i>loading</i> yang berbeda, item dapat diganti. Redaksi seluruh item mengikuti kuesioner survei utama (Lampiran 034).</li>
 <li>Enam item ekspektasi dan enam kolom cerita merupakan tambahan aplikasi, bukan bagian dari instrumen tervalidasi. Reliabilitas dan validitas bentuk ringkas ini belum diuji.</li>
 <li>Cerita pegawai hanya dapat dibaca oleh peneliti. Portal merangkum cerita tersebut menjadi tema per pilar; hanya tema yang ditampilkan kepada pengguna lain dan digunakan dalam uji kebijakan.</li>
 <li>Penilaian cakupan naskah dan perangkuman cerita dilakukan secara otomatis oleh portal dengan model bahasa (kecerdasan artifisial); hasilnya perlu ditelaah oleh tim penyusun sebelum digunakan.</li>
@@ -1546,7 +1554,7 @@ body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
 <dialog id="uDlg" aria-labelledby="uDlgT"><form method="dialog"><h3 id="uDlgT"></h3><div id="uDlgB" style="margin:12px 0 18px"></div><div class="acts" style="justify-content:flex-end"><button type="button" id="uDlgNo">Batal</button><button type="button" class="pri" id="uDlgOk">Konfirmasi</button></div></form></dialog>
 </section>
 </main>
-<footer><div class="fbar"><span>REDCO Engagement Fit</span><a href="#metode" class="fmet" aria-describedby="fTip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v6.5"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg>Tentang metode<span class="ftip" role="tooltip" id="fTip"><b>Cara portal menilai</b>Isi rancangan kebijakan dibandingkan dengan kebutuhan pegawai hasil survei tahunan pada enam pilar REDCO, per generasi X, Y, dan Z. Hasilnya indeks fit 0–100 beserta celah dan saran penguatan. Ini penapis awal, bukan pengganti uji coba lapangan.<i>Klik untuk penjelasan lengkap</i></span></a></div></footer>
+<footer><div class="fbar"><span>REDCO Engagement Fit</span><a href="#metode" class="fmet" aria-describedby="fTip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v6.5"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg>Tentang metode<span class="ftip" role="tooltip" id="fTip"><b>Cara portal menilai</b>Isi kebijakan, baik rancangan maupun yang sudah diundangkan, dibandingkan dengan kebutuhan pegawai hasil survei tahunan pada enam pilar REDCO, per generasi X, Y, dan Z. Hasilnya indeks fit 0–100 beserta celah dan saran penguatan. Ini penapis awal, bukan pengganti uji coba lapangan.<i>Klik untuk penjelasan lengkap</i></span></a></div></footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
@@ -1793,19 +1801,19 @@ const P = [
  {no:'V', s:'Perlindungan & pemulihan', n:'Perlindungan dan pemulihan', d:'Rencana kapasitas pada periode sibuk, batas eskalasi di luar jam kerja, waktu pemulihan, pencegahan kelelahan.', imp:'Ada batas yang jelas pada lembur dan cukup waktu untuk beristirahat serta memulihkan energi.'},
  {no:'VI', s:'Dukungan luar kerja', n:'Dukungan sosial luar pekerjaan', d:'Jadwal yang dapat diprediksi, waktu non-kerja dan keluarga dihormati, privasi pegawai dijaga (extra-work social resources).', imp:'Waktu saya bersama keluarga dan orang terdekat dihormati, dengan jadwal kerja yang dapat diperkirakan.'}
 ];
-// Bentuk ringkas: 2 item per pilar. f = redaksi final dari draf; s = redaksi sementara dari indikator Tabel 4.14
+// Bentuk ringkas: 2 item per pilar. Redaksi mengikuti kuesioner survei utama (Lampiran 034).
 const ITEMS = [
  ['I','JRP1','f','Saya memiliki kejelasan mengenai peran dan tanggung jawab dalam pekerjaan.'],
  ['I','JRO2','f','Organisasi memberi saya kesempatan mengembangkan kompetensi yang relevan dengan pekerjaan saya.'],
- ['II','PR3','s','Saya mampu bangkit kembali setelah mengalami kesulitan dalam pekerjaan.'],
- ['II','PR4','s','Saya mampu mengelola emosi ketika menghadapi tekanan dalam pekerjaan.'],
+ ['II','PR3','f','Saya mampu bangkit kembali setelah mengalami kesulitan dalam pekerjaan.'],
+ ['II','PR4','f','Saya mampu mengelola emosi ketika menghadapi tekanan pekerjaan.'],
  ['III','JD5','f','Prosedur atau sistem kerja yang berlaku menghambat penyelesaian pekerjaan saya.'],
- ['III','JD6','s','Kebijakan atau prioritas pekerjaan saya berubah dengan cepat.'],
+ ['III','JD6','f','Perubahan kebijakan atau prioritas yang cepat membuat pekerjaan saya sulit direncanakan.'],
  ['IV','SCD2','f','Saya merasa sungkan menyampaikan kritik atau ketidaksetujuan dalam forum kerja.'],
  ['IV','SCD3','f','Saya khawatir mendapat penilaian negatif ketika menyampaikan kritik atau masukan perbaikan.'],
  ['V','JD2','f','Tenggat waktu yang sempit membuat saya harus menyelesaikan pekerjaan melebihi jam kerja.'],
- ['V','JD8','s','Kesempatan saya untuk beristirahat dan memulihkan energi terbatas.'],
- ['VI','ESR1','s','Saya memiliki orang terdekat yang bersedia mendengarkan pengalaman kerja saya.'],
+ ['V','JD8','f','Tingginya tuntutan pekerjaan membatasi kesempatan saya untuk beristirahat dan memulihkan energi.'],
+ ['VI','ESR1','f','Orang terdekat saya bersedia mendengarkan ketika saya perlu bercerita tentang pekerjaan.'],
  ['VI','ESR5','f','Interaksi dengan orang terdekat membantu saya memulihkan diri dari tekanan pekerjaan.']
 ];
 const MAP = {I:{p:['JRP1','JRO2']}, II:{p:['PR3','PR4']}, III:{r:['JD5','JD6']}, IV:{r:['SCD2','SCD3']}, V:{r:['JD2','JD8']}, VI:{p:['ESR1','ESR5']}};
@@ -1817,7 +1825,7 @@ const LKI = ['Tidak penting','Kurang penting','Cukup penting','Penting','Sangat 
 const LV = ['Rendah','Sedang','Tinggi','Sangat tinggi'];
 const G = ['X','Y','Z'];
 const BETA = {I:{all:.360,X:.130,Y:.305,Z:.436}, II:{all:.303,X:.595,Y:.329,Z:.140}};
-const genOf = y => y >= 1965 && y <= 1980 ? 'X' : y >= 1981 && y <= 1996 ? 'Y' : y >= 1997 && y <= 2012 ? 'Z' : 'L';
+const genOf = y => y >= 1965 && y <= 1976 ? 'X' : y >= 1977 && y <= 1994 ? 'Y' : y >= 1995 && y <= 2010 ? 'Z' : 'L';
 const keyOf = s => String(s || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 const lvl = g => g == null ? null : g < .5 ? 0 : g < 1 ? 1 : g < 1.5 ? 2 : 3;
 
@@ -1884,7 +1892,7 @@ function stepHtml(){
   if (st.k === 'data') return `<h3>${st.t}</h3>
    <div class="row" style="margin-top:16px"><label class="f" for="sInst">Instansi tempat Anda bekerja</label><input id="sInst" type="text" list="instList" value="${esc(S.inst)}" placeholder="Tulis nama instansi lengkap"><datalist id="instList">${instOptions().map(o => `<option value="${esc(o.label)}"></option>`).join('')}</datalist><div class="small" style="margin-top:6px">Pilih dari daftar bila instansi Anda sudah ada, agar jawaban terkumpul di kelompok yang sama.</div></div>
    <div class="row"><label class="f" for="sUnit">Unit kerja <span class="small">(opsional)</span></label><input id="sUnit" type="text" list="unitList" value="${esc(S.unit)}" placeholder="mis. Bidang Pelayanan" maxlength="80"><datalist id="unitList">${unitOptions(keyOf(S.inst)).map(o => `<option value="${esc(o)}"></option>`).join('')}</datalist><div class="small" style="margin-top:6px">Dipakai untuk membandingkan unit kerja. Rata-rata unit hanya tampil bila unit itu berisi minimal ${MINN} responden.</div></div>
-   <div class="row"><label class="f" for="sLahir">Tahun lahir</label><input id="sLahir" type="number" inputmode="numeric" min="1950" max="2012" value="${esc(S.lahir)}" style="max-width:200px"><div class="small" style="margin-top:6px" id="genInfo"></div></div>
+   <div class="row"><label class="f" for="sLahir">Tahun lahir</label><input id="sLahir" type="number" inputmode="numeric" min="1950" max="2010" value="${esc(S.lahir)}" style="max-width:200px"><div class="small" style="margin-top:6px" id="genInfo"></div></div>
    <label class="chk" for="sOk"><input type="checkbox" id="sOk"${S.ok ? ' checked' : ''}><span>Saya memahami tujuan survei ini dan bersedia jawaban saya diolah sebagai rata-rata kelompok.</span></label>`;
   if (st.k === 'kirim') { const miss = missing(); return `<h3>${st.t}</h3><p style="margin:10px 0 0">${miss.length ? `Masih ada ${miss.length} isian wajib yang kosong, di bagian: ${esc([...new Set(miss.map(m => m.step))].join(', '))}.` : 'Semua isian wajib sudah lengkap. Tekan Kirim untuk menyimpan.'}</p><p class="small" style="margin:10px 0 0">Instansi: ${esc(S.inst || '–')} · ${esc(genLabel(genOf(+S.lahir)))}</p>`; }
   const p = P.find(x => x.no === st.k);
@@ -1897,7 +1905,7 @@ function stepHtml(){
 const genLabel = g => g === 'L' ? 'di luar Gen X/Y/Z' : g ? 'Gen ' + g : '–';
 function missing(){
   const m = [];
-  if (!S.inst.trim()) m.push({step: STEPS[0].t}); if (!(+S.lahir >= 1950 && +S.lahir <= 2012)) m.push({step: STEPS[0].t}); if (!S.ok) m.push({step: STEPS[0].t});
+  if (!S.inst.trim()) m.push({step: STEPS[0].t}); if (!(+S.lahir >= 1950 && +S.lahir <= 2010)) m.push({step: STEPS[0].t}); if (!S.ok) m.push({step: STEPS[0].t});
   ITEMS.forEach(x => { if (!S.a[x[1]]) m.push({step: 'Pilar ' + x[0]}); });
   P.forEach(p => { if (!S.p[p.no]) m.push({step: 'Pilar ' + p.no}); });
   return m;
@@ -1945,19 +1953,20 @@ function scores(d){
   P.forEach(p => { const m = MAP[p.no]; const ids = m.p || m.r; const v = ids.map(i => +d.a?.[i]).filter(x => x >= 1 && x <= 5); if (v.length) { const mean = v.reduce((a, b) => a + b, 0) / v.length; out.cond[p.no] = m.r ? 6 - mean : mean; } const im = +d.p?.[p.no]; if (im >= 1) out.imp[p.no] = im; });
   return out;
 }
-function cell(list){
+// ideal = true: profil tanpa butir kepentingan (survei utama disertasi); pembandingnya kondisi ideal (5), bukan harapan.
+function cell(list, ideal){
   const c = {n: list.length, cond:{}, imp:{}, gap:{}, item:{}};
   ITEMS.forEach(x => { const v = list.map(r => r.item?.[x[1]]).filter(isFinite); if (v.length) c.item[x[1]] = v.reduce((a, b) => a + b, 0) / v.length; });
-  P.forEach(p => { const cs = list.map(x => x.cond[p.no]).filter(isFinite), is = list.map(x => x.imp[p.no]).filter(isFinite); if (cs.length) c.cond[p.no] = cs.reduce((a, b) => a + b, 0) / cs.length; if (is.length) c.imp[p.no] = is.reduce((a, b) => a + b, 0) / is.length; if (cs.length && is.length) c.gap[p.no] = Math.max(0, c.imp[p.no] - c.cond[p.no]); });
+  P.forEach(p => { const cs = list.map(x => x.cond[p.no]).filter(isFinite), is = ideal ? cs.map(() => 5) : list.map(x => x.imp[p.no]).filter(isFinite); if (cs.length) c.cond[p.no] = cs.reduce((a, b) => a + b, 0) / cs.length; if (is.length) c.imp[p.no] = is.reduce((a, b) => a + b, 0) / is.length; if (cs.length && is.length) c.gap[p.no] = Math.max(0, c.imp[p.no] - c.cond[p.no]); });
   return c;
 }
 function aggregate(rows, suppress, yr = TAHUN){
-  const groups = {}; const all = [];
-  rows.filter(r => r.tahun === yr).forEach(r => { const sc = {...scores(r), gen: r.gen, ukey: r.ukey || '', unit: r.unit || ''}; if (!r.sim) all.push(sc); (groups[r.ikey] ??= {label: r.instansi, sim: !!r.sim, list: []}).list.push(sc); });
-  const cellG = (list) => { const o = {n: list.length, all: cell(list), gen: {}}; G.forEach(g => { o.gen[g] = cell(list.filter(x => x.gen === g)); }); if (suppress) { if (o.all.n < MINN) o.all = {n: o.all.n}; G.forEach(g => { if (o.gen[g].n < MINN) o.gen[g] = {n: o.gen[g].n}; }); } return o; };
-  const build = (label, list, sim, units) => { const o = {label, sim: !!sim, ...cellG(list)}; if (units) { const um = {}; list.forEach(x => { if (x.ukey) (um[x.ukey] ??= {label: x.unit, list: []}).list.push(x); }); o.units = {}; Object.entries(um).forEach(([k, v]) => { if (suppress && v.list.length < MINN) return; o.units[k] = {label: v.label, ...cellG(v.list)}; }); } return o; };
+  const groups = {}; const all = []; const ideal = rows.some(r => r.tahun === yr && !r.sim && P.some(p => !(+r.p?.[p.no] >= 1)));
+  rows.filter(r => r.tahun === yr).forEach(r => { const sc = {...scores(r), gen: r.gen, ukey: r.ukey || '', unit: r.unit || ''}; if (!r.sim) all.push(sc); (groups[r.ikey] ??= {label: r.instansi, sim: !!r.sim, kat: !!r.kat, list: []}).list.push(sc); });
+  const cellG = (list, sim) => { const id = ideal && !sim, o = {n: list.length, ideal: id, all: cell(list, id), gen: {}}; G.forEach(g => { o.gen[g] = cell(list.filter(x => x.gen === g), id); }); if (suppress) { if (o.all.n < MINN) o.all = {n: o.all.n}; G.forEach(g => { if (o.gen[g].n < MINN) o.gen[g] = {n: o.gen[g].n}; }); } return o; };
+  const build = (label, list, sim, units) => { const o = {label, sim: !!sim, ...cellG(list, sim)}; if (units) { const um = {}; list.forEach(x => { if (x.ukey) (um[x.ukey] ??= {label: x.unit, list: []}).list.push(x); }); o.units = {}; Object.entries(um).forEach(([k, v]) => { if (suppress && v.list.length < MINN) return; o.units[k] = {label: v.label, ...cellG(v.list, sim)}; }); } return o; };
   const out = {tahun: yr, n: all.length, groups: {'*': build('Semua instansi (data nyata)', all)}};
-  Object.entries(groups).forEach(([k, v]) => out.groups[k] = build(v.label, v.list, v.sim, true));
+  Object.entries(groups).forEach(([k, v]) => { out.groups[k] = build(v.label, v.list, v.sim, true); if (v.kat) out.groups[k].kat = true; });
   return out;
 }
 let lastAggJson = '';
@@ -1970,7 +1979,7 @@ async function publishAgg(){
 function defGroup(a){ const e = Object.entries(a.groups); const ok = e.filter(([k, v]) => v.all?.gap && Object.keys(v.all.gap).length); const real = ok.filter(([k, v]) => !v.sim).sort((x, y) => (x[0] === '*' ? -1 : 0) - (y[0] === '*' ? -1 : 0)); return (real[0] || ok.sort((x, y) => y[1].n - x[1].n)[0] || e[0])[0]; }
 function profileSrc(){ return owner && RAW.length ? aggregate(RAW, false) : AGG; }
 function unitOptions(ik){ const g = profileSrc()?.groups?.[ik]; return g?.units ? Object.values(g.units).map(u => u.label) : []; }
-function instOptions(){ const a = profileSrc(); return a ? Object.entries(a.groups).filter(([k, v]) => k !== '*' && !v.sim).map(([k, v]) => ({k, label: v.label, n: v.n})) : []; }
+function instOptions(){ const a = profileSrc(); return a ? Object.entries(a.groups).filter(([k, v]) => k !== '*' && !v.sim && !v.kat).map(([k, v]) => ({k, label: v.label, n: v.n})) : []; }
 
 // ---------- profile view ----------
 const GC = {X:'#3F5FD8', Y:'#9C2F6B', Z:'#0E9C8B'};
@@ -1980,13 +1989,14 @@ function tipShow(e, html){ const t = $('dTip'), r = $('dash').getBoundingClientR
 function tipHide(){ $('dTip').classList.remove('on'); }
 function ring(v, max, col, txt){ const c = 2 * Math.PI * 36, f = Math.max(0, Math.min(1, v / max)); return `<svg class="ring" viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="36" fill="none" stroke="#E7ECF3" stroke-width="9"/><circle cx="43" cy="43" r="36" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(c * f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 43 43)"/><text x="43" y="49" text-anchor="middle" font-size="18" font-weight="800" fill="#151C40" font-family="Plus Jakarta Sans,sans-serif">${txt}</text></svg>`; }
 function countUp(el){ const end = parseFloat(el.dataset.v), dec = +(el.dataset.d || 0); if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = fmt(end, dec); return; } const t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(end * e, dec); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+const hLbl = gr => gr?.ideal ? 'kondisi ideal' : 'harapan', cap = t => t[0].toUpperCase() + t.slice(1);
 function radar(gr){
   const cx = 220, cy = 205, R = 150, MX = 2.5, ang = i => -Math.PI / 2 + i * Math.PI / 3, pt = (i, v) => [cx + R * (v / MX) * Math.cos(ang(i)), cy + R * (v / MX) * Math.sin(ang(i))];
   let g = '';
   [.5, 1, 1.5, 2, 2.5].forEach((v, k) => { const pts = P.map((_, i) => pt(i, v).map(n => n.toFixed(1)).join(',')).join(' '); g += `<polygon points="${pts}" fill="${k === 3 ? 'rgba(224,106,43,.04)' : 'none'}" stroke="${k === 1 || k === 2 ? '#D2D9EE' : '#E3E8F4'}" stroke-width="1"/>`; });
   [[.5,'0,5'],[1,'1'],[1.5,'1,5'],[2,'2']].forEach(([v, l]) => { const [x, y] = pt(0, v); g += `<text x="${x + 5}" y="${y + 3}" font-size="10" fill="#6B7A90">${l}</text>`; });
   P.forEach((p, i) => { const [x, y] = pt(i, MX), [lx, ly] = pt(i, MX + .38); g += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#E3E9F1"/><text x="${lx.toFixed(1)}" y="${(ly - 4).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="700" fill="#A4570F">${p.no}</text><text x="${lx.toFixed(1)}" y="${(ly + 12).toFixed(1)}" text-anchor="middle" font-size="13" fill="#3F4E64">${esc(p.s)}</text>`; });
-  G.forEach((gn, k) => { const ce = gr.gen[gn]; if (!ce.gap || !Object.keys(ce.gap).length || (!rdOn[gn] && dGen !== gn)) return; const dim = dGen !== 'all' && dGen !== gn; const pts = P.map((p, i) => pt(i, ce.gap[p.no] ?? 0)); g += `<g class="poly" style="animation-delay:${k * 120}ms;opacity:${dim ? .16 : 1}${dim ? ';pointer-events:none' : ''}"><polygon points="${pts.map(q => q.map(n => n.toFixed(1)).join(',')).join(' ')}" fill="${GC[gn]}" fill-opacity="${dGen === gn ? .26 : .14}" stroke="${GC[gn]}" stroke-width="${dGen === gn ? 3 : 2}" stroke-linejoin="round"/>${pts.map((q, i) => `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="5" fill="${GC[gn]}" stroke="#fff" stroke-width="2"/><circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="13" fill="transparent" data-tip="${esc(`<b>Gen ${gn} · Pilar ${P[i].no}</b>${P[i].s}<br>Selisih ${fmt(ce.gap[P[i].no])} · ${LV[lvl(ce.gap[P[i].no])]}<br>harapan ${fmt(ce.imp[P[i].no], 1)} · kondisi ${fmt(ce.cond[P[i].no], 1)}`)}"/>`).join('')}</g>`; });
+  G.forEach((gn, k) => { const ce = gr.gen[gn]; if (!ce.gap || !Object.keys(ce.gap).length || (!rdOn[gn] && dGen !== gn)) return; const dim = dGen !== 'all' && dGen !== gn; const pts = P.map((p, i) => pt(i, ce.gap[p.no] ?? 0)); g += `<g class="poly" style="animation-delay:${k * 120}ms;opacity:${dim ? .16 : 1}${dim ? ';pointer-events:none' : ''}"><polygon points="${pts.map(q => q.map(n => n.toFixed(1)).join(',')).join(' ')}" fill="${GC[gn]}" fill-opacity="${dGen === gn ? .26 : .14}" stroke="${GC[gn]}" stroke-width="${dGen === gn ? 3 : 2}" stroke-linejoin="round"/>${pts.map((q, i) => `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="5" fill="${GC[gn]}" stroke="#fff" stroke-width="2"/><circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="13" fill="transparent" data-tip="${esc(`<b>Gen ${gn} · Pilar ${P[i].no}</b>${P[i].s}<br>Selisih ${fmt(ce.gap[P[i].no])} · ${LV[lvl(ce.gap[P[i].no])]}<br>${hLbl(gr)} ${fmt(ce.imp[P[i].no], 1)} · kondisi ${fmt(ce.cond[P[i].no], 1)}`)}"/>`).join('')}</g>`; });
   return `<svg class="radar" viewBox="-40 -6 520 432" role="img" aria-label="Radar kebutuhan per pilar untuk Gen X, Y, dan Z">${g}</svg>`;
 }
 function dumbbell(gr){
@@ -1994,7 +2004,7 @@ function dumbbell(gr){
   $('dbLgH').style.background = col;
   if (!ce.gap || !Object.keys(ce.gap).length) return `<p class="small">Data generasi ini belum cukup (minimal ${MINN} responden).</p>`;
   const X = v => ((v - 1) / 4 * 100);
-  return `<div class="dbax"><span></span><div><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><span></span></div>` + P.map(p => { const c = ce.cond[p.no], h = ce.imp[p.no], gp = ce.gap[p.no], l = lvl(gp); const tip = esc(`<b>Pilar ${p.no} · ${p.s}</b>Harapan ${fmt(h, 2)} · kondisi ${fmt(c, 2)}<br>Selisih ${fmt(gp)} (${LV[l]})`); return `<div class="db" data-tip="${tip}"><div class="nm"><b>${p.no}</b>${esc(p.s)}</div><svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="15" x2="100" y2="15" stroke="#EEF2F7" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke"/><line x1="${X(c)}" y1="15" x2="${X(Math.max(h, c))}" y2="15" stroke="${col}" stroke-opacity=".55" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><span class="gv" style="color:${l >= 2 ? '#A4570F' : '#18263C'}">${fmt(gp, 2)}</span></div>`; }).join('');
+  return `<div class="dbax"><span></span><div><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><span></span></div>` + P.map(p => { const c = ce.cond[p.no], h = ce.imp[p.no], gp = ce.gap[p.no], l = lvl(gp); const tip = esc(`<b>Pilar ${p.no} · ${p.s}</b>${cap(hLbl(gr))} ${fmt(h, 2)} · kondisi ${fmt(c, 2)}<br>Selisih ${fmt(gp)} (${LV[l]})`); return `<div class="db" data-tip="${tip}"><div class="nm"><b>${p.no}</b>${esc(p.s)}</div><svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="15" x2="100" y2="15" stroke="#EEF2F7" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke"/><line x1="${X(c)}" y1="15" x2="${X(Math.max(h, c))}" y2="15" stroke="${col}" stroke-opacity=".55" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><span class="gv" style="color:${l >= 2 ? '#A4570F' : '#18263C'}">${fmt(gp, 2)}</span></div>`; }).join('');
 }
 function dumbDots(gr){ // dots drawn in HTML to keep them round in stretched svg
   const ce = dGen === 'all' ? gr.all : gr.gen[dGen], col = dGen === 'all' ? '#E58A1F' : GC[dGen]; if (!ce.gap) return;
@@ -2005,7 +2015,7 @@ function renderProfile(){
   if (!a) { $('pfCmp').innerHTML = ''; $('pegEdit').innerHTML = ''; $('pfAct').innerHTML = ''; $('pfTrend').innerHTML = ''; $('pfKpi').innerHTML = ''; $('pfHeat').innerHTML = ''; $('rdBox').innerHTML = ''; $('dbBox').innerHTML = ''; $('pfFoot').textContent = db ? 'Belum ada jawaban survei untuk tahun ' + TAHUN + '. Mulai dari tab Isi survei.' : 'Memuat data…'; sel.innerHTML = ''; return; }
   sel.innerHTML = Object.entries(a.groups).map(([k, v]) => `<option value="${esc(k)}"${k === cur ? ' selected' : ''}>${esc(v.label)} (${v.n} responden)</option>`).join('');
   const gr = a.groups[sel.value] || a.groups['*'];
-  $('pfSim').hidden = !gr.sim; $('pfYear').textContent = TAHUN; $('pfValid').textContent = 'berlaku sampai survei ' + (TAHUN + 1); CUR = {gr, a}; $('pfHead').textContent = gr.label.replace(/^SIMULASI · /, '');
+  $('pfSim').hidden = !gr.sim; $('pfYear').textContent = TAHUN; $('pfValid').textContent = 'berlaku sampai survei ' + (TAHUN + 1); CUR = {gr, a}; $('acSub').textContent = `Diurutkan dari selisih ${hLbl(gr)} dan kondisi terbesar. Langkah adalah usulan awal untuk dibahas biro SDM bersama unit kerja.`; $('dbH').textContent = cap(hLbl(gr)) + ' vs kondisi'; $('dbLgT').textContent = cap(hLbl(gr)); $('pfHead').textContent = gr.label.replace(/^SIMULASI · /, '');
   const CE = dGen === 'all' ? gr.all : gr.gen[dGen], GL = dGen === 'all' ? 'semua generasi' : 'Gen ' + dGen;
   const gaps = P.map(p => [p, CE.gap?.[p.no]]).filter(x => x[1] != null).sort((x, y) => y[1] - x[1]);
   const top = gaps[0], avg = gaps.length ? gaps.reduce((s, x) => s + x[1], 0) / gaps.length : null, hot = gaps.filter(x => lvl(x[1]) >= 2).length;
@@ -2027,9 +2037,9 @@ ${partTile(gr, CE, GL)}
   renderActions(gr, CE, GL); renderTrend(gr); renderCompare(a, gr); renderPegEdit(gr);
   $('dbBox').innerHTML = dumbbell(gr); dumbDots(gr);
   const cols = [['all','Semua generasi'], ...G.map(g => [g, 'Gen ' + g])];
-  $('pfHeat').innerHTML = `<thead><tr><th scope="col">Pilar</th>${cols.map(c => `<th scope="col">${c[0] === 'all' ? '' : `<i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${GC[c[0]]};margin-right:6px"></i>`}${c[0] === 'all' ? 'Semua' : c[1]}<br><span style="font-weight:400">n ${c[0] === 'all' ? gr.n : gr.gen[c[0]].n}</span></th>`).join('')}</tr></thead><tbody>${P.map(p => `<tr><th scope="row" title="${esc(p.n)}"><b style="color:#A4570F">${p.no}</b> ${esc(p.s)}</th>${cols.map(c => { const ce = c[0] === 'all' ? gr.all : gr.gen[c[0]]; const g = ce.gap?.[p.no]; const l = lvl(g); const [bg, fg] = heatColor(l); const hl = dGen !== 'all' && c[0] === dGen, dm = dGen !== 'all' && c[0] !== dGen && c[0] !== 'all'; return `<td style="background:${bg};color:${fg};${hl ? 'box-shadow:0 0 0 3px ' + GC[dGen] + ';' : ''}${dm ? 'opacity:.45;' : ''}"${g == null ? '' : ` data-tip="${esc(`<b>${c[1]} · Pilar ${p.no}</b>Selisih ${fmt(g)}<br>harapan ${fmt(ce.imp[p.no], 2)} · kondisi ${fmt(ce.cond[p.no], 2)}`)}"`}>${g == null ? `<b>–</b><small>${ce.n < MINN ? 'kurang dari ' + MINN + ' responden' : 'belum ada data'}</small>` : `<b style="font-size:17px">${fmt(g)}</b><small>${l === 3 ? 'Mendesak' : LV[l]}</small>`}</td>`; }).join('')}</tr>`).join('')}</tbody>`;
+  $('pfHeat').innerHTML = `<thead><tr><th scope="col">Pilar</th>${cols.map(c => `<th scope="col">${c[0] === 'all' ? '' : `<i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${GC[c[0]]};margin-right:6px"></i>`}${c[0] === 'all' ? 'Semua' : c[1]}<br><span style="font-weight:400">n ${c[0] === 'all' ? gr.n : gr.gen[c[0]].n}</span></th>`).join('')}</tr></thead><tbody>${P.map(p => `<tr><th scope="row" title="${esc(p.n)}"><b style="color:#A4570F">${p.no}</b> ${esc(p.s)}</th>${cols.map(c => { const ce = c[0] === 'all' ? gr.all : gr.gen[c[0]]; const g = ce.gap?.[p.no]; const l = lvl(g); const [bg, fg] = heatColor(l); const hl = dGen !== 'all' && c[0] === dGen, dm = dGen !== 'all' && c[0] !== dGen && c[0] !== 'all'; return `<td style="background:${bg};color:${fg};${hl ? 'box-shadow:0 0 0 3px ' + GC[dGen] + ';' : ''}${dm ? 'opacity:.45;' : ''}"${g == null ? '' : ` data-tip="${esc(`<b>${c[1]} · Pilar ${p.no}</b>Selisih ${fmt(g)}<br>${hLbl(gr)} ${fmt(ce.imp[p.no], 2)} · kondisi ${fmt(ce.cond[p.no], 2)}`)}"`}>${g == null ? `<b>–</b><small>${ce.n < MINN ? 'kurang dari ' + MINN + ' responden' : 'belum ada data'}</small>` : `<b style="font-size:17px">${fmt(g)}</b><small>${l === 3 ? 'Mendesak' : LV[l]}</small>`}</td>`; }).join('')}</tr>`).join('')}</tbody>`;
   renderTema();
-  $('pfFoot').textContent = `Cara membaca: harapan dan kondisi diukur pada skala 1–5; selisih = harapan − kondisi, sehingga bernilai 0 (harapan terpenuhi) sampai 4 (jarak terbesar). Ambang: rendah < 0,5 · sedang < 1 · tinggi < 1,5 · sangat tinggi (mendesak) ≥ 1,5. Ambang ini konvensi alat ujicoba dan perlu dikalibrasi pakar. ${a.diperbarui ? 'Diperbarui ' + a.diperbarui + '.' : ''}`;
+  $('pfFoot').textContent = `Cara membaca: ${gr.ideal ? 'kondisi diukur pada skala 1–5; selisih = 5 (kondisi ideal) − kondisi, sehingga bernilai 0 (ideal tercapai) sampai 4 (jarak terbesar). Survei sumber profil ini tidak menanyakan tingkat kepentingan, sehingga keenam pilar dianggap sama penting.' : 'harapan dan kondisi diukur pada skala 1–5; selisih = harapan − kondisi, sehingga bernilai 0 (harapan terpenuhi) sampai 4 (jarak terbesar).'} Ambang: rendah < 0,5 · sedang < 1 · tinggi < 1,5 · sangat tinggi (mendesak) ≥ 1,5. Ambang ini konvensi alat ujicoba dan perlu dikalibrasi pakar. ${a.diperbarui ? 'Diperbarui ' + a.diperbarui + '.' : ''}`;
 }
 $('dash').addEventListener('mousemove', e => { const t = e.target.closest('[data-tip]'); if (t) tipShow(e, t.dataset.tip); else tipHide(); });
 $('dash').addEventListener('mouseleave', tipHide);
@@ -2073,7 +2083,7 @@ function renderActions(gr, CE, GL){
   if (!L.length) { $('pfAct').innerHTML = `<p class="small">Prioritas muncul setelah kelompok ini berisi minimal ${MINN} responden.</p>`; return; }
   $('pfAct').innerHTML = L.map((x, k) => `<article class="actc" style="--hc:${HC[x.l]};--hb:${HB[x.l]}"><div class="rk"><b>${k + 1}</b><div><h4>Pilar ${x.p.no} · ${esc(x.p.s)}</h4><div class="mt">Selisih ${fmt(x.g)} dari 4 · ${LV[x.l].toLowerCase()}${x.l === 3 ? ' (mendesak)' : ''}</div></div></div>
 <div class="tg">${dGen === 'all' && x.gens.length ? `<span class="hot">Paling terasa: Gen ${x.gens[0][0]} (${fmt(x.gens[0][1])})</span>` : ''}${x.units.length > 1 ? `<span class="hot">Unit terberat: ${esc(x.units[0][0])} (${fmt(x.units[0][1])})</span>` : ''}${BETA[x.p.no] ? `<span>Pengaruh pada engagement signifikan (β ${fmt(BETA[x.p.no][dGen] ?? BETA[x.p.no].all, 3)})</span>` : '<span>Bobot pilar masih sementara</span>'}</div>
-<div class="why"><b>Mengapa:</b> harapan ${fmt(x.imp, 1)} tetapi kondisi ${fmt(x.cond, 1)} dari 5. ${x.why}</div>
+<div class="why"><b>Mengapa:</b> ${gr.ideal ? `kondisi ${fmt(x.cond, 1)} dari 5 (ideal 5).` : `harapan ${fmt(x.imp, 1)} tetapi kondisi ${fmt(x.cond, 1)} dari 5.`} ${x.why}</div>
 <details class="actd"><summary>Arah program dan rencana 90 hari</summary><div><p style="margin:0 0 4px"><b>Arah program:</b></p><ul class="prg">${x.act.p.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
 ${x.tema ? `<div class="vo">Suara pegawai: ${esc(x.tema)}</div>` : ''}
 <div class="r90"><div><b>Bulan 1</b>Bahas temuan dengan ${x.units.length > 1 ? 'unit kerja ' + esc(x.units[0][0].replace(/^SIMULASI · /, '')) : 'unit kerja terkait'}.</div><div><b>Bulan 2</b>Rumuskan dan uji coba langkah perbaikan di unit kerja tersebut.</div><div><b>Bulan 3</b>Pantau perubahan melalui survei singkat Pilar ${x.p.no}.</div></div>
@@ -2162,12 +2172,12 @@ function myResult(doc){
   if (!gp.length) return '';
   const top = [...gp].sort((x, y) => y[1] - x[1])[0];
   const ag = (owner && RAW.length ? aggregate(RAW, false) : AGG)?.groups?.[doc.ikey]; const ce = ag ? (ag.gen?.[doc.gen]?.gap ? ag.gen[doc.gen] : ag.all) : null;
-  const same = ce?.gap ? [...P].sort((x, y) => (ce.gap[y.no] ?? -1) - (ce.gap[x.no] ?? -1))[0] : null;
-  return `<p style="margin:8px 0 0;font-size:15px">${top[1] > 0 ? `Kebutuhan terbesar Anda: <b>Pilar ${top[0].no} · ${esc(top[0].s)}</b> (selisih ${fmt(top[1])} dari 4).` : 'Harapan Anda pada keenam pilar sudah setara atau di bawah kondisi yang Anda rasakan.'}</p><div class="me">${gp.map(([p, g]) => { const l = lvl(g); return `<div><span><b>${p.no}</b></span><span class="tr"><i style="width:${(g / 4 * 100).toFixed(0)}%;background:${HC[l]}"></i></span><span style="text-align:right">${fmt(g, 1)}</span></div>`; }).join('')}</div>${same ? `<p class="small" style="margin:10px 0 0">${same.no === top[0].no ? 'Sama dengan' : 'Bandingkan dengan'} kebutuhan terbesar ${ce === ag.all ? 'rekan seinstansi' : 'rekan ' + genLabel(doc.gen) + ' seinstansi'}: Pilar ${same.no} · ${esc(same.s)}.</p>` : `<p class="small" style="margin:10px 0 0">Perbandingan dengan rekan seinstansi muncul setelah ada minimal ${MINN} responden.</p>`}`;
+  const same = ce?.gap && !ag.ideal ? [...P].sort((x, y) => (ce.gap[y.no] ?? -1) - (ce.gap[x.no] ?? -1))[0] : null;
+  return `<p style="margin:8px 0 0;font-size:15px">${top[1] > 0 ? `Kebutuhan terbesar Anda: <b>Pilar ${top[0].no} · ${esc(top[0].s)}</b> (selisih ${fmt(top[1])} dari 4).` : 'Harapan Anda pada keenam pilar sudah setara atau di bawah kondisi yang Anda rasakan.'}</p><div class="me">${gp.map(([p, g]) => { const l = lvl(g); return `<div><span><b>${p.no}</b></span><span class="tr"><i style="width:${(g / 4 * 100).toFixed(0)}%;background:${HC[l]}"></i></span><span style="text-align:right">${fmt(g, 1)}</span></div>`; }).join('')}</div>${same ? `<p class="small" style="margin:10px 0 0">${same.no === top[0].no ? 'Sama dengan' : 'Bandingkan dengan'} kebutuhan terbesar ${ce === ag.all ? 'rekan seinstansi' : 'rekan ' + genLabel(doc.gen) + ' seinstansi'}: Pilar ${same.no} · ${esc(same.s)}.</p>` : ag?.ideal ? '' : `<p class="small" style="margin:10px 0 0">Perbandingan dengan rekan seinstansi muncul setelah ada minimal ${MINN} responden.</p>`}`;
 }
 function renderUji(){
   const k = mineDoc?.ikey || keyOf(S.inst), list = (UJI?.list || []).filter(x => x.ikey === k);
-  $('ujiList').innerHTML = `<p class="small" style="margin:12px 0 0"><b>Rancangan yang sudah diuji dengan profil instansi Anda${k ? '' : ' (isi nama instansi dulu)'}:</b></p>` + (list.length ? `<ul class="ujl">${list.slice(0, 6).map(x => `<li><span class="dt" style="background:${x.indeks >= 75 ? '#1E7A55' : x.indeks >= 50 ? '#E0A23B' : '#B3261E'}"></span><span>${esc(x.judul)} <span class="small">· ${esc(x.waktu)} · indeks ${esc(x.indeks)}${x.sim ? ' · simulasi' : ''}</span></span></li>`).join('')}</ul>` : '<p class="small" style="margin:4px 0 0">Belum ada. Daftar ini terisi saat biro SDM menguji rancangan kebijakan.</p>');
+  $('ujiList').innerHTML = `<p class="small" style="margin:12px 0 0"><b>Kebijakan yang sudah diuji dengan profil instansi Anda${k ? '' : ' (isi nama instansi dulu)'}:</b></p>` + (list.length ? `<ul class="ujl">${list.slice(0, 6).map(x => `<li><span class="dt" style="background:${x.indeks >= 75 ? '#1E7A55' : x.indeks >= 50 ? '#E0A23B' : '#B3261E'}"></span><span>${esc(x.judul)} <span class="small">${x.uji === 'berlaku' ? '· sudah diundangkan ' : ''}· ${esc(x.waktu)} · indeks ${esc(x.indeks)}${x.sim ? ' · simulasi' : ''}</span></span></li>`).join('')}</ul>` : '<p class="small" style="margin:4px 0 0">Belum ada. Daftar ini terisi saat biro SDM menguji kebijakan.</p>');
 }
 
 // ---------- PDF (dibuat di peramban, tanpa layanan luar) ----------
@@ -2205,12 +2215,12 @@ function makePdf(){
     txt(M + 34, y - 10, `Pilar ${x.p.no} · ${x.p.s}`, 11, true); txt(M + 34, y - 22, `Selisih ${fmt(x.g)} dari 4 · ${LV[x.l].toLowerCase()}${dGen === 'all' && x.gens.length ? ' · paling terasa pada Gen ' + x.gens[0][0] + ' (' + fmt(x.gens[0][1]) + ')' : ''}${BETA[x.p.no] ? ' · pengaruh signifikan (beta ' + fmt(BETA[x.p.no].all, 3) + ')' : ''}`, 8.5, false, '#4D5679'); y -= 30;
     body.forEach(t => para(M + 34, t, 9, false, W - 2 * M - 46, '#4D5679', 1.36)); y -= 8;
   });
-  need(250); y -= 4; txt(M, y - 12, 'Matriks kebutuhan pilar × generasi (selisih harapan − kondisi, 0–4)', 13, true); y -= 24;
+  need(250); y -= 4; txt(M, y - 12, 'Matriks kebutuhan pilar × generasi (selisih ' + hLbl(gr) + ' − kondisi, 0–4)', 13, true); y -= 24;
   const cols = [['all', 'Semua (n ' + gr.n + ')'], ...G.map(g => [g, 'Gen ' + g + ' (n ' + (gr.gen[g].n || 0) + ')'])], c0 = 170, cw = (W - 2 * M - c0) / 4;
   cols.forEach((cc, i) => txt(M + c0 + i * cw + 4, y - 9, cc[1], 8.5, true, dGen !== 'all' && cc[0] === dGen ? GC[dGen] : '#4D5679')); y -= 16;
   P.forEach(p => { txt(M, y - 15, `${p.no}. ${p.s}`, 9.5, true); cols.forEach((cc, i) => { const ce = cc[0] === 'all' ? gr.all : gr.gen[cc[0]]; const g = ce?.gap?.[p.no]; const l = lvl(g); const [bg, fg] = heatColor(l); const x = M + c0 + i * cw; rect(x + 2, y - 24, cw - 4, 22, bg); txt(x + 8, y - 16, g == null ? 'kurang dari ' + MINN : `${fmt(g)} · ${l === 3 ? 'Mendesak' : LV[l]}`, 8.5, g != null, fg); }); y -= 26; });
   y -= 6; let lx = M; [['Rendah < 0,5', '#D3EEDD'], ['Sedang 0,5–0,99', '#FBE7A1'], ['Tinggi 1–1,49', '#F6B04A'], ['Sangat tinggi/mendesak 1,5 ke atas', '#D2382E']].forEach((L, i) => { const x = lx; lx += 13 + pdfW(L[0], 7.5, false) + 18; rect(x, y - 9, 9, 9, L[1]); txt(x + 13, y - 8, L[0], 7.5, false, '#4D5679'); }); y -= 22;
-  para(M, 'Cara membaca: harapan dan kondisi diukur pada skala 1–5. Selisih = harapan − kondisi, bernilai 0 (harapan terpenuhi) sampai 4. Ambang kategori adalah konvensi alat ujicoba dan perlu dikalibrasi pakar. Bobot pilar I dan II berasal dari koefisien signifikan model REDCO; bobot pilar III–VI masih sementara. Langkah tindakan adalah usulan awal yang perlu dibahas bersama unit kerja.', 8, false, W - 2 * M, '#4D5679');
+  para(M, 'Cara membaca: ' + (gr.ideal ? 'kondisi diukur pada skala 1–5. Selisih = 5 (kondisi ideal) − kondisi, bernilai 0 (ideal tercapai) sampai 4. Tingkat kepentingan tidak ditanyakan, sehingga keenam pilar dianggap sama penting.' : 'harapan dan kondisi diukur pada skala 1–5. Selisih = harapan − kondisi, bernilai 0 (harapan terpenuhi) sampai 4.') + ' Ambang kategori adalah konvensi alat ujicoba dan perlu dikalibrasi pakar. Bobot pilar I dan II berasal dari koefisien signifikan model REDCO; bobot pilar III–VI masih sementara. Langkah tindakan adalah usulan awal yang perlu dibahas bersama unit kerja.', 8, false, W - 2 * M, '#4D5679');
   pages.push(c.join('\n'));
   // footer on each page
   const foot = pages.map((pg, i) => pg + '\n' + `BT /F1 7.5 Tf ${hex3('#7A82A8')} rg ${M} 24 Td ${pdfStr('REDCO Engagement Fit · prakarsa Iqbal Saffariz Santosa · riset disertasi SPs UGM · versi ujicoba · halaman ' + (i + 1) + ' dari ' + pages.length)} Tj ET`);
@@ -2287,6 +2297,19 @@ Pegawai diharapkan meningkatkan kompetensi digital secara mandiri melalui platfo
 Biro SDM mengevaluasi pelaksanaan setiap enam bulan berdasarkan capaian target keluaran dan tingkat kehadiran daring.`};
 $('contoh').onclick = () => { $('judul').value = CONTOH.judul; $('tujuan').value = CONTOH.tujuan; $('teks').value = CONTOH.teks; $('fileInfo').textContent = 'Naskah contoh rekaan dimuat.'; };
 
+// Jenis uji: rancangan (bawaan) atau kebijakan yang sudah diundangkan. Hanya pilihan isian dan bacaan hasil yang berbeda; rumusnya sama.
+const ujiKini = () => $('u2').checked ? 'berlaku' : 'rancangan';
+function setUji(){
+  const b = ujiKini() === 'berlaku';
+  $('ujiInfo').textContent = b ? 'Hasilnya menjadi bahan penyempurnaan kebijakan serupa di masa mendatang. Judul dan tujuan dibaca dari naskahnya.' : 'Hasilnya menjadi bahan perbaikan naskah sebelum uji coba.';
+  $('judulRow').style.display = $('tujuanRow').style.display = b ? 'none' : ''; // dibaca dari naskahnya sendiri
+  $('jenisR').hidden = b; $('jenisB').hidden = !b; $('contoh').style.display = b ? 'none' : '';
+}
+$('u1').onchange = $('u2').onchange = setUji; setUji();
+
+let namaBerkas = ''; // cadangan judul bila judul peraturan tidak terbaca
+$('teks').addEventListener('input', () => { namaBerkas = ''; });
+
 async function readFile(f){
   const ext = f.name.split('.').pop().toLowerCase();
   if (ext === 'pdf') {
@@ -2316,7 +2339,7 @@ const waitUI = (() => {
 })();
 async function takeFile(f){
   if (!f) return; $('fileInfo').textContent = `Membaca ${f.name}…`;
-  try { const r = await readFile(f); $('teks').value = r.text; toast(`Naskah berhasil diunggah: ${f.name}`); $('fileInfo').textContent = `${f.name} terbaca: ${r.pages ? r.pages + ' halaman, ' : ''}${r.text.length.toLocaleString('id-ID')} karakter.` + (r.text.length < 200 ? ' Teks sangat sedikit; bila PDF hasil pindaian, tempel teksnya manual.' : ''); }
+  try { const r = await readFile(f); $('teks').value = r.text; namaBerkas = f.name.replace(/\.[^.]+$/, ''); toast(`Naskah berhasil diunggah: ${f.name}`); $('fileInfo').textContent = `${f.name} terbaca: ${r.pages ? r.pages + ' halaman, ' : ''}${r.text.length.toLocaleString('id-ID')} karakter.` + (r.text.length < 200 ? ' Teks sangat sedikit; bila PDF hasil pindaian, tempel teksnya manual.' : ''); }
   catch (e) { $('fileInfo').textContent = 'Berkas tidak terbaca: ' + e.message; }
 }
 $('file').onchange = e => takeFile(e.target.files[0]);
@@ -2326,7 +2349,7 @@ dr.ondragleave = () => dr.classList.remove('on');
 dr.ondrop = e => { e.preventDefault(); dr.classList.remove('on'); takeFile(e.dataTransfer.files[0]); };
 
 const num = (id, d) => { const v = parseFloat(String($(id).value).replace(',', '.')); return isFinite(v) ? v : d; };
-function stat(s){ const tg = num('tG', 75), ty = num('tY', 50); return s >= tg ? {k:'G', s:'Fit', l:'Hijau · layak dipilot', bg:'var(--g)', fg:'#fff'} : s >= ty ? {k:'Y', s:'Revisi', l:'Kuning · perlu revisi', bg:'var(--y)', fg:'#2A1E00'} : {k:'R', s:'Tidak fit', l:'Merah · tidak fit', bg:'var(--r)', fg:'#fff'}; }
+function stat(s){ const tg = num('tG', 75), ty = num('tY', 50); if (R?.uji === 'berlaku') return s >= tg ? {k:'G', s:'Fit', l:'Hijau · sesuai kebutuhan', bg:'var(--g)', fg:'#fff'} : s >= ty ? {k:'Y', s:'Sempurnakan', l:'Kuning · perlu disempurnakan', bg:'var(--y)', fg:'#2A1E00'} : {k:'R', s:'Tidak fit', l:'Merah · tidak fit', bg:'var(--r)', fg:'#fff'}; return s >= tg ? {k:'G', s:'Fit', l:'Hijau · layak dipilot', bg:'var(--g)', fg:'#fff'} : s >= ty ? {k:'Y', s:'Revisi', l:'Kuning · perlu revisi', bg:'var(--y)', fg:'#2A1E00'} : {k:'R', s:'Tidak fit', l:'Merah · tidak fit', bg:'var(--r)', fg:'#fff'}; }
 const wt = (no, g) => BETA[no] ? BETA[no][g] : num('wX', .1);
 function index(cov, nd, g){ let a = 0, b = 0; P.forEach((p, i) => { const n = nd[p.no][g]; if (n == null) return; const w = wt(p.no, g) * (1 + n); a += w * cov[i]; b += w; }); return b ? Math.round(a / b) : null; }
 
@@ -2351,9 +2374,9 @@ ${thr}${ticks}
 </svg>`;
 }
 // Judul hasil mengikuti kategori skor (ambang di pengaturan), bukan kata pembuka dari portal.
-const KAT = {G: 'Fit', Y: 'Perlu revisi', R: 'Tidak fit'};
+const KAT = {G: 'Fit', get Y(){ return R?.uji === 'berlaku' ? 'Perlu disempurnakan' : 'Perlu revisi'; }, R: 'Tidak fit'};
 function ringkasIsi(t){
-  let b = String(t || '').trim().replace(/^(fit|perlu\s+revisi|tidak\s+fit)\b\s*[:;,.\-–—]?\s*/i, '');
+  let b = String(t || '').trim().replace(/^(fit|perlu\s+revisi|perlu\s+disempurnakan|tidak\s+fit)\b\s*[:;,.\-–—]?\s*/i, '');
   if (b && !/^[A-Z]{2}/.test(b)) b = b.charAt(0).toLowerCase() + b.slice(1);
   return b;
 }
@@ -2365,7 +2388,12 @@ function render(){
   const I = {}; ['all', ...G].forEach(g => I[g] = index(cov, nd, g));
   const st = stat(I[gen] ?? 0);
   $('out').hidden = false;
-  $('oMeta').textContent = `${R.sim ? 'SIMULASI · ' : ''}${R.jenis} · ${R.judul} · profil ${R.profil} · diuji ${R.waktu}`;
+  const ber = R.uji === 'berlaku';
+  $('sarN').textContent = `Langkah yang paling menaikkan indeks, diurutkan dari dampak terbesar. ${ber ? 'Rumusan pasal adalah usulan awal untuk perubahan peraturan ini atau penyusunan kebijakan serupa.' : 'Rumusan pasal adalah usulan awal untuk dibahas tim penyusun.'}`;
+  $('hijauN').textContent = ber ? 'Hijau berarti isi kebijakan sesuai dengan kebutuhan pegawai, bukan bukti bahwa pelaksanaannya berhasil. Bila kebijakan terbit sebelum survei, kondisi pegawai mungkin sudah dipengaruhi kebijakan ini. Skor portal belum divalidasi terhadap penilaian pakar.' : 'Hijau berarti layak dipilot, bukan bebas pilot. Skor portal belum divalidasi terhadap penilaian pakar.';
+  $('awalN').textContent = ber ? 'Skor ini perkiraan awal berbasis model REDCO atas isi kebijakan, bukan ukuran keberhasilan pelaksanaannya.' : 'Skor ini perkiraan awal berbasis model REDCO, bukan pengganti uji coba lapangan.';
+  $('oCut').hidden = !(ber && R.cut);
+  $('oMeta').textContent = `${R.sim ? 'SIMULASI · ' : ''}${ber ? 'Sudah diundangkan · ' : ''}${R.jenis} · ${R.judul} · profil ${R.profil} · diuji ${R.waktu}`;
   $('oHead').innerHTML = headHTML(R.ringkasan, st, gen);
   { const c = $('oCache'); c.hidden = !R.cached; if (R.cached) c.innerHTML = `<span class="pill" style="background:#E3F4EA;color:#1B5E3B;border-radius:999px;padding:2px 10px;font-weight:500">Hasil tersimpan</span> Naskah dan profil yang sama sudah dianalisis pada ${esc(R.cached)}; hasil itu dipakai kembali agar indeks tetap sama. <button type="button" class="linkb" id="reRun" style="background:none;border:0;padding:0;color:var(--ort);text-decoration:underline;cursor:pointer;font:inherit">Analisis ulang</button>`; }
   const g = $('oG'); g.className = 'gauge k' + st.k;
@@ -2409,6 +2437,8 @@ function render(){
   $('oSar').innerHTML = sar.map((c, k) => `<article class="sar" style="${c.wajib ? '' : 'border-left-color:var(--sky)'}"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px"><div style="font-weight:700;flex:1">${k + 1}. ${esc(c.langkah)}</div><span class="chip ${c.wajib ? 'cR' : 'cN'}" style="white-space:nowrap;flex:none">${c.wajib ? 'Wajib untuk hijau' : 'Opsional'}</span></div><div class="small" style="margin-top:6px">Pilar ${esc(c.pilar)} ${esc(P.find(p => p.no === c.pilar).s || '')} · cakupan <b>${c.dari} → ${c.wajib ? 'minimal ' : ''}${c.ke}</b> · +${c.naik} poin indeks · sasaran ${esc((c.generasi || []).join(', ') || 'semua')}</div>${c.rumusan ? `<details class="rumd"${k === 0 ? ' open' : ''}><summary>Usulan rumusan pasal</summary><div class="rum">${esc(c.rumusan)}</div></details>` : c.generik ? `<div class="rum">Portal belum memberi rumusan untuk pilar ini. Uji ulang atau susun pasal yang menjawab: ${esc(P.find(p => p.no === c.pilar).d)}</div>` : ''}</article>`).join('');
   const pl = R.pilot;
   $('oPilot').innerHTML = pl && pl.ciri?.length ? `<h3 style="margin-top:30px">Karakteristik instansi pilot yang disarankan</h3><p class="small" style="margin:4px 0 0">Instansi yang memenuhi ciri berikut paling layak menjadi lokasi uji coba kebijakan ini. Ukuran adalah usulan untuk dicek tim, bukan ambang baku.</p><div class="pilot">${pl.ringkas ? `<p style="margin:0;font-size:17px;font-weight:500">${esc(pl.ringkas)}</p>` : ''}<div class="crit">${pl.ciri.map((c, k) => `<div><div style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:13px">${String.fromCharCode(65 + k)}</span><b>${esc(c.ciri)}</b></div><div class="small" style="margin-top:8px">${esc(c.alasan)}</div>${c.ukuran ? `<div style="margin-top:10px;font-size:13px;background:rgba(236,240,255,.8);border-radius:10px;padding:7px 10px"><b style="font-weight:500">Ukuran:</b> ${esc(c.ukuran)}</div>` : ''}</div>`).join('')}</div>${pl.hindari?.length ? `<p style="margin:16px 0 0;font-weight:700">Kurang cocok sebagai lokasi pilot</p><div class="crit">${pl.hindari.map(c => `<div class="no"><b>${esc(c.ciri)}</b><div class="small" style="margin-top:6px">${esc(c.alasan)}</div></div>`).join('')}</div>` : ''}</div>` : '';
+  const pj2 = R.pelajaran;
+  if (ber) $('oPilot').innerHTML = pj2 && (pj2.pertahankan.length || pj2.perbaiki.length) ? `<h3 style="margin-top:30px">Bahan untuk kebijakan serupa berikutnya</h3>${pj2.ringkas ? `<p class="small" style="margin:4px 0 0">${esc(pj2.ringkas)}</p>` : ''}<div class="pilot">${[['Pertahankan', pj2.pertahankan, ''], ['Perbaiki', pj2.perbaiki, ' class="no"']].filter(x => x[1].length).map(([h, l, c], k) => `<p style="margin:${k ? 16 : 0}px 0 0;font-weight:700">${h}</p><div class="crit">${l.map(x => `<div${c}><b>${esc(x.hal)}</b><div class="small" style="margin-top:6px">${esc(x.alasan)}${x.lokasi ? ` (${esc(x.lokasi)})` : ''}</div></div>`).join('')}</div>`).join('')}</div>` : '';
   $('oGen').innerHTML = G.map(k => { const v = I[k]; if (v == null) return `<div class="gc"><span>Gen ${k}</span><span class="chip cN">data kurang</span></div>`; const s = stat(v); return `<div class="gc"><span style="font-weight:500">Gen ${k}</span><span style="display:flex;gap:10px;align-items:center"><b style="font-size:22px">${v}</b><span class="chip c${s.k}">${s.s}</span></span></div>`; }).join('');
   $('oMutu').textContent = R.mutu ? 'Catatan pembacaan: ' + R.mutu : '';
   R.I = I;
@@ -2420,7 +2450,7 @@ const KEY = 'redco-ef-riwayat';
 function hist(add){
   let h = []; try { h = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
   if (add) { h.unshift(add); h = h.slice(0, 20); try { localStorage.setItem(KEY, JSON.stringify(h)); } catch (e) {} }
-  $('hist').innerHTML = h.map((x, k) => `<li><button type="button" class="hopen" data-k="${k}">${esc(x.judul)}</button><span class="hmeta">${esc(x.waktu)}${x.I?.all != null ? ' · indeks ' + esc(x.I.all) : ''}</span><button type="button" class="hdel" data-del="${k}" aria-label="Hapus ${esc(x.judul)} dari riwayat" title="Hapus dari riwayat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></li>`).join('');
+  $('hist').innerHTML = h.map((x, k) => `<li><button type="button" class="hopen" data-k="${k}">${esc(x.judul)}</button><span class="hmeta">${x.uji === 'berlaku' ? 'sudah diundangkan · ' : ''}${esc(x.waktu)}${x.I?.all != null ? ' · indeks ' + esc(x.I.all) : ''}</span><button type="button" class="hdel" data-del="${k}" aria-label="Hapus ${esc(x.judul)} dari riwayat" title="Hapus dari riwayat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></li>`).join('');
   $('histEmpty').hidden = h.length > 0; $('histClr').hidden = !h.length; return h;
 }
 function histSave(h){ try { localStorage.setItem(KEY, JSON.stringify(h)); } catch (e) {} hist(); }
@@ -2435,14 +2465,15 @@ $('histClr').onclick = () => {
 };
 hist();
 
-function prompt(judul, tujuan, jenis, teks, nd, tema){
+function prompt(judul, tujuan, jenis, teks, nd, tema, uji){
+  const ber = uji === 'berlaku';
   const prof = P.map(p => `${p.no}. ${p.n}: ${['all', ...G].map(g => `${g === 'all' ? 'semua' : 'Gen ' + g} ${nd[p.no][g] == null ? 'tidak ada data' : LV[lvl(nd[p.no][g])]}`).join(', ')}`).join('\n');
-  return `Anda adalah penilai kebijakan kepegawaian yang memakai Model REDCO (work engagement ASN lintas generasi). Tugas: petakan sejauh mana naskah kebijakan di bawah ini menggarap enam pilar REDCO, lalu tunjukkan kebutuhan pegawai yang tidak tergambar.
+  return `Anda adalah penilai kebijakan kepegawaian yang memakai Model REDCO (work engagement ASN lintas generasi). Tugas: petakan sejauh mana naskah kebijakan di bawah ini menggarap enam pilar REDCO, lalu tunjukkan kebutuhan pegawai yang tidak tergambar.${ber ? ' Kebijakan ini sudah diundangkan; hasilnya dipakai sebagai bahan penyempurnaan kebijakan serupa di masa mendatang. Nilai isi ketentuannya saja dan jangan menyimpulkan dampak pelaksanaannya.' : ''}
 
 ENAM PILAR REDCO
 ${P.map(p => `${p.no}. ${p.n}: ${p.d}`).join('\n')}
 
-PROFIL KEBUTUHAN PEGAWAI dari survei (selisih harapan dan kondisi; makin tinggi makin penting)
+PROFIL KEBUTUHAN PEGAWAI dari survei (selisih harapan atau kondisi ideal dengan kondisi sekarang; makin tinggi makin penting)
 ${prof}
 
 TEMA SUARA PEGAWAI (rangkuman cerita bebas; pakai untuk memperjelas celah)
@@ -2452,20 +2483,20 @@ RUBRIK CAKUPAN per pilar (0–100): 0 = tidak disebut; 25 = disebut tanpa mekani
 
 ATURAN
 - "kutipan" harus kalimat persis dari naskah (maksimal 25 kata), atau string kosong bila tidak ada.
-- "lokasi" berisi penanda halaman [hlm. n] atau nomor bagian bila ada, selain itu kosong.
+- "lokasi" berisi penanda halaman [hlm. n] atau nomor bagian${ber ? ' atau nomor pasal dan ayat' : ''} bila ada, selain itu kosong.
 - Jangan mengarang isi naskah. Tulis dalam Bahasa Indonesia baku, ringkas.
 - "celah": 3–6 butir, utamakan pilar dengan kebutuhan tinggi tetapi cakupan rendah. "bukti": kutipan singkat atau "Tidak ditemukan padanan di naskah".
 - "saran": satu saran untuk SETIAP pilar yang cakupannya di bawah ${num('tG', 75)} (ambang hijau), ditambah saran untuk pilar terlemah bila naskah sudah fit; maksimal 6. Saran harus cukup kuat sehingga cakupan pilar itu realistis mencapai paling sedikit ${num('tG', 75)}. "langkah": satu kalimat tindakan. "rumusan": usulan bunyi pasal atau ketentuan (maksimal 45 kata) yang bisa disisipkan ke naskah. "target": cakupan realistis pilar itu (0–100) bila saran diterapkan, paling sedikit ${num('tG', 75)}. Jangan menjanjikan dampak di luar rubrik.
-- "pilot": karakteristik instansi yang paling layak menjadi lokasi uji coba (pilot) kebijakan ini. Jangan menyebut atau mengarang nama instansi. "ringkas": satu kalimat profil instansi pilot ideal. "ciri": 3–5 karakteristik yang dapat diperiksa, misalnya komposisi generasi, tingkat kebutuhan pada pilar tertentu menurut profil, kesiapan sistem pendukung yang dituntut naskah (aplikasi kinerja, anggaran pelatihan, jumlah atasan langsung), jenis dan skala layanan, atau komitmen pimpinan. Setiap ciri punya "alasan" (kaitkan dengan isi naskah atau profil kebutuhan) dan "ukuran" (indikator atau ambang yang bisa dicek, sebagai usulan). "hindari": 1–3 karakteristik instansi yang kurang cocok dijadikan pilot beserta alasannya.
+${ber ? `- "pelajaran": bahan untuk menyusun kebijakan serupa berikutnya. "ringkas": satu kalimat pelajaran utama. "pertahankan": 0–4 ketentuan yang sudah menjawab kebutuhan pegawai dan layak dipertahankan; kosongkan bila tidak ada. "perbaiki": 1–4 hal yang perlu diatur lebih baik. Setiap butir punya "hal" (maksimal 12 kata), "alasan" (satu kalimat, kaitkan dengan isi naskah atau profil kebutuhan), dan "lokasi" (nomor pasal bila ada, selain itu kosong).` : `- "pilot": karakteristik instansi yang paling layak menjadi lokasi uji coba (pilot) kebijakan ini. Jangan menyebut atau mengarang nama instansi. "ringkas": satu kalimat profil instansi pilot ideal. "ciri": 3–5 karakteristik yang dapat diperiksa, misalnya komposisi generasi, tingkat kebutuhan pada pilar tertentu menurut profil, kesiapan sistem pendukung yang dituntut naskah (aplikasi kinerja, anggaran pelatihan, jumlah atasan langsung), jenis dan skala layanan, atau komitmen pimpinan. Setiap ciri punya "alasan" (kaitkan dengan isi naskah atau profil kebutuhan) dan "ukuran" (indikator atau ambang yang bisa dicek, sebagai usulan). "hindari": 1–3 karakteristik instansi yang kurang cocok dijadikan pilot beserta alasannya.`}
 - "ringkasan": satu kalimat simpulan tentang isi naskah, maksimal 22 kata. Jangan menyebut kategori "Fit", "Perlu revisi", atau "Tidak fit"; kategori ditetapkan aplikasi dari skor dan ambang.
 - "mutu": catatan bila naskah terlalu pendek, terpotong, atau tidak relevan; selain itu kosong.
 
-Balas HANYA JSON:
-{"ringkasan":"...","pilar":[{"no":"I","cakupan":0,"alasan":"...","kutipan":"...","lokasi":"..."}, ... enam butir I–VI],"celah":[{"pilar":"IV","judul":"...","uraian":"...","generasi":["Z"],"bukti":"..."}],"saran":[{"pilar":"V","langkah":"...","rumusan":"...","generasi":["Y","Z"],"target":80}],"pilot":{"ringkas":"...","ciri":[{"ciri":"...","alasan":"...","ukuran":"..."}],"hindari":[{"ciri":"...","alasan":"..."}]},"mutu":"..."}
+${ber ? '- "judul": judul resmi peraturan persis seperti tertulis di naskah, lengkap dengan jenis, nomor, dan tahun (maksimal 40 kata); kosongkan bila tidak ada. Pahami tujuan kebijakan dari konsiderans dan pasal maksud dan tujuan bila ada.\n' : ''}Balas HANYA JSON:
+{${ber ? '"judul":"...",' : ''}"ringkasan":"...","pilar":[{"no":"I","cakupan":0,"alasan":"...","kutipan":"...","lokasi":"..."}, ... enam butir I–VI],"celah":[{"pilar":"IV","judul":"...","uraian":"...","generasi":["Z"],"bukti":"..."}],"saran":[{"pilar":"V","langkah":"...","rumusan":"...","generasi":["Y","Z"],"target":80}],${ber ? '"pelajaran":{"ringkas":"...","pertahankan":[{"hal":"...","alasan":"...","lokasi":"..."}],"perbaiki":[{"hal":"...","alasan":"...","lokasi":"..."}]}' : '"pilot":{"ringkas":"...","ciri":[{"ciri":"...","alasan":"...","ukuran":"..."}],"hindari":[{"ciri":"...","alasan":"..."}]}'},"mutu":"..."}
 
 JENIS NASKAH: ${jenis}
-JUDUL: ${judul}
-TUJUAN KEBIJAKAN: ${tujuan}
+${ber ? 'JUDUL DAN TUJUAN KEBIJAKAN: baca dari naskah' : `JUDUL: ${judul}
+TUJUAN KEBIJAKAN: ${tujuan}`}
 
 <naskah>
 ${teks}
@@ -2485,7 +2516,7 @@ $('f').onsubmit = async e => {
   e.preventDefault();
   const st = $('status'), a = profileSrc(), gr = a?.groups[$('uInst').value];
   if (!gr || !gr.all.gap || !Object.keys(gr.all.gap).length) { st.innerHTML = `<div class="err">Profil pegawai belum cukup. Butuh minimal ${MINN} responden survei pada profil yang dipilih.</div>`; return; }
-  const judul = $('judul').value.trim() || 'Tanpa judul', tujuan = $('tujuan').value.trim(), jenis = document.querySelector('input[name=jenis]:checked').value;
+  const brl = ujiKini() === 'berlaku', judulCad = namaBerkas; let judul = brl ? '' : $('judul').value.trim() || 'Tanpa judul'; const tujuan = brl ? '' : $('tujuan').value.trim(), uji = ujiKini(), jenis = document.querySelector(`input[name=${uji === 'berlaku' ? 'jenisB' : 'jenis'}]:checked`).value;
   let teks = $('teks').value.trim();
   if (teks.length < 100) { st.innerHTML = '<div class="err">Isi naskah belum ada atau terlalu pendek. Unggah berkas, tempel teks, atau pakai naskah contoh.</div>'; return; }
   if (!sample) { try { sample = await window.claude?.use?.('sample'); } catch (x) {} }
@@ -2497,32 +2528,34 @@ $('f').onsubmit = async e => {
   waitUI.start();
   try {
     const ik0 = $('uInst').value, tema0 = TEMA?.groups?.[ik0]?.tema || null;
-    const key = await hashKey({v: PV, judul, tujuan, jenis, teks: teks.replace(/\s+/g, ' '), ik: ik0, nd, tema: tema0});
+    const key = await hashKey({v: PV, judul, tujuan, jenis, teks: teks.replace(/\s+/g, ' '), ik: ik0, nd, tema: tema0, ...(uji === 'berlaku' ? {uji} : {})}); // kunci rancangan tetap seperti semula
     let hit = forceRun ? null : cacheGet(key);
     if (!hit && !forceRun && db) { try { const s0 = await db.doc('agregat/hasil-' + key).get(); if (s0.exists) { hit = s0.data(); cachePut(key, hit); } } catch (e) {} }
     forceRun = false;
     let j;
     if (hit?.j) j = hit.j;
     else {
-      j = await sample.json(prompt(judul, tujuan, jenis, teks, nd, tema0), {modelTier: 'complex'});
+      j = await sample.json(prompt(judul, tujuan, jenis, teks, nd, tema0, uji), {modelTier: 'complex'});
       if (j && Array.isArray(j.pilar)) { const rec = {j, waktu: new Date().toLocaleDateString('id-ID', {day:'numeric', month:'short', year:'numeric'}), judul: judul.slice(0, 160)}; cachePut(key, rec); if (owner && db) { try { await db.doc('agregat/hasil-' + key).set(rec); } catch (e) {} } }
     }
     if (!j || !Array.isArray(j.pilar)) throw {message: 'jawaban tidak berbentuk yang diharapkan'};
     const pilar = P.map(p => { const x = j.pilar.find(q => String(q.no).trim() === p.no) || {}; return {cakupan: Math.max(0, Math.min(100, Math.round(+x.cakupan || 0))), alasan: String(x.alasan || ''), kutipan: String(x.kutipan || ''), lokasi: String(x.lokasi || '')}; });
     const d = new Date();
-    R = {judul, jenis, profil: `${gr.label} ${TAHUN}`, sim: !!gr.sim, ringkasan: String(j.ringkasan || ''), pilar, celah: Array.isArray(j.celah) ? j.celah.slice(0, 8).map(c => ({pilar: String(c.pilar || ''), judul: String(c.judul || ''), uraian: String(c.uraian || ''), generasi: Array.isArray(c.generasi) ? c.generasi.map(String) : [], bukti: String(c.bukti || '')})) : [], pilot: (() => { const q = j.pilot || {}; return {ringkas: String(q.ringkas || ''), ciri: Array.isArray(q.ciri) ? q.ciri.slice(0, 6).map(c => ({ciri: String(c.ciri || ''), alasan: String(c.alasan || ''), ukuran: String(c.ukuran || '')})) : [], hindari: Array.isArray(q.hindari) ? q.hindari.slice(0, 4).map(c => ({ciri: String(c.ciri || ''), alasan: String(c.alasan || '')})) : []}; })(), saran: Array.isArray(j.saran) ? j.saran.slice(0, 6).map(c => ({pilar: String(c.pilar || '').trim(), langkah: String(c.langkah || ''), rumusan: String(c.rumusan || ''), generasi: Array.isArray(c.generasi) ? c.generasi.map(String) : [], target: Math.max(0, Math.min(100, Math.round(+c.target || 0)))})) : [], mutu: String(j.mutu || '') + (cut ? ' Naskah dipotong pada 120.000 karakter pertama.' : ''), need: nd, waktu: d.toLocaleDateString('id-ID', {day:'numeric', month:'short', year:'numeric'})};
+    const btr = l => Array.isArray(l) ? l.slice(0, 4).map(c => ({hal: String(c.hal || ''), alasan: String(c.alasan || ''), lokasi: String(c.lokasi || '')})) : [];
+    if (brl) judul = String(j.judul || '').trim().slice(0, 300) || judulCad || jenis + ' (judul tidak terbaca)';
+    R = {judul, jenis, uji, cut, ...(uji === 'berlaku' ? {pelajaran: {ringkas: String(j.pelajaran?.ringkas || ''), pertahankan: btr(j.pelajaran?.pertahankan), perbaiki: btr(j.pelajaran?.perbaiki)}} : {}), profil: `${gr.label} ${TAHUN}`, sim: !!gr.sim, ringkasan: String(j.ringkasan || ''), pilar, celah: Array.isArray(j.celah) ? j.celah.slice(0, 8).map(c => ({pilar: String(c.pilar || ''), judul: String(c.judul || ''), uraian: String(c.uraian || ''), generasi: Array.isArray(c.generasi) ? c.generasi.map(String) : [], bukti: String(c.bukti || '')})) : [], pilot: (() => { const q = j.pilot || {}; return {ringkas: String(q.ringkas || ''), ciri: Array.isArray(q.ciri) ? q.ciri.slice(0, 6).map(c => ({ciri: String(c.ciri || ''), alasan: String(c.alasan || ''), ukuran: String(c.ukuran || '')})) : [], hindari: Array.isArray(q.hindari) ? q.hindari.slice(0, 4).map(c => ({ciri: String(c.ciri || ''), alasan: String(c.alasan || '')})) : []}; })(), saran: Array.isArray(j.saran) ? j.saran.slice(0, 6).map(c => ({pilar: String(c.pilar || '').trim(), langkah: String(c.langkah || ''), rumusan: String(c.rumusan || ''), generasi: Array.isArray(c.generasi) ? c.generasi.map(String) : [], target: Math.max(0, Math.min(100, Math.round(+c.target || 0)))})) : [], mutu: String(j.mutu || '') + (cut ? ' Naskah dipotong pada 120.000 karakter pertama.' : ''), need: nd, waktu: d.toLocaleDateString('id-ID', {day:'numeric', month:'short', year:'numeric'})};
     R.cached = hit?.j ? (hit.waktu || 'sebelumnya') : null;
     await waitUI.done();
     gen = 'all'; render(); hist(R); st.innerHTML = ''; $('out').scrollIntoView();
     toast(R.cached ? 'Hasil tersimpan berhasil dimuat.' : 'Analisis berhasil. Hasil ditampilkan di bawah.');
-    if (owner && db) { try { const ik = $('uInst').value; const it = {judul: R.judul.slice(0, 160), jenis: R.jenis, ikey: ik, waktu: R.waktu, indeks: R.I?.all ?? null, sim: !!R.sim}; const lst = [it, ...(UJI?.list || []).filter(x => !(x.judul === it.judul && x.ikey === ik))].slice(0, 40); await db.doc('agregat/' + TAHUN + '-uji').set({list: lst}); } catch (e) {} }
+    if (owner && db) { try { const ik = $('uInst').value; const it = {judul: R.judul.slice(0, 160), jenis: R.jenis, ...(uji === 'berlaku' ? {uji} : {}), ikey: ik, waktu: R.waktu, indeks: R.I?.all ?? null, sim: !!R.sim}; const lst = [it, ...(UJI?.list || []).filter(x => !(x.judul === it.judul && x.ikey === ik && (x.uji || '') === (it.uji || '')))].slice(0, 40); await db.doc('agregat/' + TAHUN + '-uji').set({list: lst}); } catch (e) {} }
   } catch (x) {
     st.innerHTML = `<div class="err">${esc(x?.code === 'not_granted' ? 'Analisis naskah hanya tersedia untuk akun peneliti.' : x?.code === 'not_signed_in' ? 'Masuk dengan Google terlebih dahulu, lalu coba lagi.' : x?.code === 'rate_limited' ? (x?.message || 'Batas pemakaian tercapai. Coba lagi nanti.') : 'Analisis gagal: ' + (x?.message || 'kesalahan tidak dikenal'))}</div>`;
   } finally { waitUI.stop(); $('go').disabled = false; }
 };
 $('copy').onclick = async () => {
   if (!R) return;
-  const t = [`${R.judul} (${R.jenis}) · profil ${R.profil}`, headText(R.ringkasan, stat(R.I.all ?? 0), 'all'), `Indeks fit: semua ${R.I.all} · Gen X ${R.I.X ?? '–'} · Gen Y ${R.I.Y ?? '–'} · Gen Z ${R.I.Z ?? '–'}`, ...R.pilar.map((p, i) => `Pilar ${P[i].no} ${P[i].n}: ${p.cakupan} (${stat(p.cakupan).s})`), 'Celah:', ...R.celah.map(c => `- Pilar ${c.pilar}: ${c.judul}. ${c.uraian}`), ...(R.pilot?.ciri?.length ? ['Karakteristik instansi pilot:', ...R.pilot.ciri.map((c, k) => `${String.fromCharCode(65 + k)}. ${c.ciri} (${c.ukuran})`)] : []), ...((R.saran || []).length ? ['Saran penguatan:', ...R.saran.map(c => `- Pilar ${c.pilar}: ${c.langkah} Usulan rumusan: ${c.rumusan}`)] : []), 'Catatan: ambang dan bobot III–VI belum dikalibrasi.'].join('\n');
+  const t = [`${R.judul} (${R.uji === 'berlaku' ? 'sudah diundangkan, ' : ''}${R.jenis}) · profil ${R.profil}`, headText(R.ringkasan, stat(R.I.all ?? 0), 'all'), `Indeks fit: semua ${R.I.all} · Gen X ${R.I.X ?? '–'} · Gen Y ${R.I.Y ?? '–'} · Gen Z ${R.I.Z ?? '–'}`, ...R.pilar.map((p, i) => `Pilar ${P[i].no} ${P[i].n}: ${p.cakupan} (${stat(p.cakupan).s})`), 'Celah:', ...R.celah.map(c => `- Pilar ${c.pilar}: ${c.judul}. ${c.uraian}`), ...(R.pilot?.ciri?.length ? ['Karakteristik instansi pilot:', ...R.pilot.ciri.map((c, k) => `${String.fromCharCode(65 + k)}. ${c.ciri} (${c.ukuran})`)] : []), ...(R.pelajaran ? [['Pertahankan:', R.pelajaran.pertahankan], ['Perbaiki:', R.pelajaran.perbaiki]].filter(x => x[1].length).flatMap(([h, l]) => [h, ...l.map(x => `- ${x.hal}: ${x.alasan}`)]) : []), ...((R.saran || []).length ? ['Saran penguatan:', ...R.saran.map(c => `- Pilar ${c.pilar}: ${c.langkah} Usulan rumusan: ${c.rumusan}`)] : []), 'Catatan: ambang dan bobot III–VI belum dikalibrasi.'].join('\n');
   try { await navigator.clipboard.writeText(t); $('copy').textContent = 'Tersalin'; } catch (x) { $('copy').textContent = 'Gagal menyalin'; }
   setTimeout(() => $('copy').textContent = 'Salin ringkasan hasil', 1800);
 };
@@ -2766,7 +2799,7 @@ function refresh(){ const v = location.hash.slice(1); if (v === 'profil') render
     });
     after.after(n);
   };
-  mk(document.getElementById('pfKpi'), [['acH', 'Prioritas tindakan'], ['rdH', 'Peta kebutuhan'], ['cmH', 'Unit kerja'], ['dbH', 'Harapan vs kondisi'], ['trH', 'Tren']]);
+  mk(document.getElementById('pfKpi'), [['acH', 'Prioritas tindakan'], ['rdH', 'Peta kebutuhan'], ['cmH', 'Unit kerja'], ['dbH', 'Jarak kondisi'], ['trH', 'Tren']]);
   mk(document.querySelector('#out .outHead'), [['oG', 'Skor'], ['oPil', 'Cakupan pilar'], ['oGap', 'Celah naskah'], ['sarH', 'Saran penguatan'], ['oGen', 'Fit per generasi']]);
 })();
 // Tampilan saja: di ponsel, ketuk di luar lembar REFA untuk mengecilkannya (percakapan tetap tersimpan).
