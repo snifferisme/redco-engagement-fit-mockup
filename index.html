@@ -1474,7 +1474,7 @@ body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
 <div class="glass outHead"><div class="small" id="oMeta"></div>
 <h2 id="oHead" style="margin-top:8px;max-width:30ch"></h2>
 <p class="note" style="margin-top:14px"><span id="awalN"></span> <a href="#metode">Selengkapnya</a></p>
-<p class="small" id="oCut" hidden style="margin:10px 0 0">Naskah ini melebihi 120.000 karakter sehingga hanya bagian awalnya yang dibaca. Celah di bawah bisa jadi sudah diatur pada pasal yang tidak terbaca; uji per bab untuk memastikan.</p>
+<p class="small" id="oCut" hidden style="margin:10px 0 0"></p>
 <p class="small" id="oCache" hidden style="margin:10px 0 0"></p></div>
 <div class="res">
 <div class="gauge" id="oG"></div>
@@ -1601,6 +1601,26 @@ body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
     try { await F.getDoc(F.doc(fs, 'agregat', '2026')); return 'respondent'; } catch (e) { return null; }
   })());
 
+  // Mengurai aliran jawaban model yang diteruskan Worker, lalu mengambil objek JSON-nya.
+  async function bacaAliran(r){
+    const rd = r.body.getReader(), dec = new TextDecoder(); let sisa = '', teks = '', stop = null, selesai = false;
+    const baris = l => {
+      if (!l.startsWith('data:')) return;
+      let d; try { d = JSON.parse(l.slice(5)); } catch (e) { return; }
+      if (d.type === 'content_block_start' && d.content_block?.type === 'text') teks += d.content_block.text || '';
+      else if (d.type === 'content_block_delta' && d.delta?.type === 'text_delta') teks += d.delta.text;
+      else if (d.type === 'message_delta') stop = d.delta?.stop_reason || stop;
+      else if (d.type === 'message_stop') selesai = true;
+      else if (d.type === 'error') throw {code: 'upstream', message: d.error?.type === 'overloaded_error' ? 'Layanan model sedang padat. Coba lagi beberapa menit lagi.' : 'Layanan model mengembalikan galat di tengah analisis. Coba lagi.'};
+    };
+    for (;;) { const {done, value} = await rd.read(); sisa += done ? dec.decode() : dec.decode(value, {stream: true}); const b = sisa.split(/\r?\n/); sisa = b.pop(); b.forEach(baris); if (done) { baris(sisa); break; } }
+    if (stop === 'refusal') throw {code: 'refusal', message: 'Model menolak menganalisis naskah ini.'};
+    if (stop === 'max_tokens') throw {code: 'truncated', message: 'Jawaban model terpotong. Coba lagi atau persingkat naskah.'};
+    if (!selesai) throw {code: 'network', message: 'koneksi terputus sebelum analisis selesai; coba lagi'};
+    const a = teks.indexOf('{'), z = teks.lastIndexOf('}');
+    try { return JSON.parse(teks.slice(a, z + 1)); } catch (e) { throw {code: 'bad_output', message: 'Jawaban model tidak berbentuk JSON.'}; }
+  }
+
   window.claude = window.claude || {};
   window.claude.use = async name => {
     const fb = await ready;
@@ -1683,13 +1703,15 @@ body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
       json: async prompt => {
         const u = auth.currentUser;
         if (!u) throw {code: 'not_signed_in', message: 'Masuk dengan Google terlebih dahulu.'};
-        const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 300000);
-        let r, j = null;
+        const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 1200000);
+        let r, j = null, sse = false;
         try {
-          r = await fetch(ANALISIS_URL, {method: 'POST', signal: ctl.signal, headers: {'Content-Type': 'application/json', Authorization: 'Bearer ' + await u.getIdToken()}, body: JSON.stringify({prompt})});
+          r = await fetch(ANALISIS_URL, {method: 'POST', signal: ctl.signal, headers: {'Content-Type': 'application/json', Authorization: 'Bearer ' + await u.getIdToken()}, body: JSON.stringify({prompt, stream: true})});
+          if (r.ok && /event-stream/.test(r.headers.get('Content-Type') || '')) { sse = true; j = {json: await bacaAliran(r)}; } else
           try { j = await r.json(); } catch (e) {}
         } catch (e) {
-          throw {code: 'network', message: e?.name === 'AbortError' ? 'waktu tunggu habis (5 menit)' : 'layanan analisis tidak dapat dihubungi'};
+          if (e?.code && typeof e.code === 'string') throw e;
+          throw {code: 'network', message: e?.name === 'AbortError' ? 'waktu tunggu habis (20 menit)' : sse ? 'koneksi terputus sebelum analisis selesai; coba lagi' : 'layanan analisis tidak dapat dihubungi'};
         } finally { clearTimeout(t); }
         if (!r.ok || !j) throw {code: j?.code || 'http_' + r.status, message: j?.message || 'galat ' + r.status};
         return j.json;
@@ -2335,7 +2357,7 @@ const waitUI = (() => {
   const draw = v => { pct = v; $('waitP').firstChild.nodeValue = v; $('waitP').setAttribute('aria-valuenow', v); $('waitBar').style.width = v + '%'; };
   return {
     start(){ clearInterval(tm); t0 = Date.now(); $('waitBox').classList.remove('done'); $('waitT').textContent = 'Portal sedang membaca dan memetakan naskah'; draw(1); $('wait').hidden = false;
-      tm = setInterval(() => { const s = (Date.now() - t0) / 1000; draw(Math.max(pct, Math.min(95, Math.round(1 + 94 * (1 - Math.exp(-s / 30)))))); $('waitS').textContent = `${Math.round(s)} detik berjalan. Biasanya selesai dalam 1–2 menit.`; }, 400); },
+      tm = setInterval(() => { const s = (Date.now() - t0) / 1000; draw(Math.max(pct, Math.min(95, Math.round(1 + 94 * (1 - Math.exp(-s / 30)))))); $('waitS').textContent = `${Math.round(s)} detik berjalan. ${$('teks').value.length > 120000 ? 'Naskah panjang perlu waktu lebih lama; biarkan halaman ini tetap terbuka.' : 'Biasanya selesai dalam 1–2 menit.'}`; }, 400); },
     async done(){ clearInterval(tm); draw(100); $('waitBox').classList.add('done'); $('waitT').textContent = 'Analisis selesai'; await new Promise(r => setTimeout(r, 600)); $('wait').hidden = true; },
     stop(){ clearInterval(tm); $('wait').hidden = true; }
   };
@@ -2347,7 +2369,7 @@ async function takeFile(f){
     const isi = r.text.replace(/\[hlm\. \d+\]/g, '').replace(/\s+/g, ' ').trim().length;
     if (isi < 200 || (r.pages && isi / r.pages < 60)) { infoBerkas('err', `${f.name} tidak terbaca: teksnya kosong atau terlalu sedikit. Bila berkas ini hasil pindai, gunakan PDF yang teksnya dapat disalin atau berkas DOCX.`); return; }
     $('teks').value = r.text; namaBerkas = f.name.replace(/\.[^.]+$/, ''); $('status').innerHTML = '';
-    infoBerkas('ok', `${f.name} terbaca${r.pages ? ` (${r.pages} halaman)` : ''}.` + (r.text.length > MAX ? ' Naskah ini panjang; hanya 120.000 karakter pertama yang dibaca.' : '')); toast(`Naskah berhasil diunggah: ${f.name}`);
+    infoBerkas('ok', `${f.name} terbaca${r.pages ? ` (${r.pages} halaman)` : ''}.` + (r.text.length > MAX ? ` Naskah ini sangat panjang; hanya ${MAX.toLocaleString('id-ID')} karakter pertama yang dibaca.` : '')); toast(`Naskah berhasil diunggah: ${f.name}`);
   } catch (e) { if (ke === bacaKe) infoBerkas('err', `${f.name} tidak terbaca: ${e.message}`); }
 }
 $('file').onchange = e => { const f = e.target.files[0]; takeFile(f); e.target.value = ''; }; // dikosongkan agar berkas yang sama bisa dipilih ulang
@@ -2401,6 +2423,7 @@ function render(){
   $('hijauN').textContent = ber ? 'Hijau berarti isi kebijakan sesuai dengan kebutuhan pegawai, bukan bukti bahwa pelaksanaannya berhasil. Bila kebijakan terbit sebelum survei, kondisi pegawai mungkin sudah dipengaruhi kebijakan ini. Skor portal belum divalidasi terhadap penilaian pakar.' : 'Hijau berarti layak dipilot, bukan bebas pilot. Skor portal belum divalidasi terhadap penilaian pakar.';
   $('awalN').textContent = ber ? 'Skor ini perkiraan awal berbasis model REDCO atas isi kebijakan, bukan ukuran keberhasilan pelaksanaannya.' : 'Skor ini perkiraan awal berbasis model REDCO, bukan pengganti uji coba lapangan.';
   $('oCut').hidden = !(ber && R.cut);
+  $('oCut').textContent = `Naskah ini melebihi ${(+R.cut > 1 ? +R.cut : 120000).toLocaleString('id-ID')} karakter sehingga hanya bagian awalnya yang dibaca. Celah di bawah bisa jadi sudah diatur pada pasal yang tidak terbaca; uji per bab untuk memastikan.`;
   $('oMeta').textContent = `${R.sim ? 'SIMULASI · ' : ''}${ber ? 'Sudah diundangkan · ' : ''}${R.jenis} · ${R.judul} · profil ${R.profil} · diuji ${R.waktu}`;
   $('oHead').innerHTML = headHTML(R.ringkasan, st, gen);
   { const c = $('oCache'); c.hidden = !R.cached; if (R.cached) c.innerHTML = `<span class="pill" style="background:#E3F4EA;color:#1B5E3B;border-radius:999px;padding:2px 10px;font-weight:500">Hasil tersimpan</span> Naskah dan profil yang sama sudah dianalisis pada ${esc(R.cached)}; hasil itu dipakai kembali agar indeks tetap sama. <button type="button" class="linkb" id="reRun" style="background:none;border:0;padding:0;color:var(--ort);text-decoration:underline;cursor:pointer;font:inherit">Analisis ulang</button>`; }
@@ -2510,7 +2533,7 @@ TUJUAN KEBIJAKAN: ${tujuan}`}
 ${teks}
 </naskah>`;
 }
-const MAX = 120000, PV = 'p3', CKEY = 'redco-ef-hasil';
+const MAX = 1000000, PV = 'p3', CKEY = 'redco-ef-hasil';
 let forceRun = false;
 async function hashKey(o){
   const str = JSON.stringify(o);
@@ -2551,7 +2574,7 @@ $('f').onsubmit = async e => {
     const d = new Date();
     const btr = l => Array.isArray(l) ? l.slice(0, 4).map(c => ({hal: String(c.hal || ''), alasan: String(c.alasan || ''), lokasi: String(c.lokasi || '')})) : [];
     if (brl) judul = String(j.judul || '').trim().slice(0, 300) || judulCad || jenis + ' (judul tidak terbaca)';
-    R = {judul, jenis, uji, cut, ...(uji === 'berlaku' ? {pelajaran: {ringkas: String(j.pelajaran?.ringkas || ''), pertahankan: btr(j.pelajaran?.pertahankan), perbaiki: btr(j.pelajaran?.perbaiki)}} : {}), profil: `${gr.label} ${TAHUN}`, sim: !!gr.sim, ringkasan: String(j.ringkasan || ''), pilar, celah: Array.isArray(j.celah) ? j.celah.slice(0, 8).map(c => ({pilar: String(c.pilar || ''), judul: String(c.judul || ''), uraian: String(c.uraian || ''), generasi: Array.isArray(c.generasi) ? c.generasi.map(String) : [], bukti: String(c.bukti || '')})) : [], pilot: (() => { const q = j.pilot || {}; return {ringkas: String(q.ringkas || ''), ciri: Array.isArray(q.ciri) ? q.ciri.slice(0, 6).map(c => ({ciri: String(c.ciri || ''), alasan: String(c.alasan || ''), ukuran: String(c.ukuran || '')})) : [], hindari: Array.isArray(q.hindari) ? q.hindari.slice(0, 4).map(c => ({ciri: String(c.ciri || ''), alasan: String(c.alasan || '')})) : []}; })(), saran: Array.isArray(j.saran) ? j.saran.slice(0, 6).map(c => ({pilar: String(c.pilar || '').trim(), langkah: String(c.langkah || ''), rumusan: String(c.rumusan || ''), generasi: Array.isArray(c.generasi) ? c.generasi.map(String) : [], target: Math.max(0, Math.min(100, Math.round(+c.target || 0)))})) : [], mutu: String(j.mutu || '') + (cut ? ' Naskah dipotong pada 120.000 karakter pertama.' : ''), need: nd, waktu: d.toLocaleDateString('id-ID', {day:'numeric', month:'short', year:'numeric'})};
+    R = {judul, jenis, uji, cut: cut ? MAX : 0, ...(uji === 'berlaku' ? {pelajaran: {ringkas: String(j.pelajaran?.ringkas || ''), pertahankan: btr(j.pelajaran?.pertahankan), perbaiki: btr(j.pelajaran?.perbaiki)}} : {}), profil: `${gr.label} ${TAHUN}`, sim: !!gr.sim, ringkasan: String(j.ringkasan || ''), pilar, celah: Array.isArray(j.celah) ? j.celah.slice(0, 8).map(c => ({pilar: String(c.pilar || ''), judul: String(c.judul || ''), uraian: String(c.uraian || ''), generasi: Array.isArray(c.generasi) ? c.generasi.map(String) : [], bukti: String(c.bukti || '')})) : [], pilot: (() => { const q = j.pilot || {}; return {ringkas: String(q.ringkas || ''), ciri: Array.isArray(q.ciri) ? q.ciri.slice(0, 6).map(c => ({ciri: String(c.ciri || ''), alasan: String(c.alasan || ''), ukuran: String(c.ukuran || '')})) : [], hindari: Array.isArray(q.hindari) ? q.hindari.slice(0, 4).map(c => ({ciri: String(c.ciri || ''), alasan: String(c.alasan || '')})) : []}; })(), saran: Array.isArray(j.saran) ? j.saran.slice(0, 6).map(c => ({pilar: String(c.pilar || '').trim(), langkah: String(c.langkah || ''), rumusan: String(c.rumusan || ''), generasi: Array.isArray(c.generasi) ? c.generasi.map(String) : [], target: Math.max(0, Math.min(100, Math.round(+c.target || 0)))})) : [], mutu: String(j.mutu || '') + (cut ? ` Naskah dipotong pada ${MAX.toLocaleString('id-ID')} karakter pertama.` : ''), need: nd, waktu: d.toLocaleDateString('id-ID', {day:'numeric', month:'short', year:'numeric'})};
     R.cached = hit?.j ? (hit.waktu || 'sebelumnya') : null;
     await waitUI.done();
     gen = 'all'; render(); hist(R); st.innerHTML = ''; $('out').scrollIntoView();
