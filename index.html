@@ -1255,6 +1255,35 @@ body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
 #app ul.rumus li+li{margin-top:6px}
 #app ul.rumus li::marker{color:rgba(255,255,255,.75)}
 @media (max-width:640px){#app ul.rumus{padding:14px 16px 14px 30px}}
+
+/* ---- saringan lingkup ---- */
+#app #lk{margin-top:44px;scroll-margin-top:90px}
+#app #lk[hidden]{display:none}
+#app .lkr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:start;padding:18px 0;border-top:1px solid var(--line)}
+#app .lkr b{font-weight:600}
+#app .lkr .small{margin-top:4px;max-width:72ch}
+#app .lkr q{color:var(--ink);font-style:italic}
+#app .lks{display:inline-flex;padding:4px;gap:2px;border:0;margin:0;border-radius:12px;background:rgba(37,49,122,.07)}
+#app .lks label{position:relative;display:block;cursor:pointer}
+#app .lks input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+#app .lks span{display:block;padding:10px 14px;border-radius:9px;font-size:13.5px;font-weight:500;color:#4A5275;white-space:nowrap;line-height:20px}
+#app .lks input:checked+span{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(21,28,64,.18)}
+#app .lks input[value=diatur]:checked+span{background:#2F3F9E;color:#fff}
+#app .lks input:focus-visible+span{outline:2px solid #2F3F9E;outline-offset:2px}
+#app .lkw{grid-column:1/-1}
+#app .lkw input{width:100%}
+#app .lkf{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:20px}
+#app .lkf p{margin:0;flex:1 1 320px;font-weight:500}
+#app .lkinfo{margin-top:12px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+#app .lkinfo button,#app .lkbtn{background:none;border:0;padding:0;color:#2F3F9E;text-decoration:underline;cursor:pointer;font:inherit;box-shadow:none;min-height:0}
+#app .petal{display:inline-flex;gap:4px}
+#app .petal i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 11px/1 inherit;font-style:normal;background:#2F3F9E;color:#fff}
+#app .petal i.terdampak{background:#fff;color:#2F3F9E;box-shadow:inset 0 0 0 1.5px #2F3F9E}
+#app .petal i.luar{background:#EEF0F6;color:#565D80}
+#app .lktag{font-size:12.5px;font-weight:500;color:#4A5275}
+#app .idx6{font-size:14px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);width:100%;line-height:1.5}
+#app #lkNo{margin-top:16px;padding:14px 18px;border-radius:12px;background:#F2F4F9;max-width:86ch;font-size:15px}
+@media (max-width:820px){#app .lkr{grid-template-columns:minmax(0,1fr)}#app .lks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}#app .lks span{white-space:normal;text-align:center;padding:10px 6px;height:100%;display:grid;place-items:center}}
 </style>
 </head>
 <body data-state="splash">
@@ -1470,10 +1499,21 @@ body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
 </aside>
 </div>
 
+<section id="lk" hidden aria-labelledby="lkH"><div class="glass gpad">
+<h2 id="lkH" style="margin-top:0">Ubah lingkup kebijakan</h2>
+<p class="lead">Portal mengusulkan pilar mana yang menjadi urusan naskah ini. Ubah bila usulannya keliru. Perubahan lingkup tidak mengubah indeks; yang berubah hanya tanda, daftar celah, dan saran.</p>
+<p class="small" style="margin:12px 0 20px"><b>Diatur langsung:</b> naskah memuat ketentuannya. <b>Ikut terdampak:</b> tidak diatur, tetapi kondisi pegawai pada pilar ini berubah karena kebijakan. <b>Di luar lingkup:</b> tidak diatur dan tidak berubah, sehingga tidak disebut sebagai celah.</p>
+<div id="lkRows"></div>
+<div class="lkf"><p id="lkSum" aria-live="polite"></p><button type="button" class="pri" id="lkGo">Simpan lingkup</button></div>
+</div></section>
+
 <section id="out" hidden style="margin-top:44px;scroll-margin-top:20px">
 <div class="glass outHead"><div class="small" id="oMeta"></div>
 <h2 id="oHead" style="margin-top:8px;max-width:30ch"></h2>
 <p class="note" style="margin-top:14px"><span id="awalN"></span> <a href="#metode">Selengkapnya</a></p>
+<p class="small" id="oVer" hidden style="margin:10px 0 0"></p>
+<div class="lkinfo" id="oLk" hidden></div>
+<div id="lkNo" hidden></div>
 <p class="small" id="oCut" hidden style="margin:10px 0 0"></p>
 <p class="small" id="oCache" hidden style="margin:10px 0 0"></p></div>
 <div class="res">
@@ -1518,6 +1558,7 @@ body #askBtn.drag::after,body #askBtn.drag::before{opacity:1}
 <li>Kondisi pilar = rata-rata skor item (1–5). Skor item tuntutan (JD, SCD) dibalik menjadi 6 − skor.</li>
 <li>Kebutuhan = maks(0, ekspektasi − kondisi), rentang 0–4. Untuk profil dari survei utama disertasi (n = 707), yang tidak memuat butir kepentingan, ekspektasi diganti kondisi ideal (5) sehingga keenam pilar dianggap sama penting. Kategori sementara: &lt;&nbsp;0,5 rendah; &lt;&nbsp;1 sedang; &lt;&nbsp;1,5 tinggi; ≥&nbsp;1,5 sangat tinggi.</li>
 <li>Indeks fit = Σ (bobot × (1 + kebutuhan) × cakupan) ÷ Σ (bobot × (1 + kebutuhan)).</li>
+<li>Lingkup kebijakan (diatur langsung, ikut terdampak, atau di luar lingkup) ditampilkan sebagai konteks dan tidak mengubah rumus: indeks tetap dihitung atas enam pilar. Pilar di luar lingkup tidak disebut sebagai celah.</li>
 <li>Cakupan (0–100) diberikan oleh portal berdasarkan rubrik tetap dan wajib disertai kutipan naskah.</li>
 </ul>
 </div>
@@ -2383,7 +2424,108 @@ function stat(s){ const tg = num('tG', 75), ty = num('tY', 50); if (R?.uji === '
 const wt = (no, g) => BETA[no] ? BETA[no][g] : num('wX', .1);
 function index(cov, nd, g){ let a = 0, b = 0; P.forEach((p, i) => { const n = nd[p.no][g]; if (n == null) return; const w = wt(p.no, g) * (1 + n); a += w * cov[i]; b += w; }); return b ? Math.round(a / b) : null; }
 
+// ---------- Pencocokan kutipan dan nomor pasal dengan teks naskah (oleh kode, bukan oleh model) ----------
+function bacaStruktur(teks){
+  const lines = []; { let p = 0; for (const l of teks.split('\n')) { lines.push({a: p, z: p + l.length, t: l.trim()}); p += l.length + 1; } }
+  // Halaman, lalu kepala dan kaki halaman yang berulang (mis. "2022, No.155", "- 5 -", alamat situs) dibuang dari pencocokan.
+  let hl = 0; lines.forEach(l => { const m = /^\[hlm\. (\d+)\]$/.exec(l.t); if (m) { hl = +m[1]; l.buang = l.tanda = true; } l.hl = hl; });
+  if (hl) {
+    const tepi = [], per = {}; lines.forEach(l => { if (!l.tanda && l.t) (per[l.hl] ??= []).push(l); });
+    Object.values(per).forEach(x => new Set([...x.slice(0, 3), ...x.slice(-3)]).forEach(l => tepi.push(l)));
+    const pola = l => l.t.toLowerCase().replace(/\d+/g, '#').replace(/\s+/g, ''), n = {};
+    const struktur = l => /^(pasal\s+\d|bab\s+[ivxlc]+|\(\d+\)|[a-z]\.|\d+\.)/i.test(l.t);
+    const min = Math.max(3, Math.ceil(Object.keys(per).length * .25)); // penggalan kalimat yang kebetulan berulang di tepi halaman bukan kepala/kaki
+    tepi.forEach(l => { const k = pola(l); (n[k] ??= new Set()).add(l.hl); });
+    tepi.forEach(l => { if (/^[-–—\s]*\d+[-–—\s]*$/.test(l.t) || (!struktur(l) && l.t.length < 90 && !/[a-z][.;,]$/.test(l.t) && n[pola(l)].size >= min)) l.buang = true; });
+  }
+  const isi = lines.filter(l => !l.buang && l.t);
+  // Pasal, dibaca berurutan; rujukan "Pasal n" di tengah kalimat tidak dianggap judul pasal.
+  const cal = [];
+  isi.forEach((l, i) => {
+    if (/^LAMPIRAN\b/.test(l.t)) cal.push({i, a: l.a, w: 'Lampiran'});
+    else if (/^P\s*E\s*N\s*J\s*E\s*L\s*A\s*S\s*A\s*N(\s+ATAS\b.*)?$/.test(l.t)) cal.push({i, a: l.a, w: 'Penjelasan'});
+    let m = /^Pasal\s+(\d[\d ]*?)\s*([A-Z]?)$/.exec(l.t), longgar = false;
+    if (!m) { m = /^Pasal\s+(\d+)([A-Z]?)\s+(?=\(1\)|[A-Z][a-z])/.exec(l.t); longgar = true; }
+    if (!m) return;
+    const pr = isi[i - 1]?.t || '', nx = isi[i + 1]?.t || '';
+    if (!longgar && (/^(ayat|huruf|angka|dan\b|atau\b|sampai|,|;)/.test(nx) || /(\b(dalam|dengan|pada|dan|atau|ketentuan|dimaksud|sampai|oleh)|,)$/i.test(pr))) return;
+    cal.push({i, a: l.a, n: +m[1].replace(/ /g, ''), s: m[2], longgar});
+  });
+  const pasal = []; let last = 0, ls = '', w = '';
+  cal.forEach((c, k) => {
+    if (c.w) { if (c.w !== w || c.w === 'Lampiran') { w = c.w; last = 0; ls = ''; pasal.push({a: c.a, w}); } return; }
+    if (w === 'Lampiran') return;
+    const lanjut = c.n === last + 1 && !c.s, sisip = c.n === last && c.s > ls;
+    if (!lanjut && !sisip) {
+      if (c.longgar || c.n < last || (c.n === last)) return;
+      for (let q = k + 1; q < cal.length && !cal[q].w; q++) if (cal[q].n === last + 1) return; // lompatan: tunggu nomor berikutnya yang benar
+    }
+    last = c.n; ls = c.s; pasal.push({a: c.a, w, no: c.n + c.s});
+  });
+  pasal.forEach((p, k) => { p.z = pasal[k + 1]?.a ?? teks.length; });
+  // Hanya huruf dan angka yang dibandingkan, sehingga pemenggalan baris, spasi, dan tanda baca tidak berpengaruh.
+  const pos = []; let s = '';
+  lines.forEach(l => { if (l.buang) return; for (let i = l.a; i < l.z; i++) { const c = teks[i].normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, ''); for (const x of c) { s += x; pos.push(i); } } });
+  const pBuang = lines.filter(l => l.buang);
+  const asli = (a, z) => { let o = '', p = a; pBuang.forEach(b => { if (b.z > p && b.a < z) { o += teks.slice(p, Math.max(p, b.a)); p = b.z; } }); return (o + teks.slice(p, z)).replace(/-\s*\n\s*(?=[a-z])/g, '').replace(/\s+/g, ' ').trim(); };
+  const kosong = hl ? Array.from({length: hl}, (_, i) => i + 1).filter(h => lines.filter(l => l.hl === h && !l.buang).reduce((n, l) => n + l.t.length, 0) < 40).length : 0;
+  const nomor = new Set(pasal.filter(p => p.no).map(p => p.no));
+  const letak = i => {
+    const p = [...pasal].reverse().find(x => x.a <= i), o = {hlm: [...lines].reverse().find(l => l.a <= i)?.hl || 0, w: p?.w || '', pasal: p?.no || '', ayat: '', huruf: '', angka: ''};
+    if (!p?.no) return o;
+    let ay = 0;
+    for (const l of isi) {
+      if (l.a < p.a) continue; if (l.a > i) break;
+      const t = l.a === p.a ? l.t.replace(/^Pasal\s+\d+[A-Z]?\s*/, '') : l.t, m = /^(?:Ayat\s+)?\((\d+)\)/.exec(t);
+      if (m) { if (+m[1] === ay + 1) { ay++; o.huruf = o.angka = ''; } continue; }
+      const h = /^([a-z])\s?[.)]\s/.exec(t), g = /^(\d{1,3})\s?[.)]\s/.exec(t);
+      if (h) { o.huruf = h[1]; } else if (g) { o.angka = g[1]; }
+    }
+    o.ayat = ay ? String(ay) : ''; return o;
+  };
+  return {teks, s, pos, pasal, nomor, letak, asli, hlm: hl, kosong};
+}
+const hurufSaja = t => String(t || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
+function cariMirip(D, q){
+  // Kandidat dari potongan 8 huruf, lalu jarak edit. Dipakai bila kutipan tidak persis sama.
+  const v = new Map(), m = q.length; if (m < 24) return null;
+  for (let i = 0; i + 8 <= m; i += 4) { const g = q.slice(i, i + 8); let p = -1, k = 0; while ((p = D.s.indexOf(g, p + 1)) >= 0 && k++ < 60) { const b = Math.round((p - i) / 40); v.set(b, (v.get(b) || 0) + 1); } }
+  let best = null;
+  [...v].sort((x, y) => y[1] - x[1]).slice(0, 6).forEach(([b]) => {
+    const a = Math.max(0, b * 40 - 60), w = D.s.slice(a, a + m + 140);
+    let pr = new Uint16Array(w.length + 1), st = Uint32Array.from({length: w.length + 1}, (_, j) => j);
+    for (let i = 1; i <= m; i++) { const cu = new Uint16Array(w.length + 1), sc = new Uint32Array(w.length + 1); cu[0] = i; for (let j = 1; j <= w.length; j++) { const d = pr[j - 1] + (q[i - 1] === w[j - 1] ? 0 : 1), u = pr[j] + 1, l = cu[j - 1] + 1; if (d <= u && d <= l) { cu[j] = d; sc[j] = st[j - 1]; } else if (u <= l) { cu[j] = u; sc[j] = st[j]; } else { cu[j] = l; sc[j] = sc[j - 1]; } } pr = cu; st = sc; }
+    for (let j = 1; j <= w.length; j++) { const r = 1 - pr[j] / m; if (!best || r > best.r) best = {r, a: a + st[j], z: a + j}; }
+  });
+  return best && best.r >= .85 ? best : null;
+}
+// Mengembalikan {st: 'ok' | 'ubah' | 'gagal' | 'kosong', kutipan, lokasi, pindah}
+function cekKutipan(D, kutipan, lokasi){
+  lokasi = String(lokasi || '').trim(); kutipan = String(kutipan || '').trim().replace(/^["“”']+|["“”']+$/g, '').trim();
+  if (!hurufSaja(kutipan)) return {st: 'kosong', kutipan: '', lokasi: '', pindah: false};
+  const kl = {pasal: [...lokasi.matchAll(/Pasal\s+(\d+\s?[A-Z]?)(?![a-z])/g)].map(m => m[1].replace(/\s/g, '')), ayat: /ayat\s*\(?(\d+)/i.exec(lokasi)?.[1] || '', huruf: /huruf\s+([a-z])\b/i.exec(lokasi)?.[1]?.toLowerCase() || '', angka: /(?:angka|butir)\s+(\d+)/i.exec(lokasi)?.[1] || '', hlm: +(/hlm\.?\s*(\d+)/i.exec(lokasi)?.[1] || 0), jelas: /penjelasan/i.test(lokasi)};
+  const bagian = kutipan.split(/\s*(?:\.{3,}|…|\[\.*\])\s*/).map(hurufSaja).filter(x => x.length >= 6), hits = [];
+  if (bagian.length) {
+    let p = -1; while ((p = D.s.indexOf(bagian[0], p + 1)) >= 0 && hits.length < 200) { let c = p + bagian[0].length, ok = true; for (const b of bagian.slice(1)) { const n = D.s.indexOf(b, c); if (n < 0 || n - c > 1500) { ok = false; break; } c = n + b.length; } if (ok) hits.push(D.letak(D.pos[p])); }
+  }
+  let st = 'ok', L = null, teks = kutipan;
+  if (hits.length) L = hits.find(h => h.pasal && kl.pasal.length === 1 && h.pasal === kl.pasal[0] && (!kl.ayat || h.ayat === kl.ayat) && (h.w === 'Penjelasan') === kl.jelas) || hits.find(h => kl.pasal.includes(h.pasal)) || hits.find(h => kl.hlm && h.hlm === kl.hlm) || hits.find(h => /lampiran/i.test(lokasi) && h.w === 'Lampiran') || hits[0];
+  else { const m = cariMirip(D, hurufSaja(kutipan)); if (!m) return {st: 'gagal', kutipan: '', lokasi: '', pindah: false}; st = 'ubah'; L = D.letak(D.pos[m.a]); let a = D.pos[m.a], z = D.pos[m.z - 1] + 1; while (a > 0 && /[\p{L}\d]/u.test(D.teks[a - 1])) a--; while (z < D.teks.length && /[\p{L}\d]/u.test(D.teks[z])) z++; teks = D.asli(a, z); }
+  const u = [];
+  if (L.pasal) u.push((L.w === 'Penjelasan' ? 'Penjelasan ' : '') + 'Pasal ' + L.pasal + (L.ayat ? ` ayat (${L.ayat})` : '') + (kl.huruf && kl.huruf === L.huruf ? ' huruf ' + L.huruf : '') + (kl.angka && kl.angka === L.angka ? ' angka ' + L.angka : ''));
+  else if (L.w) u.push(L.w);
+  else if (!D.nomor.size) { const x = lokasi.replace(/\[?hlm\.?\s*\d+\]?/ig, '').replace(/^[\s,;·]+|[\s,;·]+$/g, ''); if (x) u.push(x); }
+  if (L.hlm) u.push('hlm. ' + L.hlm);
+  const pindah = (kl.pasal.length > 0 && D.nomor.size > 0 && (kl.pasal.length > 1 || kl.pasal[0] !== L.pasal || (!!kl.ayat && kl.ayat !== L.ayat))) || (kl.hlm > 0 && L.hlm > 0 && kl.hlm !== L.hlm);
+  return {st, kutipan: teks, lokasi: u.join(', '), pindah};
+}
+
+// Tampilan satu kutipan: hanya kutipan yang benar-benar ada di naskah yang diperlihatkan.
+const buktiHTML = x => x.ver === 'gagal' ? ' <span style="color:var(--r);font-weight:600">Kutipan dari portal tidak ditemukan di naskah, jadi tidak ditampilkan. Periksa butir ini secara manual.</span>' : `${x.kutipan ? ` <q>${esc(x.kutipan)}</q>` : ''}${x.lokasi ? ` (${esc(x.lokasi)})` : ''}${x.ver === 'ok' || x.ver === 'ubah' ? ` <span style="color:var(--g);font-weight:600;white-space:nowrap" title="Kutipan ditemukan di naskah">✓ ${x.ver === 'ok' ? 'cocok' : 'disesuaikan dengan bunyi naskah'}</span>` : ''}`;
 let R = null, gen = 'all', sample = null;
+const LKN = {diatur: 'Diatur langsung', terdampak: 'Ikut terdampak', luar: 'Di luar lingkup'};
+const luar = i => R?.lingkup?.[i]?.s === 'luar'; // hasil lama tanpa data lingkup tampil seperti semula
+const lkCukup = l => l.filter(x => x.s !== 'luar').length >= 2 && l.some(x => x.s === 'diatur');
 function gauge(v, st){
   // Speedometer: zona merah, kuning, hijau mengikuti ambang; jarum menunjuk indeks.
   v = Math.max(0, Math.min(100, Math.round(v))); const tg = num('tG', 75), ty = num('tY', 50);
@@ -2417,32 +2559,41 @@ function render(){
   const nd = R.need, cov = R.pilar.map(p => p.cakupan);
   const I = {}; ['all', ...G].forEach(g => I[g] = index(cov, nd, g));
   const st = stat(I[gen] ?? 0);
-  $('out').hidden = false;
+  const LKP = R.lingkup;
+  $('lk').hidden = true; $('out').hidden = false;
   const ber = R.uji === 'berlaku';
   $('sarN').textContent = `Langkah yang paling menaikkan indeks, diurutkan dari dampak terbesar. ${ber ? 'Rumusan pasal adalah usulan awal untuk perubahan peraturan ini atau penyusunan kebijakan serupa.' : 'Rumusan pasal adalah usulan awal untuk dibahas tim penyusun.'}`;
   $('hijauN').textContent = ber ? 'Hijau berarti isi kebijakan sesuai dengan kebutuhan pegawai, bukan bukti bahwa pelaksanaannya berhasil. Bila kebijakan terbit sebelum survei, kondisi pegawai mungkin sudah dipengaruhi kebijakan ini. Skor portal belum divalidasi terhadap penilaian pakar.' : 'Hijau berarti layak dipilot, bukan bebas pilot. Skor portal belum divalidasi terhadap penilaian pakar.';
   $('awalN').textContent = ber ? 'Skor ini perkiraan awal berbasis model REDCO atas isi kebijakan, bukan ukuran keberhasilan pelaksanaannya.' : 'Skor ini perkiraan awal berbasis model REDCO, bukan pengganti uji coba lapangan.';
+  { const v = R.ver, o = $('oVer'); o.hidden = !v || !(v.n || v.kosong || v.asing.length); if (!o.hidden) o.textContent = [v.n ? `Pemeriksaan kutipan: ${v.ok} dari ${v.n} kutipan ditemukan di naskah${v.pindah ? `, dan ${v.pindah} nomor pasal atau halaman yang keliru sudah dikoreksi` : ''}. Yang dicocokkan adalah bunyi dan letak kutipan, bukan ketepatan penilaiannya.` : '', v.asing.length ? `Uraian menyebut Pasal ${v.asing.join(', ')}, yang tidak ditemukan sebagai pasal di naskah ini.` : '', v.kosong ? `${v.kosong} dari ${v.hlm} halaman berupa gambar atau hampir tanpa teks, sehingga isinya tidak ikut dinilai.` : ''].filter(Boolean).join(' '); }
   $('oCut').hidden = !(ber && R.cut);
   $('oCut').textContent = `Naskah ini melebihi ${(+R.cut > 1 ? +R.cut : 120000).toLocaleString('id-ID')} karakter sehingga hanya bagian awalnya yang dibaca. Celah di bawah bisa jadi sudah diatur pada pasal yang tidak terbaca; uji per bab untuk memastikan.`;
   $('oMeta').textContent = `${R.sim ? 'SIMULASI · ' : ''}${ber ? 'Sudah diundangkan · ' : ''}${R.jenis} · ${R.judul} · profil ${R.profil} · diuji ${R.waktu}`;
   $('oHead').innerHTML = headHTML(R.ringkasan, st, gen);
+  $('oLk').hidden = !LKP; $('lkNo').hidden = !LKP || lkCukup(LKP);
+  if (LKP) {
+    const dl = P.filter((p, i) => !luar(i)), ub = LKP.filter(x => x.s !== x.usul).length;
+    $('oLk').innerHTML = `<span class="petal" role="img" aria-label="Dalam lingkup: ${dl.map(p => p.no).join(', ') || 'tidak ada'}">${P.map((p, i) => `<i class="${LKP[i].s}">${p.no}</i>`).join('')}</span><span>Lingkup ${dl.length} dari 6 pilar${ub ? ` · ${ub} diubah peneliti` : ''}</span><button type="button" id="lkEdit">Ubah lingkup</button>`;
+    $('lkNo').innerHTML = `<b style="font-weight:600">Naskah ini kurang tepat diuji dengan REDCO.</b> ${dl.length ? `Hanya pilar ${dl.map(p => p.no).join(' dan ')} yang tersentuh${LKP.some(x => x.s === 'diatur') ? '' : ', itu pun tidak diatur langsung'}.` : 'Tidak ada pilar yang tersentuh.'} Indeksnya tidak dapat dibaca sebagai penilaian mutu kebijakan.`;
+  }
   { const c = $('oCache'); c.hidden = !R.cached; if (R.cached) c.innerHTML = `<span class="pill" style="background:#E3F4EA;color:#1B5E3B;border-radius:999px;padding:2px 10px;font-weight:500">Hasil tersimpan</span> Naskah dan profil yang sama sudah dianalisis pada ${esc(R.cached)}; hasil itu dipakai kembali agar indeks tetap sama. <button type="button" class="linkb" id="reRun" style="background:none;border:0;padding:0;color:var(--ort);text-decoration:underline;cursor:pointer;font:inherit">Analisis ulang</button>`; }
   const g = $('oG'); g.className = 'gauge k' + st.k;
-  g.innerHTML = `<div style="font-size:15px">Indeks engagement fit · ${gen === 'all' ? 'Semua generasi' : 'Gen ' + gen}</div>${gauge(I[gen] ?? 0, st)}<strong style="font-size:22px">${st.l}</strong><span style="font-size:14px;margin-top:10px">Ambang ujicoba: hijau ≥ ${num('tG', 75)} · kuning ≥ ${num('tY', 50)}</span>`;
+  g.innerHTML = `<div style="font-size:15px">Indeks engagement fit · ${gen === 'all' ? 'Semua generasi' : 'Gen ' + gen}</div>${gauge(I[gen] ?? 0, st)}<strong style="font-size:22px">${st.l}</strong><span style="font-size:14px;margin-top:10px">Ambang ujicoba: hijau ≥ ${num('tG', 75)} · kuning ≥ ${num('tY', 50)}</span>${LKP && LKP.some(x => x.s === 'luar') ? `<div class="idx6">Indeks dihitung atas enam pilar, termasuk ${LKP.filter(x => x.s === 'luar').length} pilar di luar lingkup naskah ini.</div>` : ''}`;
   $('gens').innerHTML = ['all', ...G].map(k => `<button type="button" data-g="${k}" aria-pressed="${k === gen}">${k === 'all' ? 'Semua' : 'Gen ' + k}</button>`).join('');
   const tg = num('tG', 75), ty = num('tY', 50);
-  $('oPil').innerHTML = R.pilar.map((p, i) => { const s = stat(p.cakupan), n = nd[P[i].no][gen], l = lvl(n); const basis = BETA[P[i].no] ? `bobot β ${fmt(wt(P[i].no, gen), 3)}` : 'bobot sementara'; return `<div class="pl"><div class="n"><div style="font-weight:500">${P[i].no}. ${esc(P[i].n)}</div><div class="small">Kebutuhan ${l == null ? 'belum ada data' : LV[l].toLowerCase()} · ${basis}</div></div><div class="b"><div class="bar"><i style="width:${p.cakupan}%;background:${s.k === 'G' ? 'var(--g)' : s.k === 'Y' ? '#D9A21B' : 'var(--r)'}"></i><s style="left:${ty}%"></s><s style="left:${tg}%"></s></div><b style="width:30px">${p.cakupan}</b><span class="chip c${s.k}">${s.s}</span></div><div class="why">${esc(p.alasan)}${p.kutipan ? ` <q>${esc(p.kutipan)}</q>` : ''}${p.lokasi ? ` (${esc(p.lokasi)})` : ''}</div></div>`; }).join('');
-  $('oGap').innerHTML = (R.celah || []).map(c => { const i = P.findIndex(p => p.no === c.pilar); const s = stat(i >= 0 ? R.pilar[i].cakupan : 0); return `<article class="gap"><span class="chip c${s.k}" style="font-size:13px;flex:none;white-space:nowrap">Pilar ${esc(c.pilar)}</span><div><div style="font-weight:700">${esc(c.judul)}</div><div style="font-size:15px">${esc(c.uraian)}</div><div class="small" style="margin-top:6px">Generasi paling terdampak: ${esc(c.generasi.join(', ') || '–')} · ${esc(c.bukti || 'Tidak ditemukan padanan di naskah')}</div></div></article>`; }).join('') || '<p class="small">Tidak ada celah berarti.</p>';
+  $('oPil').innerHTML = R.pilar.map((p, i) => { const s = stat(p.cakupan), n = nd[P[i].no][gen], l = lvl(n); const basis = BETA[P[i].no] ? `bobot β ${fmt(wt(P[i].no, gen), 3)}` : 'bobot sementara'; return `<div class="pl"><div class="n"><div style="font-weight:500">${P[i].no}. ${esc(P[i].n)}</div><div class="small">Kebutuhan ${l == null ? 'belum ada data' : LV[l].toLowerCase()} · ${basis}${LKP && !luar(i) ? ' · ' + LKN[LKP[i].s].toLowerCase() : ''}</div></div><div class="b"><div class="bar"><i style="width:${p.cakupan}%;background:${luar(i) ? '#8A91AD' : s.k === 'G' ? 'var(--g)' : s.k === 'Y' ? '#D9A21B' : 'var(--r)'}"></i><s style="left:${ty}%"></s><s style="left:${tg}%"></s></div><b style="width:30px">${p.cakupan}</b><span class="chip ${luar(i) ? 'cN' : 'c' + s.k}">${luar(i) ? 'Di luar lingkup' : s.s}</span></div><div class="why">${luar(i) ? `${esc(LKP[i].alasan)}${LKP[i].catatan ? ` Alasan peneliti: ${esc(LKP[i].catatan)}` : ''}` : esc(p.alasan)}${buktiHTML(luar(i) ? LKP[i] : p)}${luar(i) && l >= 2 ? ` Kebutuhan pegawai pada pilar ini ${LV[l].toLowerCase()}; periksa apakah sudah diatur kebijakan lain.` : ''}</div></div>`; }).join('');
+  $('oGap').innerHTML = (R.celah || []).filter(c => !luar(P.findIndex(p => p.no === c.pilar))).map(c => { const i = P.findIndex(p => p.no === c.pilar); const s = stat(i >= 0 ? R.pilar[i].cakupan : 0); return `<article class="gap"><span class="chip c${s.k}" style="font-size:13px;flex:none;white-space:nowrap">Pilar ${esc(c.pilar)}</span><div><div style="font-weight:700">${esc(c.judul)}</div><div style="font-size:15px">${esc(c.uraian)}</div><div class="small" style="margin-top:6px">Generasi paling terdampak: ${esc(c.generasi.join(', ') || '–')} · ${c.ver === 'gagal' || c.kutipan ? buktiHTML(c) : esc(c.bukti || 'Tidak ditemukan padanan di naskah')}</div></div></article>`; }).join('') || '<p class="small">Tidak ada celah berarti.</p>';
   // ---- peta jalan menuju ambang hijau ----
   const TG = num('tG', 75), gs = ['all', ...G].filter(g => I[g] != null);
   const idxAll = cv => Math.min(...gs.map(g => index(cv, nd, g) ?? 0));
-  const sx = (R.saran || []).filter(c => P.some(p => p.no === c.pilar));
+  const sx = (R.saran || []).filter(c => P.some((p, i) => p.no === c.pilar && !luar(i)));
   const wAvg = i => gs.reduce((s, g) => s + wt(P[i].no, g) * (1 + (nd[P[i].no][g] ?? 0)), 0) / gs.length;
   const T = cov.slice(), CAP = 95;
   const capOf = i => { const c = sx.find(x => x.pilar === P[i].no); return Math.max(cov[i], c ? Math.max(c.target || 0, TG) : TG); };
-  const order = P.map((_, i) => i).sort((x, y) => wAvg(y) * (100 - cov[y]) - wAvg(x) * (100 - cov[x]));
+  const order = P.map((_, i) => i).filter(i => !luar(i)).sort((x, y) => wAvg(y) * (100 - cov[y]) - wAvg(x) * (100 - cov[x]));
   let guard = 0;
-  for (const phase of [0, 1]) {
+  const adaLuar = P.some((p, i) => luar(i)), bisa = !adaLuar || idxAll(cov.map((c, i) => luar(i) ? c : Math.max(c, CAP))) >= TG;
+  for (const phase of bisa ? [0, 1] : [0]) {
     while (idxAll(T) < TG && guard++ < 400) {
       const i = order.find(k => T[k] < (phase ? CAP : capOf(k)));
       if (i == null) break;
@@ -2461,15 +2612,15 @@ function render(){
   const now = I[gen] ?? 0, pst = stat(pj[gen] ?? 0), already = idxAll(cov) >= TG;
   const bar = (v, c) => `<div style="position:relative;height:14px;background:var(--pan2);border-radius:7px;flex:1;min-width:160px"><i style="position:absolute;inset:0 auto 0 0;width:${v}%;background:${c};border-radius:7px;transition:width .6s"></i><s style="position:absolute;top:-5px;bottom:-5px;left:${TG}%;width:2px;background:var(--g)"></s></div>`;
   $('oProj').innerHTML = `<div class="proj" style="display:block">
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between"><b style="font-size:17px">${already ? 'Sudah di atas ambang hijau. Saran berikut untuk memperkuat lagi.' : reach ? `Peta jalan menuju hijau (≥ ${TG})` : `Ambang hijau (≥ ${TG}) belum tercapai walau semua pilar dinaikkan`}</b><span class="chip c${pst.k}">${pst.s}</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between"><b style="font-size:17px">${already ? 'Sudah di atas ambang hijau. Saran berikut untuk memperkuat lagi.' : reach ? `Peta jalan menuju hijau (≥ ${TG})` : `Ambang hijau (≥ ${TG}) belum tercapai walau semua pilar${adaLuar ? ' dalam lingkup' : ''} dinaikkan`}</b><span class="chip c${pst.k}">${pst.s}</span></div>
 <div style="display:flex;gap:14px;align-items:center;margin-top:12px"><span style="width:92px;font-size:13px">Sekarang</span>${bar(now, stat(now).k === 'G' ? 'var(--g)' : stat(now).k === 'Y' ? '#D9A21B' : 'var(--r)')}<b style="width:40px;text-align:right">${now}</b></div>
 <div style="display:flex;gap:14px;align-items:center;margin-top:8px"><span style="width:92px;font-size:13px">Setelah revisi</span>${bar(pj[gen] ?? 0, pst.k === 'G' ? 'var(--g)' : pst.k === 'Y' ? '#D9A21B' : 'var(--r)')}<b style="width:40px;text-align:right">${pj[gen] ?? '–'}</b></div>
-<p class="small" style="margin:10px 0 0">${already ? '' : `Target dihitung aplikasi: kenaikan cakupan paling kecil yang membuat indeks semua generasi mencapai ${TG}, dimulai dari pilar berbobot terbesar. `}Hasil per generasi setelah revisi: ${G.map(g => `Gen ${g} ${pj[g] ?? '–'}`).join(' · ')}. Ini proyeksi dengan rumus indeks yang sama; pastikan dengan menguji ulang naskah yang sudah direvisi.</p></div>`;
-  $('oSar').innerHTML = sar.map((c, k) => `<article class="sar" style="${c.wajib ? '' : 'border-left-color:var(--sky)'}"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px"><div style="font-weight:700;flex:1">${k + 1}. ${esc(c.langkah)}</div><span class="chip ${c.wajib ? 'cR' : 'cN'}" style="white-space:nowrap;flex:none">${c.wajib ? 'Wajib untuk hijau' : 'Opsional'}</span></div><div class="small" style="margin-top:6px">Pilar ${esc(c.pilar)} ${esc(P.find(p => p.no === c.pilar).s || '')} · cakupan <b>${c.dari} → ${c.wajib ? 'minimal ' : ''}${c.ke}</b> · +${c.naik} poin indeks · sasaran ${esc((c.generasi || []).join(', ') || 'semua')}</div>${c.rumusan ? `<details class="rumd"${k === 0 ? ' open' : ''}><summary>Usulan rumusan pasal</summary><div class="rum">${esc(c.rumusan)}</div></details>` : c.generik ? `<div class="rum">Portal belum memberi rumusan untuk pilar ini. Uji ulang atau susun pasal yang menjawab: ${esc(P.find(p => p.no === c.pilar).d)}</div>` : ''}</article>`).join('');
+<p class="small" style="margin:10px 0 0">${already ? '' : !bisa ? 'Pilar di luar lingkup tetap dihitung dalam indeks, sehingga naskah ini tidak dapat mencapai hijau tanpa memperluas lingkupnya. ' : `Target dihitung aplikasi: kenaikan cakupan paling kecil yang membuat indeks semua generasi mencapai ${TG}, dimulai dari pilar berbobot terbesar. `}Hasil per generasi setelah revisi: ${G.map(g => `Gen ${g} ${pj[g] ?? '–'}`).join(' · ')}. Ini proyeksi dengan rumus indeks yang sama; pastikan dengan menguji ulang naskah yang sudah direvisi.</p></div>`;
+  $('oSar').innerHTML = sar.map((c, k) => `<article class="sar" style="${c.wajib ? '' : 'border-left-color:var(--sky)'}"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px"><div style="font-weight:700;flex:1">${k + 1}. ${esc(c.langkah)}</div><span class="chip ${c.wajib && bisa ? 'cR' : 'cN'}" style="white-space:nowrap;flex:none">${c.wajib ? (bisa ? 'Wajib untuk hijau' : 'Disarankan') : 'Opsional'}</span></div><div class="small" style="margin-top:6px">Pilar ${esc(c.pilar)} ${esc(P.find(p => p.no === c.pilar).s || '')} · cakupan <b>${c.dari} → ${c.wajib ? 'minimal ' : ''}${c.ke}</b> · +${c.naik} poin indeks · sasaran ${esc((c.generasi || []).join(', ') || 'semua')}</div>${c.rumusan ? `<details class="rumd"${k === 0 ? ' open' : ''}><summary>Usulan rumusan pasal</summary><div class="rum">${esc(c.rumusan)}</div></details>` : c.generik ? `<div class="rum">Portal belum memberi rumusan untuk pilar ini. Uji ulang atau susun pasal yang menjawab: ${esc(P.find(p => p.no === c.pilar).d)}</div>` : ''}</article>`).join('');
   const pl = R.pilot;
   $('oPilot').innerHTML = pl && pl.ciri?.length ? `<h3 style="margin-top:30px">Karakteristik instansi pilot yang disarankan</h3><p class="small" style="margin:4px 0 0">Instansi yang memenuhi ciri berikut paling layak menjadi lokasi uji coba kebijakan ini. Ukuran adalah usulan untuk dicek tim, bukan ambang baku.</p><div class="pilot">${pl.ringkas ? `<p style="margin:0;font-size:17px;font-weight:500">${esc(pl.ringkas)}</p>` : ''}<div class="crit">${pl.ciri.map((c, k) => `<div><div style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:13px">${String.fromCharCode(65 + k)}</span><b>${esc(c.ciri)}</b></div><div class="small" style="margin-top:8px">${esc(c.alasan)}</div>${c.ukuran ? `<div style="margin-top:10px;font-size:13px;background:rgba(236,240,255,.8);border-radius:10px;padding:7px 10px"><b style="font-weight:500">Ukuran:</b> ${esc(c.ukuran)}</div>` : ''}</div>`).join('')}</div>${pl.hindari?.length ? `<p style="margin:16px 0 0;font-weight:700">Kurang cocok sebagai lokasi pilot</p><div class="crit">${pl.hindari.map(c => `<div class="no"><b>${esc(c.ciri)}</b><div class="small" style="margin-top:6px">${esc(c.alasan)}</div></div>`).join('')}</div>` : ''}</div>` : '';
   const pj2 = R.pelajaran;
-  if (ber) $('oPilot').innerHTML = pj2 && (pj2.pertahankan.length || pj2.perbaiki.length) ? `<h3 style="margin-top:30px">Bahan untuk kebijakan serupa berikutnya</h3>${pj2.ringkas ? `<p class="small" style="margin:4px 0 0">${esc(pj2.ringkas)}</p>` : ''}<div class="pilot">${[['Pertahankan', pj2.pertahankan, ''], ['Perbaiki', pj2.perbaiki, ' class="no"']].filter(x => x[1].length).map(([h, l, c], k) => `<p style="margin:${k ? 16 : 0}px 0 0;font-weight:700">${h}</p><div class="crit">${l.map(x => `<div${c}><b>${esc(x.hal)}</b><div class="small" style="margin-top:6px">${esc(x.alasan)}${x.lokasi ? ` (${esc(x.lokasi)})` : ''}</div></div>`).join('')}</div>`).join('')}</div>` : '';
+  if (ber) $('oPilot').innerHTML = pj2 && (pj2.pertahankan.length || pj2.perbaiki.length) ? `<h3 style="margin-top:30px">Bahan untuk kebijakan serupa berikutnya</h3>${pj2.ringkas ? `<p class="small" style="margin:4px 0 0">${esc(pj2.ringkas)}</p>` : ''}<div class="pilot">${[['Pertahankan', pj2.pertahankan, ''], ['Perbaiki', pj2.perbaiki, ' class="no"']].filter(x => x[1].length).map(([h, l, c], k) => `<p style="margin:${k ? 16 : 0}px 0 0;font-weight:700">${h}</p><div class="crit">${l.map(x => `<div${c}><b>${esc(x.hal)}</b><div class="small" style="margin-top:6px">${esc(x.alasan)}${buktiHTML(x)}</div></div>`).join('')}</div>`).join('')}</div>` : '';
   $('oGen').innerHTML = G.map(k => { const v = I[k]; if (v == null) return `<div class="gc"><span>Gen ${k}</span><span class="chip cN">data kurang</span></div>`; const s = stat(v); return `<div class="gc"><span style="font-weight:500">Gen ${k}</span><span style="display:flex;gap:10px;align-items:center"><b style="font-size:22px">${v}</b><span class="chip c${s.k}">${s.s}</span></span></div>`; }).join('');
   $('oMutu').textContent = R.mutu ? 'Catatan pembacaan: ' + R.mutu : '';
   R.I = I;
@@ -2481,7 +2632,7 @@ const KEY = 'redco-ef-riwayat';
 function hist(add){
   let h = []; try { h = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
   if (add) { h.unshift(add); h = h.slice(0, 20); try { localStorage.setItem(KEY, JSON.stringify(h)); } catch (e) {} }
-  $('hist').innerHTML = h.map((x, k) => `<li><button type="button" class="hopen" data-k="${k}">${esc(x.judul)}</button><span class="hmeta">${x.uji === 'berlaku' ? 'sudah diundangkan · ' : ''}${esc(x.waktu)}${x.I?.all != null ? ' · indeks ' + esc(x.I.all) : ''}</span><button type="button" class="hdel" data-del="${k}" aria-label="Hapus ${esc(x.judul)} dari riwayat" title="Hapus dari riwayat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></li>`).join('');
+  $('hist').innerHTML = h.map((x, k) => `<li><button type="button" class="hopen" data-k="${k}">${esc(x.judul)}</button><span class="hmeta">${x.uji === 'berlaku' ? 'sudah diundangkan · ' : ''}${esc(x.waktu)}${x.I?.all != null ? ' · indeks ' + esc(x.I.all) + (x.lingkup ? ` (${x.lingkup.filter(q => q.s !== 'luar').length} dari 6 pilar)` : '') : ''}</span><button type="button" class="hdel" data-del="${k}" aria-label="Hapus ${esc(x.judul)} dari riwayat" title="Hapus dari riwayat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></li>`).join('');
   $('histEmpty').hidden = h.length > 0; $('histClr').hidden = !h.length; return h;
 }
 function histSave(h){ try { localStorage.setItem(KEY, JSON.stringify(h)); } catch (e) {} hist(); }
@@ -2513,17 +2664,18 @@ ${tema ? P.map(p => `${p.no}: ${(tema[p.no] || []).join('; ') || '-'}`).join('\n
 RUBRIK CAKUPAN per pilar (0–100): 0 = tidak disebut; 25 = disebut tanpa mekanisme; 50 = ada mekanisme umum; 75 = mekanisme jelas dengan penanggung jawab; 100 = mekanisme jelas, sumber daya tersedia, dan ada indikator pemantauan. Nilai kebijakan sebagaimana tertulis, bukan niat baiknya. Pengaturan yang justru menambah beban atau mengalihkan tanggung jawab ke individu menurunkan cakupan.
 
 ATURAN
-- "kutipan" harus kalimat persis dari naskah (maksimal 25 kata), atau string kosong bila tidak ada.
-- "lokasi" berisi penanda halaman [hlm. n] atau nomor bagian${ber ? ' atau nomor pasal dan ayat' : ''} bila ada, selain itu kosong.
+- "kutipan" harus kalimat persis dari naskah (maksimal 25 kata), atau string kosong bila tidak ada.${ber ? ' Salin satu penggal utuh dan berurutan dari satu tempat, huruf demi huruf; jangan meringkas, menggabungkan ayat, atau memakai elipsis. Kutipan dan lokasi akan dicocokkan otomatis dengan naskah.' : ''}
+- "lokasi" berisi penanda halaman [hlm. n] atau nomor bagian${ber ? ' atau nomor pasal dan ayat tempat kutipan itu berada' : ''} bila ada, selain itu kosong.${ber ? ' Tulis nomor pasal hanya di "lokasi", bukan di "alasan", "uraian", "hal", atau "judul" celah.' : ''}
 - Jangan mengarang isi naskah. Tulis dalam Bahasa Indonesia baku, ringkas.
-- "celah": 3–6 butir, utamakan pilar dengan kebutuhan tinggi tetapi cakupan rendah. "bukti": kutipan singkat atau "Tidak ditemukan padanan di naskah".
+- "celah": 3–6 butir, utamakan pilar dengan kebutuhan tinggi tetapi cakupan rendah. ${ber ? '"kutipan" dan "lokasi": ketentuan terkait yang belum memadai, dengan aturan kutipan yang sama; kosongkan keduanya bila tidak ada padanan di naskah.' : '"bukti": kutipan singkat atau "Tidak ditemukan padanan di naskah".'}
 - "saran": satu saran untuk SETIAP pilar yang cakupannya di bawah ${num('tG', 75)} (ambang hijau), ditambah saran untuk pilar terlemah bila naskah sudah fit; maksimal 6. Saran harus cukup kuat sehingga cakupan pilar itu realistis mencapai paling sedikit ${num('tG', 75)}. "langkah": satu kalimat tindakan. "rumusan": usulan bunyi pasal atau ketentuan (maksimal 45 kata) yang bisa disisipkan ke naskah. "target": cakupan realistis pilar itu (0–100) bila saran diterapkan, paling sedikit ${num('tG', 75)}. Jangan menjanjikan dampak di luar rubrik.
-${ber ? `- "pelajaran": bahan untuk menyusun kebijakan serupa berikutnya. "ringkas": satu kalimat pelajaran utama. "pertahankan": 0–4 ketentuan yang sudah menjawab kebutuhan pegawai dan layak dipertahankan; kosongkan bila tidak ada. "perbaiki": 1–4 hal yang perlu diatur lebih baik. Setiap butir punya "hal" (maksimal 12 kata), "alasan" (satu kalimat, kaitkan dengan isi naskah atau profil kebutuhan), dan "lokasi" (nomor pasal bila ada, selain itu kosong).` : `- "pilot": karakteristik instansi yang paling layak menjadi lokasi uji coba (pilot) kebijakan ini. Jangan menyebut atau mengarang nama instansi. "ringkas": satu kalimat profil instansi pilot ideal. "ciri": 3–5 karakteristik yang dapat diperiksa, misalnya komposisi generasi, tingkat kebutuhan pada pilar tertentu menurut profil, kesiapan sistem pendukung yang dituntut naskah (aplikasi kinerja, anggaran pelatihan, jumlah atasan langsung), jenis dan skala layanan, atau komitmen pimpinan. Setiap ciri punya "alasan" (kaitkan dengan isi naskah atau profil kebutuhan) dan "ukuran" (indikator atau ambang yang bisa dicek, sebagai usulan). "hindari": 1–3 karakteristik instansi yang kurang cocok dijadikan pilot beserta alasannya.`}
+${ber ? `- "pelajaran": bahan untuk menyusun kebijakan serupa berikutnya. "ringkas": satu kalimat pelajaran utama. "pertahankan": 0–4 ketentuan yang sudah menjawab kebutuhan pegawai dan layak dipertahankan; kosongkan bila tidak ada. "perbaiki": 1–4 hal yang perlu diatur lebih baik. Setiap butir punya "hal" (maksimal 12 kata), "alasan" (satu kalimat, kaitkan dengan isi naskah atau profil kebutuhan), "kutipan" (bunyi ketentuan yang dimaksud, dengan aturan kutipan yang sama; kosong bila hal itu belum diatur), dan "lokasi" (nomor pasal dan ayat kutipan itu).` : `- "pilot": karakteristik instansi yang paling layak menjadi lokasi uji coba (pilot) kebijakan ini. Jangan menyebut atau mengarang nama instansi. "ringkas": satu kalimat profil instansi pilot ideal. "ciri": 3–5 karakteristik yang dapat diperiksa, misalnya komposisi generasi, tingkat kebutuhan pada pilar tertentu menurut profil, kesiapan sistem pendukung yang dituntut naskah (aplikasi kinerja, anggaran pelatihan, jumlah atasan langsung), jenis dan skala layanan, atau komitmen pimpinan. Setiap ciri punya "alasan" (kaitkan dengan isi naskah atau profil kebutuhan) dan "ukuran" (indikator atau ambang yang bisa dicek, sebagai usulan). "hindari": 1–3 karakteristik instansi yang kurang cocok dijadikan pilot beserta alasannya.`}
 - "ringkasan": satu kalimat simpulan tentang isi naskah, maksimal 22 kata. Jangan menyebut kategori "Fit", "Perlu revisi", atau "Tidak fit"; kategori ditetapkan aplikasi dari skor dan ambang.
+- "lingkup": tandai setiap pilar setelah cakupan selesai dinilai. Lingkup tidak boleh mengubah nilai cakupan, dan celah serta saran tetap diisi seperti aturan di atas; aplikasi yang menandainya. "status": "diatur" bila naskah memuat ketentuan tentang pilar ini, sekecil apa pun; "terdampak" bila tidak diatur tetapi pelaksanaannya mengubah kondisi pegawai pada pilar ini, termasuk menambah beban, pelaporan, atau pemantauan; "luar" bila tidak diatur dan pelaksanaannya tidak mengubah kondisi pada pilar ini. Tetapkan dari maksud, sasaran, dan ketentuan naskah, bukan dari profil kebutuhan. Bila ragu, pilih "terdampak". Naskah yang diam tentang akibatnya sendiri berstatus "terdampak". "alasan": satu kalimat. "kutipan": kalimat persis naskah yang menunjukkan ruang lingkupnya, atau kosong.
 - "mutu": catatan bila naskah terlalu pendek, terpotong, atau tidak relevan; selain itu kosong.
 
 ${ber ? '- "judul": judul resmi peraturan persis seperti tertulis di naskah, lengkap dengan jenis, nomor, dan tahun (maksimal 40 kata); kosongkan bila tidak ada. Pahami tujuan kebijakan dari konsiderans dan pasal maksud dan tujuan bila ada.\n' : ''}Balas HANYA JSON:
-{${ber ? '"judul":"...",' : ''}"ringkasan":"...","pilar":[{"no":"I","cakupan":0,"alasan":"...","kutipan":"...","lokasi":"..."}, ... enam butir I–VI],"celah":[{"pilar":"IV","judul":"...","uraian":"...","generasi":["Z"],"bukti":"..."}],"saran":[{"pilar":"V","langkah":"...","rumusan":"...","generasi":["Y","Z"],"target":80}],${ber ? '"pelajaran":{"ringkas":"...","pertahankan":[{"hal":"...","alasan":"...","lokasi":"..."}],"perbaiki":[{"hal":"...","alasan":"...","lokasi":"..."}]}' : '"pilot":{"ringkas":"...","ciri":[{"ciri":"...","alasan":"...","ukuran":"..."}],"hindari":[{"ciri":"...","alasan":"..."}]}'},"mutu":"..."}
+{${ber ? '"judul":"...",' : ''}"ringkasan":"...","pilar":[{"no":"I","cakupan":0,"alasan":"...","kutipan":"...","lokasi":"..."}, ... enam butir I–VI],"celah":[{"pilar":"IV","judul":"...","uraian":"...","generasi":["Z"],${ber ? '"kutipan":"...","lokasi":"..."' : '"bukti":"..."'}}],"saran":[{"pilar":"V","langkah":"...","rumusan":"...","generasi":["Y","Z"],"target":80}],${ber ? '"pelajaran":{"ringkas":"...","pertahankan":[{"hal":"...","alasan":"...","kutipan":"...","lokasi":"..."}],"perbaiki":[{"hal":"...","alasan":"...","kutipan":"...","lokasi":"..."}]}' : '"pilot":{"ringkas":"...","ciri":[{"ciri":"...","alasan":"...","ukuran":"..."}],"hindari":[{"ciri":"...","alasan":"..."}]}'},"mutu":"...","lingkup":[{"no":"I","status":"diatur|terdampak|luar","alasan":"...","kutipan":"..."}, ... enam butir I–VI]}
 
 JENIS NASKAH: ${jenis}
 ${ber ? 'JUDUL DAN TUJUAN KEBIJAKAN: baca dari naskah' : `JUDUL: ${judul}
@@ -2533,6 +2685,39 @@ TUJUAN KEBIJAKAN: ${tujuan}`}
 ${teks}
 </naskah>`;
 }
+function periksaHasil(R, teks){
+  let D; try { D = bacaStruktur(teks); } catch (e) { console.warn('Pemeriksaan kutipan gagal', e); return; }
+  const v = {n: 0, ok: 0, pindah: 0, kosong: D.kosong, hlm: D.hlm, asing: []}, cek = x => {
+    const c = cekKutipan(D, x.kutipan, x.lokasi), klaim = x.lokasi; x.ver = c.st; x.kutipan = c.kutipan; x.lokasi = c.lokasi;
+    if (c.st === 'kosong') return; v.n++; if (c.st !== 'gagal') v.ok++; if (c.pindah) { v.pindah++; x.klaim = klaim; }
+  };
+  R.pilar.forEach(cek); (R.pelajaran ? [...R.pelajaran.pertahankan, ...R.pelajaran.perbaiki] : []).forEach(cek);
+  R.celah.forEach(c => {
+    if (c.kutipan) { cek(c); c.bukti = ''; return; }
+    if (R.uji === 'berlaku' || !c.bukti || /^tidak (ditemukan|ada)/i.test(c.bukti)) return;
+    const b = cekKutipan(D, c.bukti, c.bukti); // rancangan: bukti bisa berupa kutipan atau keterangan bebas
+    if (b.st === 'ok' || b.st === 'ubah') { c.kutipan = b.kutipan; c.lokasi = b.lokasi; c.ver = b.st; c.bukti = ''; v.n++; v.ok++; }
+  });
+  if (D.nomor.size) { const a = new Set(); [...R.pilar.map(p => p.alasan), ...R.celah.flatMap(c => [c.judul, c.uraian, c.bukti]), ...(R.pelajaran ? [...R.pelajaran.pertahankan, ...R.pelajaran.perbaiki].flatMap(x => [x.hal, x.alasan]) : [])].forEach(s => { for (const m of String(s || '').matchAll(/Pasal\s+(\d+[A-Z]?)(?![a-z])/g)) if (!D.nomor.has(m[1])) a.add(m[1]); }); v.asing = [...a]; }
+  // Kutipan lingkup dicocokkan juga, tetapi tidak ikut dihitung di ringkasan karena sebagian hanya tampil di panel Ubah lingkup.
+  (R.lingkup || []).forEach(x => { const c = cekKutipan(D, x.kutipan, ''); x.ver = c.st; x.kutipan = c.kutipan; x.lokasi = c.lokasi; });
+  R.ver = v;
+}
+// Panel ubah lingkup. Tidak memengaruhi indeks.
+function periksaLingkup(awal){
+  const L = awal.map(x => ({...x})), sec = $('lk');
+  const sum = () => { const d = L.filter(x => x.s !== 'luar').length, kurang = P.filter((p, i) => L[i].s === 'luar' && L[i].usul !== 'luar' && !L[i].catatan.trim());
+    $('lkSum').textContent = kurang.length ? `Tulis alasan mengeluarkan pilar ${kurang.map(p => p.no).join(', ')}.` : `${d} dari 6 pilar dalam lingkup.${lkCukup(L) ? '' : ' Naskah akan ditandai kurang tepat diuji.'}`;
+    $('lkGo').disabled = !!kurang.length; };
+  $('lkRows').innerHTML = P.map((p, i) => `<div class="lkr"><div><b>${p.no}. ${esc(p.n)}</b><div class="small">${esc(L[i].alasan)}${buktiHTML(L[i])}${L[i].koreksi ? ' Dikembalikan ke dalam lingkup karena naskah menyebut pilar ini.' : ''}</div></div><fieldset class="lks" aria-label="Lingkup pilar ${p.no}">${Object.entries(LKN).map(([k, v]) => `<label><input type="radio" name="lk${i}" value="${k}"${L[i].s === k ? ' checked' : ''}><span>${v}</span></label>`).join('')}</fieldset><div class="lkw"${L[i].s === 'luar' && L[i].usul !== 'luar' ? '' : ' hidden'}><input type="text" id="lkc${i}" aria-label="Alasan mengeluarkan pilar ${p.no}" placeholder="Alasan pilar ini di luar lingkup (disimpan bersama hasil)" value="${esc(L[i].catatan)}"></div></div>`).join('');
+  $('lkRows').onchange = e => { const m = /^lk(\d)$/.exec(e.target.name || ''); if (!m) return; const i = +m[1]; L[i].s = e.target.value; const w = $('lkc' + i).parentElement; w.hidden = !(L[i].s === 'luar' && L[i].usul !== 'luar'); if (w.hidden) { L[i].catatan = ''; $('lkc' + i).value = ''; } else $('lkc' + i).focus(); sum(); };
+  $('lkRows').oninput = e => { const m = /^lkc(\d)$/.exec(e.target.id || ''); if (m) { L[+m[1]].catatan = e.target.value; sum(); } };
+  sum(); sec.hidden = false; sec.scrollIntoView();
+  return new Promise(ok => { $('lkGo').onclick = () => { sec.hidden = true; ok(L); }; });
+}
+document.addEventListener('click', async e => { if (e.target.id !== 'lkEdit') return; const r = R; $('out').hidden = true; r.lingkup = await periksaLingkup(r.lingkup); if (R !== r) return;
+  const c = r.key && cacheGet(r.key); if (c) { c.lk = r.lingkup.map(x => ({s: x.s, catatan: x.catatan})); cachePut(r.key, c); if (owner && db) db.doc('agregat/hasil-' + r.key).set(c).catch(() => {}); }
+  render(); $('out').scrollIntoView(); });
 const MAX = 1000000, PV = 'p3', CKEY = 'redco-ef-hasil';
 let forceRun = false;
 async function hashKey(o){
@@ -2559,7 +2744,7 @@ $('f').onsubmit = async e => {
   waitUI.start();
   try {
     const ik0 = $('uInst').value, tema0 = TEMA?.groups?.[ik0]?.tema || null;
-    const key = await hashKey({v: PV, judul, tujuan, jenis, teks: teks.replace(/\s+/g, ' '), ik: ik0, nd, tema: tema0, ...(uji === 'berlaku' ? {uji} : {})}); // kunci rancangan tetap seperti semula
+    const key = await hashKey({v: PV, judul, tujuan, jenis, teks: teks.replace(/\s+/g, ' '), ik: ik0, nd, tema: tema0, ...(uji === 'berlaku' ? {uji, k: 2} : {})}); // kunci rancangan tetap seperti semula
     let hit = forceRun ? null : cacheGet(key);
     if (!hit && !forceRun && db) { try { const s0 = await db.doc('agregat/hasil-' + key).get(); if (s0.exists) { hit = s0.data(); cachePut(key, hit); } } catch (e) {} }
     forceRun = false;
@@ -2572,12 +2757,15 @@ $('f').onsubmit = async e => {
     if (!j || !Array.isArray(j.pilar)) throw {message: 'jawaban tidak berbentuk yang diharapkan'};
     const pilar = P.map(p => { const x = j.pilar.find(q => String(q.no).trim() === p.no) || {}; return {cakupan: Math.max(0, Math.min(100, Math.round(+x.cakupan || 0))), alasan: String(x.alasan || ''), kutipan: String(x.kutipan || ''), lokasi: String(x.lokasi || '')}; });
     const d = new Date();
-    const btr = l => Array.isArray(l) ? l.slice(0, 4).map(c => ({hal: String(c.hal || ''), alasan: String(c.alasan || ''), lokasi: String(c.lokasi || '')})) : [];
+    const btr = l => Array.isArray(l) ? l.slice(0, 4).map(c => ({hal: String(c.hal || ''), alasan: String(c.alasan || ''), kutipan: String(c.kutipan || ''), lokasi: String(c.lokasi || '')})) : [];
     if (brl) judul = String(j.judul || '').trim().slice(0, 300) || judulCad || jenis + ' (judul tidak terbaca)';
-    R = {judul, jenis, uji, cut: cut ? MAX : 0, ...(uji === 'berlaku' ? {pelajaran: {ringkas: String(j.pelajaran?.ringkas || ''), pertahankan: btr(j.pelajaran?.pertahankan), perbaiki: btr(j.pelajaran?.perbaiki)}} : {}), profil: `${gr.label} ${TAHUN}`, sim: !!gr.sim, ringkasan: String(j.ringkasan || ''), pilar, celah: Array.isArray(j.celah) ? j.celah.slice(0, 8).map(c => ({pilar: String(c.pilar || ''), judul: String(c.judul || ''), uraian: String(c.uraian || ''), generasi: Array.isArray(c.generasi) ? c.generasi.map(String) : [], bukti: String(c.bukti || '')})) : [], pilot: (() => { const q = j.pilot || {}; return {ringkas: String(q.ringkas || ''), ciri: Array.isArray(q.ciri) ? q.ciri.slice(0, 6).map(c => ({ciri: String(c.ciri || ''), alasan: String(c.alasan || ''), ukuran: String(c.ukuran || '')})) : [], hindari: Array.isArray(q.hindari) ? q.hindari.slice(0, 4).map(c => ({ciri: String(c.ciri || ''), alasan: String(c.alasan || '')})) : []}; })(), saran: Array.isArray(j.saran) ? j.saran.slice(0, 6).map(c => ({pilar: String(c.pilar || '').trim(), langkah: String(c.langkah || ''), rumusan: String(c.rumusan || ''), generasi: Array.isArray(c.generasi) ? c.generasi.map(String) : [], target: Math.max(0, Math.min(100, Math.round(+c.target || 0)))})) : [], mutu: String(j.mutu || '') + (cut ? ` Naskah dipotong pada ${MAX.toLocaleString('id-ID')} karakter pertama.` : ''), need: nd, waktu: d.toLocaleDateString('id-ID', {day:'numeric', month:'short', year:'numeric'})};
+    R = {judul, jenis, uji, cut: cut ? MAX : 0, ...(uji === 'berlaku' ? {pelajaran: {ringkas: String(j.pelajaran?.ringkas || ''), pertahankan: btr(j.pelajaran?.pertahankan), perbaiki: btr(j.pelajaran?.perbaiki)}} : {}), profil: `${gr.label} ${TAHUN}`, sim: !!gr.sim, ringkasan: String(j.ringkasan || ''), pilar, celah: Array.isArray(j.celah) ? j.celah.slice(0, 8).map(c => ({pilar: String(c.pilar || ''), judul: String(c.judul || ''), uraian: String(c.uraian || ''), generasi: Array.isArray(c.generasi) ? c.generasi.map(String) : [], bukti: String(c.bukti || ''), kutipan: String(c.kutipan || ''), lokasi: String(c.lokasi || '')})) : [], pilot: (() => { const q = j.pilot || {}; return {ringkas: String(q.ringkas || ''), ciri: Array.isArray(q.ciri) ? q.ciri.slice(0, 6).map(c => ({ciri: String(c.ciri || ''), alasan: String(c.alasan || ''), ukuran: String(c.ukuran || '')})) : [], hindari: Array.isArray(q.hindari) ? q.hindari.slice(0, 4).map(c => ({ciri: String(c.ciri || ''), alasan: String(c.alasan || '')})) : []}; })(), ...(Array.isArray(j.lingkup) && j.lingkup.length ? {lingkup: P.map((p, i) => { const x = j.lingkup.find(q => String(q.no).trim() === p.no) || {}; let s = LKN[x.status] ? x.status : 'terdampak', koreksi = false;
+      if (s === 'luar' && pilar[i].cakupan >= 25) { s = 'terdampak'; koreksi = true; } // rubrik 25 = disebut di naskah
+      const l = hit?.lk?.[i]; return {s: l?.s || s, usul: s, koreksi, alasan: String(x.alasan || 'Portal tidak memberi alasan; dianggap dalam lingkup.'), kutipan: String(x.kutipan || ''), catatan: l?.catatan || ''}; })} : {}), saran: Array.isArray(j.saran) ? j.saran.slice(0, 6).map(c => ({pilar: String(c.pilar || '').trim(), langkah: String(c.langkah || ''), rumusan: String(c.rumusan || ''), generasi: Array.isArray(c.generasi) ? c.generasi.map(String) : [], target: Math.max(0, Math.min(100, Math.round(+c.target || 0)))})) : [], mutu: String(j.mutu || '') + (cut ? ` Naskah dipotong pada ${MAX.toLocaleString('id-ID')} karakter pertama.` : ''), need: nd, waktu: d.toLocaleDateString('id-ID', {day:'numeric', month:'short', year:'numeric'})};
+    periksaHasil(R, teks);
     R.cached = hit?.j ? (hit.waktu || 'sebelumnya') : null;
     await waitUI.done();
-    gen = 'all'; render(); hist(R); st.innerHTML = ''; $('out').scrollIntoView();
+    R.key = key; gen = 'all'; render(); hist(R); st.innerHTML = ''; $('out').scrollIntoView();
     toast(R.cached ? 'Hasil tersimpan berhasil dimuat.' : 'Analisis berhasil. Hasil ditampilkan di bawah.');
     if (owner && db) { try { const ik = $('uInst').value; const it = {judul: R.judul.slice(0, 160), jenis: R.jenis, ...(uji === 'berlaku' ? {uji} : {}), ikey: ik, waktu: R.waktu, indeks: R.I?.all ?? null, sim: !!R.sim}; const lst = [it, ...(UJI?.list || []).filter(x => !(x.judul === it.judul && x.ikey === ik && (x.uji || '') === (it.uji || '')))].slice(0, 40); await db.doc('agregat/' + TAHUN + '-uji').set({list: lst}); } catch (e) {} }
   } catch (x) {
@@ -2586,7 +2774,7 @@ $('f').onsubmit = async e => {
 };
 $('copy').onclick = async () => {
   if (!R) return;
-  const t = [`${R.judul} (${R.uji === 'berlaku' ? 'sudah diundangkan, ' : ''}${R.jenis}) · profil ${R.profil}`, headText(R.ringkasan, stat(R.I.all ?? 0), 'all'), `Indeks fit: semua ${R.I.all} · Gen X ${R.I.X ?? '–'} · Gen Y ${R.I.Y ?? '–'} · Gen Z ${R.I.Z ?? '–'}`, ...R.pilar.map((p, i) => `Pilar ${P[i].no} ${P[i].n}: ${p.cakupan} (${stat(p.cakupan).s})`), 'Celah:', ...R.celah.map(c => `- Pilar ${c.pilar}: ${c.judul}. ${c.uraian}`), ...(R.pilot?.ciri?.length ? ['Karakteristik instansi pilot:', ...R.pilot.ciri.map((c, k) => `${String.fromCharCode(65 + k)}. ${c.ciri} (${c.ukuran})`)] : []), ...(R.pelajaran ? [['Pertahankan:', R.pelajaran.pertahankan], ['Perbaiki:', R.pelajaran.perbaiki]].filter(x => x[1].length).flatMap(([h, l]) => [h, ...l.map(x => `- ${x.hal}: ${x.alasan}`)]) : []), ...((R.saran || []).length ? ['Saran penguatan:', ...R.saran.map(c => `- Pilar ${c.pilar}: ${c.langkah} Usulan rumusan: ${c.rumusan}`)] : []), 'Catatan: ambang dan bobot III–VI belum dikalibrasi.'].join('\n');
+  const t = [`${R.judul} (${R.uji === 'berlaku' ? 'sudah diundangkan, ' : ''}${R.jenis}) · profil ${R.profil}`, headText(R.ringkasan, stat(R.I.all ?? 0), 'all'), ...(R.lingkup ? [`Lingkup: ${P.map((p, i) => `${p.no} ${LKN[R.lingkup[i].s].toLowerCase()}`).join('; ')}`] : []), `Indeks fit: semua ${R.I.all} · Gen X ${R.I.X ?? '–'} · Gen Y ${R.I.Y ?? '–'} · Gen Z ${R.I.Z ?? '–'}`, ...R.pilar.map((p, i) => `Pilar ${P[i].no} ${P[i].n}: ${p.cakupan} (${luar(i) ? 'di luar lingkup' : stat(p.cakupan).s})`), 'Celah:', ...R.celah.filter(c => !luar(P.findIndex(p => p.no === c.pilar))).map(c => `- Pilar ${c.pilar}: ${c.judul}. ${c.uraian}`), ...(R.pilot?.ciri?.length ? ['Karakteristik instansi pilot:', ...R.pilot.ciri.map((c, k) => `${String.fromCharCode(65 + k)}. ${c.ciri} (${c.ukuran})`)] : []), ...(R.pelajaran ? [['Pertahankan:', R.pelajaran.pertahankan], ['Perbaiki:', R.pelajaran.perbaiki]].filter(x => x[1].length).flatMap(([h, l]) => [h, ...l.map(x => `- ${x.hal}: ${x.alasan}`)]) : []), ...((R.saran || []).length ? ['Saran penguatan:', ...R.saran.filter(c => !luar(P.findIndex(p => p.no === c.pilar))).map(c => `- Pilar ${c.pilar}: ${c.langkah} Usulan rumusan: ${c.rumusan}`)] : []), 'Catatan: ambang dan bobot III–VI belum dikalibrasi.'].join('\n');
   try { await navigator.clipboard.writeText(t); $('copy').textContent = 'Tersalin'; } catch (x) { $('copy').textContent = 'Gagal menyalin'; }
   setTimeout(() => $('copy').textContent = 'Salin ringkasan hasil', 1800);
 };
